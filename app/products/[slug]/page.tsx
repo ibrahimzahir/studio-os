@@ -233,19 +233,21 @@ export default async function PublicProductPage({ params }: PageProps) {
             <p className="text-sm leading-relaxed text-muted-foreground">
               {product.description}
             </p>
-            <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
-              <div className="flex items-start gap-3">
-                <Calculator className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                <div className="space-y-1 text-sm">
-                  <p className="font-semibold text-foreground">
-                    Why markup math quietly costs detailers $26+ per job
-                  </p>
-                  <p className="leading-relaxed text-muted-foreground">
-                    A $100 job cost marked up 40% quotes at <span className="font-semibold text-foreground">$140.00</span> (only 28.6% margin). At a true 40% target margin, the exact quote is <span className="font-semibold text-primary">$166.67</span>. Our calculator computes this automatically across labor, chemicals, mileage, and overhead.
-                  </p>
+            {product.slug === 'mobile-detailing-planner' && (
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
+                <div className="flex items-start gap-3">
+                  <Calculator className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+                  <div className="space-y-1 text-sm">
+                    <p className="font-semibold text-foreground">
+                      Why markup math quietly costs detailers $26+ per job
+                    </p>
+                    <p className="leading-relaxed text-muted-foreground">
+                      A $100 job cost marked up 40% quotes at <span className="font-semibold text-foreground">$140.00</span> (only 28.6% margin). At a true 40% target margin, the exact quote is <span className="font-semibold text-primary">$166.67</span>. Our calculator computes this automatically across labor, chemicals, mileage, and overhead.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="rounded-xl border border-border bg-card p-5 space-y-4">
@@ -255,15 +257,15 @@ export default async function PublicProductPage({ params }: PageProps) {
             <dl className="space-y-2.5 text-sm">
               <div className="flex justify-between gap-4 border-b border-border/60 pb-2">
                 <dt className="text-muted-foreground">Built for</dt>
-                <dd className="text-right font-medium text-foreground">Mobile auto detailers</dd>
+                <dd className="text-right font-medium text-foreground">{product.audience}</dd>
               </div>
               <div className="flex justify-between gap-4 border-b border-border/60 pb-2">
-                <dt className="text-muted-foreground">Formats</dt>
-                <dd className="text-right font-medium text-foreground">XLSX + US Letter &amp; A4 PDF</dd>
+                <dt className="text-muted-foreground">Files</dt>
+                <dd className="text-right font-medium text-foreground">{product.fileCountLabel}</dd>
               </div>
               <div className="flex justify-between gap-4 border-b border-border/60 pb-2">
-                <dt className="text-muted-foreground">Compatibility</dt>
-                <dd className="text-right font-medium text-foreground">Excel, Sheets, LibreOffice</dd>
+                <dt className="text-muted-foreground">Category</dt>
+                <dd className="text-right font-medium text-foreground">{product.category}</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted-foreground">Print mode</dt>

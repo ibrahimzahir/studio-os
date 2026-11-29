@@ -22,7 +22,40 @@
       "sha256": "e655daa8602461a90b82da84bd2ae11878dd863f191fd6b5368fc3cab15943d8"
     }
   ],
-  "pinterestDrafts": [],
+  "pinterestDrafts": [
+    {
+      "filename": "pinterest/pin-01-airbnb-welcome-book-template.png",
+      "mediaType": "image/png",
+      "width": 1000,
+      "height": 1500,
+      "byteSize": 160508,
+      "sha256": "b7767b7fba900fe960a61a5ce172e230d78737ed8127b5786321b337fd94a1c3"
+    },
+    {
+      "filename": "pinterest/pin-02-stop-repetitive-guest-texts.png",
+      "mediaType": "image/png",
+      "width": 1000,
+      "height": 1500,
+      "byteSize": 145235,
+      "sha256": "f870c597a71fa328e499f39ca1c5e2f3731da1aa07d795036e3a832a8c752d31"
+    },
+    {
+      "filename": "pinterest/pin-03-house-rules-appliance-guide.png",
+      "mediaType": "image/png",
+      "width": 1000,
+      "height": 1500,
+      "byteSize": 172342,
+      "sha256": "1ef8c40641aa14bf8f4866045c6331914b17b9a8f67f0afb91f42afb32ac09ca"
+    },
+    {
+      "filename": "pinterest/pin-04-checkout-turnover-checklist.png",
+      "mediaType": "image/png",
+      "width": 1000,
+      "height": 1500,
+      "byteSize": 196369,
+      "sha256": "e158332e752ad2ea2151e91655dc8ce5521a130c7af3b1896e536b79e08241d8"
+    }
+  ],
   "qaSummary": {
     "pdfRenderingPassed": true,
     "pdfSafetyAndAcroFormPassed": true,
@@ -30,11 +63,10 @@
     "xlsxEngineRecalculationStatus": "not_applicable_pdf_only",
     "missingQaTools": [],
     "formulaFixturePythonDecimalPassed": true,
-    "pinterestDraftDimensionsPassed": false
+    "pinterestDraftDimensionsPassed": true
   },
   "unresolvedBlockers": [
     "Own paid buyer validation required before commercial release",
-    "Pinterest draft pins not yet generated for str-welcome-guide",
     "Owner release approval required before public promotion"
   ]
 }

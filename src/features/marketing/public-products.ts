@@ -180,6 +180,125 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
   },
+  {
+    slug: 'str-welcome-guide',
+    title: 'Airbnb & Short-Term Rental Guest Welcome Book – 4-Page Printable PDF',
+    subtitle: 'Cut down repetitive guest messages with a clean, binder-ready welcome guide covering Wi-Fi, house rules, appliances, local recommendations, and a 5-minute checkout checklist.',
+    description:
+      '4-page printable Airbnb and short-term rental guest welcome book in both US Letter and A4 formats. Includes Page 1 Welcome, Wi-Fi & Emergency Contacts; Page 2 House Rules & Appliance Quick-Start; Page 3 Local Dining & Essentials Guide; and Page 4 Guest Checkout & Host Turnover Checklist.',
+    priceUsd: 19.99,
+    fileCountLabel: '2 files · US Letter & A4 Printable PDFs (4 pages each)',
+    audience: 'Airbnb, Vrbo, and independent short-term rental hosts',
+    category: 'Hospitality & Host Operations',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt:
+      'Preview of the 4-page printable Airbnb & Short-Term Rental Guest Welcome Book showing Wi-Fi, house rules, local favorites, and checkout checklist pages.',
+    previewSheets: [
+      {
+        id: 'str-welcome-1',
+        label: '1. Welcome, Wi-Fi & Contacts',
+        caption: 'Property greeting, Wi-Fi network/password, check-in/check-out times, and host + local emergency contacts.',
+        r2Key: 'previews/str-welcome-guide/01-welcome-wifi-contacts.png',
+        width: 1275,
+        height: 1650,
+      },
+      {
+        id: 'str-rules-2',
+        label: '2. House Rules & Appliances',
+        caption: 'Essential house rules, quiet hours, parking, plus quick-start boxes for HVAC, TV remotes, coffee maker, and trash.',
+        r2Key: 'previews/str-welcome-guide/02-house-rules-appliances.png',
+        width: 1275,
+        height: 1650,
+      },
+      {
+        id: 'str-local-3',
+        label: '3. Local Favorites & Essentials',
+        caption: 'Structured tables for coffee, dining, takeout, supermarkets, pharmacies, transit, and host insider tips.',
+        r2Key: 'previews/str-welcome-guide/03-local-favorites-guide.png',
+        width: 1275,
+        height: 1650,
+      },
+      {
+        id: 'str-checkout-4',
+        label: '4. Checkout & Turnover Checklist',
+        caption: '5-minute guest departure checklist plus an internal host restock and damage/maintenance turnover check.',
+        r2Key: 'previews/str-welcome-guide/04-checkout-turnover-checklist.png',
+        width: 1275,
+        height: 1650,
+      },
+    ],
+    deliverables: [
+      {
+        number: '01',
+        name: 'Welcome, Wi-Fi & Emergency Contacts (Page 1)',
+        format: 'Printable PDF · US Letter & A4',
+        summary: 'Put the top questions guests ask on arrival right on the opening page.',
+        bullets: [
+          'Dedicated boxes for property address, personal welcome note, Wi-Fi SSID & password',
+          'Check-in access code and check-out time highlighted at a glance',
+          'Side-by-side Host/Co-Host contact block and Local Emergencies (hospital, 24h pharmacy)',
+        ],
+      },
+      {
+        number: '02',
+        name: 'House Rules & Home Systems Quick-Start (Page 2)',
+        format: 'Printable PDF · US Letter & A4',
+        summary: 'Prevent avoidable thermostat, TV, and parking confusion with clear instructions.',
+        bullets: [
+          'Essential house rules covering quiet hours, registered guests, smoking, pets & security',
+          'Four structured quick-start cards: Heating & AC, TV/Streaming, Kitchen/Coffee, Trash/Laundry',
+          'Clean open fields ready to fill in once and slip into a binder sleeve',
+        ],
+      },
+      {
+        number: '03',
+        name: 'Local Favorites & Essentials Guide (Page 3)',
+        format: 'Printable PDF · US Letter & A4',
+        summary: 'Share your best neighborhood spots without writing long welcome messages.',
+        bullets: [
+          'Curated dining & coffee table (coffee, brunch, dinner, takeout) with distance & host tip',
+          'Practical essentials table for supermarket, pharmacy, transit/taxi, and nearby walks',
+          'Dedicated Insider Tip box to personalize for your neighborhood',
+        ],
+      },
+      {
+        number: '04',
+        name: 'Guest Checkout & Host Turnover Checklist (Page 4)',
+        format: 'Printable PDF · US Letter & A4',
+        summary: 'Keep departures smooth for guests and resets consistent for cleaners.',
+        bullets: [
+          '6-item guest departure checklist (dishes, towels, trash, thermostat, chargers, keys)',
+          'Internal host turnover quick-check for essentials restock and damage/maintenance review',
+          'Tested for crisp color and black-and-white home or office printing',
+        ],
+      },
+    ],
+    highlights: [
+      '4 coordinated pages covering arrival, house rules, local tips, and checkout',
+      'Includes both US Letter (8.5 × 11 in) and A4 (210 × 297 mm) print-ready PDFs',
+      'Clean, binder-ready layout tested in both color and black-and-white grayscale',
+      'One-time download — print for as many properties or binders as you host',
+    ],
+    faqs: [
+      {
+        question: 'Are both US Letter and A4 paper sizes included?',
+        answer: 'Yes. The download includes both US Letter (8.5 × 11 in) for North American hosts and international A4 (210 × 297 mm) PDFs.',
+      },
+      {
+        question: 'Will it print clearly in black and white?',
+        answer: 'Yes. Every page uses high-contrast typography and structured borders verified for grayscale printing as well as full color.',
+      },
+      {
+        question: 'Can I use this for Airbnb, Vrbo, or direct bookings?',
+        answer: 'Yes. The layout is brand-neutral and works for any short-term rental, guesthouse, cabin, or vacation apartment.',
+      },
+      {
+        question: 'Is this a monthly subscription?',
+        answer: 'No. It is a single one-time purchase with instant digital file download and no recurring fees.',
+      },
+    ],
+  },
 ];
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {

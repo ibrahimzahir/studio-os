@@ -49,14 +49,16 @@ describe('Pinterest feed invariants & gating', () => {
     }
   });
 
-  it('releases the 4 approved Mobile Detailing pins one per day on schedule', () => {
-    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(4);
+  it('releases the approved Mobile Detailing and STR Welcome Book pins on schedule', () => {
+    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(8);
 
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T15:59:00+05:00'))).toHaveLength(0);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T16:01:00+05:00')).map(p => p.id)).toEqual([
       'mdp-pin-01-job-costing',
     ]);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T00:00:00+05:00'))).toHaveLength(4);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T20:00:00+05:00'))).toHaveLength(5);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-03T00:00:00+05:00'))).toHaveLength(8);
 
     const xml = renderPinterestRssXml(pinterestFeedItems, {
       now: new Date('2026-11-25T16:01:00+05:00'),
@@ -67,6 +69,16 @@ describe('Pinterest feed invariants & gating', () => {
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain('<guid isPermaLink="false">mdp-pin-01-job-costing</guid>');
     expect(xml).not.toContain('mdp-pin-02-service-menu');
+
+    const strXml = renderPinterestRssXml(pinterestFeedItems, {
+      now: new Date('2026-11-29T20:00:00+05:00'),
+      siteOrigin: SITE,
+      r2BaseUrl: R2,
+      board: 'Airbnb',
+    });
+    expect(strXml).toContain('<guid isPermaLink="false">str-pin-01-welcome-book-kit</guid>');
+    expect(strXml).toContain(`${SITE}/products/str-welcome-guide`);
+    expect(strXml).not.toContain('mdp-pin-01-job-costing');
   });
 
   it('emits only approved and due pins newest-first, and filters by ?board= case-insensitively', () => {

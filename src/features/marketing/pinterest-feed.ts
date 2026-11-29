@@ -74,6 +74,58 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-11-28T18:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'str-pin-01-welcome-book-kit',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Airbnb Guest Welcome Book Template – 4-Page Printable PDF (US & A4)',
+    description:
+      'Give every short-term rental guest a clean, binder-ready welcome book with Wi-Fi details, house rules, appliance quick-start notes, local favorites, and a 5-minute checkout checklist. Includes US Letter and A4 PDFs tested for crisp color and black-and-white printing. Built for Airbnb, Vrbo, and guesthouse hosts. #airbnbhost #welcomebook #shorttermrental',
+    altText:
+      'Editorial preview of the 4-page printable Airbnb Guest Welcome Book showing the Welcome & Wi-Fi sheet layered over the Checkout & Turnover Checklist.',
+    productSlug: 'str-welcome-guide',
+    r2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    publishAt: '2026-11-29T19:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-pin-02-stop-repetitive-texts',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Stop Answering the Same Airbnb Wi-Fi & Check-In Texts – Page 1 Card',
+    description:
+      'Put your Wi-Fi network, password, check-in access code, check-out time, host contact, and local emergency numbers right on Page 1 of your guest welcome binder. Clean printable PDF in US Letter and A4 formats so guests find answers in seconds without messaging you late at night. #airbnbhosting #vacationrental #hosttips',
+    altText:
+      'Close-up preview of Page 1 of the Guest Welcome Book featuring Wi-Fi credentials, check-in access code, host contact details, and local emergency numbers.',
+    productSlug: 'str-welcome-guide',
+    r2Key: 'pins/str-welcome-guide/pin-02-stop-repetitive-guest-texts.png',
+    publishAt: '2026-11-30T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-pin-03-house-rules-appliances',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Airbnb House Rules & Home Appliance Quick-Start Guide Template',
+    description:
+      'Lay out quiet hours, parking instructions, and clear quick-start cards for heating/AC, TV streaming remotes, kitchen coffee maker, and trash/recycling on one tidy printable page. Helps short-term rental hosts prevent avoidable guest confusion. Included in both US Letter and A4 PDF formats. #airbnbhouserules #strhost #guestguide',
+    altText:
+      'Infographic preview of the Airbnb House Rules and Home Systems Quick-Start page highlighting Quiet Hours, Heating & AC, TV Remotes, and Trash/Laundry.',
+    productSlug: 'str-welcome-guide',
+    r2Key: 'pins/str-welcome-guide/pin-03-house-rules-appliance-guide.png',
+    publishAt: '2026-12-01T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-pin-04-checkout-turnover',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: '5-Minute Airbnb Guest Checkout & Host Turnover Checklist (Printable)',
+    description:
+      'Make departures effortless with a clear 5-minute guest checkout list (dishes, towels, trash, thermostat, chargers, keys) paired with an internal host essentials restock and damage check on the same sheet. Printable US Letter and A4 PDF for Airbnb, Vrbo, and boutique guesthouse turnovers. #airbnbcheckout #turnoverchecklist #vacationrentalhost',
+    altText:
+      'Warm checklist pin showing 5 guest departure steps above the printable Checkout & Turnover Checklist PDF with host restock and maintenance boxes.',
+    productSlug: 'str-welcome-guide',
+    r2Key: 'pins/str-welcome-guide/pin-04-checkout-turnover-checklist.png',
+    publishAt: '2026-12-02T18:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {
