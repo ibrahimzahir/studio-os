@@ -16,7 +16,8 @@ export interface PinterestPin {
   readonly description: string;
   readonly altText: string;
   readonly productSlug: string;
-  readonly r2Key: string;
+  /** Optional custom R2 artwork key. When omitted, resolves to `/pins/feed/<id>.png`. */
+  readonly r2Key?: string | undefined;
   readonly publishAt: string;
   readonly approved: boolean;
 }
@@ -126,6 +127,343 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-02T18:00:00+05:00',
     approved: true,
   },
+  // --- Auto-published 14-day queue (2 pins/day, Dec 4 – Dec 17, 2026) ---
+  {
+    id: 'mdp-auto-05-margin-vs-markup',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Margin vs. Markup in Auto Detailing – Stop Losing $26 Per Job',
+    description:
+      'Marking up a $100 detailing cost by 40% quotes $140 (only 28.6% margin). A true 40% target margin requires $166.67. Use our deterministic Excel and Google Sheets calculator to price labor, chemicals, mileage, and overhead accurately with zero macros. #mobiledetailing #pricingcalculator #detailingbusiness',
+    altText:
+      'Dockly pin explaining Margin vs. Markup math for mobile auto detailing businesses with the 4-file calculator and printable kit.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-04T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-05-wifi-checkin-sheet',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Airbnb Wi-Fi & Check-In Sheet – Clean Page 1 Welcome Template',
+    description:
+      'Put your Wi-Fi network, password, entry code, checkout time, host phone, and emergency contacts on one scannable opening page. Binder-ready printable PDF in both US Letter and A4 formats for Airbnb, Vrbo, and guesthouse hosts. #airbnbhost #guestwelcomebook #vacationrental',
+    altText:
+      'Dockly pin for the Airbnb Wi-Fi and Check-In Welcome Page 1 printable PDF template in US Letter and A4.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-04T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-06-chemical-cost-tracker',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Track Diluted Chemical Cost Per Detail – Excel & Sheets Calculator',
+    description:
+      'Stop guessing how much soap, degreaser, ceramic spray, and interior dressing each vehicle uses. Calculate diluted chemical cost per ounce alongside labor hours and travel miles in a macro-free Excel and Google Sheets workbook. #autodetailing #jobcosting #smallbusinesstools',
+    altText:
+      'Dockly pin for tracking diluted chemical costs per vehicle detail in Excel and Google Sheets.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-05T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-06-appliance-quickstart',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Short-Term Rental Appliance Guide – HVAC, TV & Coffee Quick-Start',
+    description:
+      'Reduce late-night thermostat and TV remote questions with four structured quick-start cards for Heating & AC, TV streaming, kitchen coffee maker, and trash/laundry. Printable US Letter and A4 PDF ready to slip into your guest binder. #shorttermrental #airbnbhosting #hosttips',
+    altText:
+      'Dockly pin for the Short-Term Rental Appliance Quick-Start Guide covering HVAC, TV remotes, coffee, and trash.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-05T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-07-vehicle-size-tiers',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Detailing Price List by Vehicle Size – Sedan, SUV & Truck Menu PDF',
+    description:
+      'Present clean tiered packages across Sedan, Mid-Size SUV, and Large SUV/Truck with blank price slots for your own calculator-derived rates. Includes Page 2 for add-ons, exclusions, and booking policies in US Letter and A4. #cardetailing #servicemenu #mobiledetailing',
+    altText:
+      'Dockly pin for the printable Detailing Service Menu Template organized by Sedan, Mid-Size SUV, and Large SUV/Truck.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-06T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-07-local-dining-guide',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Printable Local Recommendations Page – Airbnb Dining & Essentials',
+    description:
+      'Share your favorite neighborhood coffee shops, dinner spots, supermarkets, pharmacies, and transit options in a tidy 1-page printable table. Included in our 4-page US Letter and A4 Guest Welcome Book PDF. #airbnbguide #localrecommendations #vrbohost',
+    altText:
+      'Dockly pin for the printable Local Favorites and Essentials page inside the 4-page Airbnb Guest Welcome Book.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-06T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-08-clipboard-walkaround',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: '3-Minute Vehicle Walkaround Form – Protect Your Detailing Business',
+    description:
+      'Document pre-existing scratches, dents, chips, and curb rash with customers before touching the paint. This 1-page clipboard-safe PDF features a 5-view exterior diagram, defect legend, interior check, and sign-off block. #vehicleinspection #mobiledetailing #detailingforms',
+    altText:
+      'Dockly pin for the 1-page Pre-Service Vehicle Walkaround Inspection Form with 5-view car outline and customer sign-off.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-07T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-08-guest-checkout-list',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Simple 5-Minute Airbnb Checkout List – Printable Guest Departure Sheet',
+    description:
+      'Keep guest checkouts quick and polite with 6 clear steps (dishes, towels, trash, thermostat, chargers, keys) paired with a host turnover restock check on the same sheet. Includes US Letter and A4 printable PDFs. #airbnbcheckout #guestchecklist #shorttermrental',
+    altText:
+      'Dockly pin for the 5-Minute Airbnb Guest Checkout and Host Turnover Checklist printable PDF.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-07T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-09-overhead-mileage-math',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Include Fuel, Mileage & Monthly Overhead in Every Detailing Quote',
+    description:
+      'Mobile detailers often forget van fuel, insurance, and equipment overhead when quoting jobs. Our 3-tab Excel and Google Sheets calculator rolls round-trip miles and monthly fixed costs into every quote automatically. #mobiledetailingbusiness #jobcosting #smallbusinessfinance',
+    altText:
+      'Dockly pin showing how to include fuel, round-trip mileage, and monthly overhead in mobile detailing job quotes.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-08T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-09-grayscale-binder-print',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Black-and-White Friendly Airbnb Welcome Book – Crisp Home Printing',
+    description:
+      'Need a sharp guest binder without paying for color print shops? Every page of our 4-page Guest Welcome Book PDF is verified for crisp black-and-white grayscale printing in both US Letter and international A4 sizes. #airbnbprintable #welcomebook #vacationrentalhost',
+    altText:
+      'Dockly pin highlighting grayscale-safe home printing for the 4-page Airbnb Guest Welcome Book in US Letter and A4.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-08T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-10-addons-exclusions-sheet',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Detailing Add-Ons & Exclusions Page – Prevent Scope Creep Upfront',
+    description:
+      'Set clear expectations for pet hair removal, stain extraction, headlight restoration, and weather rescheduling before booking. Page 2 of our printable Service Menu Template keeps add-ons and policies crystal clear. #cardetailing #detailingbusiness #clientpolicies',
+    altText:
+      'Dockly pin for the Detailing Add-Ons, Exclusions, and Booking Policies Page 2 printable template.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-09T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-10-house-rules-quiet-hours',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Clear Airbnb House Rules Sheet – Quiet Hours, Parking & Security',
+    description:
+      'Communicate quiet hours, registered guest limits, parking rules, smoking/pet policies, and lock instructions politely on one clean printable page. Part of the 4-page US Letter and A4 Short-Term Rental Welcome Book. #airbnbhouserules #strhost #guestbinder',
+    altText:
+      'Dockly pin for the printable Airbnb House Rules sheet covering quiet hours, parking, pets, and security.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-09T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-11-no-subscription-kit',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Start Mobile Detailing Without Monthly Software Subscriptions',
+    description:
+      'Run accurate quoting and professional clipboard inspections offline from day one. One-time download includes the 57-formula Excel/Sheets job-costing workbook, Service Menu PDF, 1-Page Inspection Form, and 15-Minute Quick-Start Guide. #mobiledetailing #solobusiness #smallbusinesskit',
+    altText:
+      'Dockly pin for the one-time purchase Mobile Detailing Business Planner kit with zero monthly software fees.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-10T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-11-host-turnover-restock',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Airbnb Host Turnover & Restock Checklist – Consistent Property Resets',
+    description:
+      'Pair guest departure instructions with an internal host essentials restock and damage check on Page 4 of your welcome book kit. Built for Airbnb, Vrbo, and boutique guesthouse hosts in US Letter and A4 formats. #turnoverchecklist #airbnbcleaning #strhost',
+    altText:
+      'Dockly pin for the Airbnb Host Turnover and Essentials Restock Checklist printable sheet.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-10T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-12-15min-setup-guide',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: '15-Minute Mobile Detailing Pricing Setup – Step-by-Step Guide PDF',
+    description:
+      'Go from download to your first margin-verified detailing quote in 15 minutes. The 3-page Quick-Start Guide walks through baseline costs, populating your Service Menu, and printing grayscale-safe clipboard forms. #mobiledetailing #businesssetup #detailingtips',
+    altText:
+      'Dockly pin for the 15-Minute Mobile Detailing Quick-Start Setup Guide included in the 4-file planner kit.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-11T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-12-emergency-contacts-card',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Guest Emergency & Host Contact Sheet – Short-Term Rental Essential',
+    description:
+      'Make sure every guest can find your host/co-host phone, nearest hospital, 24-hour pharmacy, and property address immediately on arrival. Clean printable Page 1 layout in US Letter and A4 formats. #vacationrental #airbnbhost #guestsafety',
+    altText:
+      'Dockly pin for the Guest Emergency and Host Contact Sheet on Page 1 of the Short-Term Rental Welcome Book.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-11T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-13-5view-car-diagram',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: '5-View Exterior Vehicle Damage Diagram – Printable Inspection Sheet',
+    description:
+      'Mark scratches, dents, paint chips, and curb rash accurately on top, left, right, front, and rear vehicle outlines before starting any detail. Clipboard-ready 0.78-inch top margin in US Letter and A4 PDFs. #autodetailing #inspectionform #cardetailing',
+    altText:
+      'Dockly pin for the 5-view exterior vehicle damage diagram on the 1-page Pre-Service Inspection Form.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-12T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-13-vrbo-direct-booking-book',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Brand-Neutral Guest Welcome Book – Works for Airbnb, Vrbo & Cabins',
+    description:
+      'Whether you list on Airbnb, Vrbo, or take direct bookings, this clean 4-page printable PDF works across every property with zero platform branding. Includes Wi-Fi, house rules, local favorites, and checkout checklist. #vrbohost #directbookings #welcomebook',
+    altText:
+      'Dockly pin for the brand-neutral 4-page Guest Welcome Book PDF for Airbnb, Vrbo, cabins, and guesthouses.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-12T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-14-offline-excel-sheets',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Offline Detailing Job Costing Spreadsheet – Zero Macros or Links',
+    description:
+      'Works cleanly in Microsoft Excel, Google Sheets, and LibreOffice Calc with 57 deterministic formulas and zero security warnings. Price solo or small-crew mobile detailing jobs reliably from your desk or van. #exceltemplate #googlesheets #mobiledetailing',
+    altText:
+      'Dockly pin for the offline, macro-free Mobile Detailing Job Costing spreadsheet for Excel, Sheets, and LibreOffice.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-13T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-14-multi-property-print',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Print One Welcome Book Template Across All Your Rental Units',
+    description:
+      'Standardize guest binders across multiple short-term rental units with a single one-time PDF download. Fill in each unit’s Wi-Fi, entry code, appliance notes, and local tips in US Letter or A4 format. #shorttermrental #propertymanagement #airbnbhost',
+    altText:
+      'Dockly pin showing how hosts can print the 4-page Guest Welcome Book template across multiple rental properties.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-13T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-15-grayscale-clipboard-pdf',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Cheap Black-and-White Clipboard Forms for Daily Detailing Jobs',
+    description:
+      'Print stacks of crisp Pre-Service Inspection Forms and Tiered Service Menus on any standard black-and-white office printer. Verified high-contrast grayscale layout in both US Letter and A4 sizes. #mobiledetailing #printableforms #smallbusiness',
+    altText:
+      'Dockly pin for grayscale-verified printable Mobile Detailing clipboard forms in US Letter and A4.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-14T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-15-cut-repetitive-messages',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Answer Top Guest Questions on Arrival – 4-Page Printable Host Binder',
+    description:
+      'Wi-Fi password, lockbox code, thermostat settings, coffee maker, nearby supermarket, and checkout steps — all organized into 4 clean pages guests actually read. Includes US Letter and A4 printable PDFs. #airbnbhosting #guestexperience #welcomebook',
+    altText:
+      'Dockly pin for the 4-page printable Host Binder designed to answer common guest arrival questions.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-14T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-16-labor-hourly-rate-calc',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Price Mobile Detailing Labor Hours Accurately – Target-Margin Sheet',
+    description:
+      'Enter your hourly labor cost, estimated detail duration, chemical usage, and target profit margin to get an exact customer quote before loading the van. Includes 3-tab workbook plus printable service menu and inspection form. #detailingpricing #mobiledetailing #jobcosting',
+    altText:
+      'Dockly pin for pricing mobile detailing labor hours with a target-margin Excel and Google Sheets calculator.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-15T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-16-international-a4-us-letter',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Airbnb Guest Welcome Book in Both US Letter & International A4',
+    description:
+      'Hosting in North America, Europe, or worldwide? Every download includes properly proportioned US Letter (8.5 x 11 in) and A4 (210 x 297 mm) PDFs with zero awkward scaling or clipped margins. #airbnbhost #a4printable #shorttermrental',
+    altText:
+      'Dockly pin highlighting dual US Letter and international A4 print sizing for the 4-page Airbnb Guest Welcome Book.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-15T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-17-interior-condition-check',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Interior Condition & Valuables Check – Pre-Service Detailing Sheet',
+    description:
+      'Log seat stains, carpet wear, dashboard condition, and personal valuables alongside the 5-view exterior diagram before starting work. Single-page printable PDF with customer signature block for solo and crew detailers. #interiordetailing #mobiledetailing #checklists',
+    altText:
+      'Dockly pin for the Interior Condition and Valuables Checklist inside the 1-page Vehicle Inspection Form.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-16T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-17-neighborhood-insider-tips',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Host Insider Tip & Neighborhood Guide – Printable Welcome Book Page',
+    description:
+      'Highlight your best local coffee spot, brunch place, pharmacy, and transit tip in a structured Page 3 layout that looks clean in any binder sleeve. Part of our 4-page US Letter and A4 Guest Welcome Book PDF. #airbnbguide #hosttips #vacationrental',
+    altText:
+      'Dockly pin for the Neighborhood Essentials and Host Insider Tip page of the Guest Welcome Book.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-16T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mdp-auto-18-solo-detailer-ops-pack',
+    board: 'Mobile Detailing Business Pricing & Calculators',
+    title: 'Solo Mobile Detailer Operating Kit – Quote, Present & Inspect',
+    description:
+      'Everything a solo mobile detailer needs to quote by real margin, hand over a clean tiered service menu, and document pre-service vehicle condition on a clipboard. 7 files in Excel/Sheets + US Letter & A4 PDFs. #mobiledetailing #smallbusiness #detailingkit',
+    altText:
+      'Dockly pin for the complete 7-file Solo Mobile Detailer Operating Kit for quoting, menus, and inspections.',
+    productSlug: 'mobile-detailing-planner',
+    publishAt: '2026-12-17T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'str-auto-18-complete-4page-host-kit',
+    board: 'Short-Term Rental & Airbnb Host Welcome Books',
+    title: 'Complete 4-Page Short-Term Rental Welcome Book – Instant Printable PDF',
+    description:
+      'Give guests a polished arrival experience from check-in to checkout: Page 1 Wi-Fi & Contacts, Page 2 House Rules & Appliances, Page 3 Local Favorites, and Page 4 Checkout & Turnover Checklist. US Letter + A4 included. #shorttermrental #airbnbwelcomebook #hostkit',
+    altText:
+      'Dockly pin for the complete 4-page Short-Term Rental Welcome Book printable PDF kit.',
+    productSlug: 'str-welcome-guide',
+    publishAt: '2026-12-17T18:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {
@@ -140,13 +478,20 @@ export function escapeXml(value: string): string {
 export function resolvePinUrls(pin: PinterestPin, siteOrigin: string, r2BaseUrl: string) {
   const cleanSite = siteOrigin.replace(/\/+$/, '');
   const cleanR2 = r2BaseUrl.replace(/\/+$/, '');
-  const cleanKey = pin.r2Key.replace(/^\/+/, '');
+  if (pin.r2Key) {
+    const cleanKey = pin.r2Key.replace(/^\/+/, '');
+    return {
+      link: `${cleanSite}/products/${pin.productSlug}`,
+      imageUrl: `${cleanR2}/${cleanKey}`,
+      mediaType: cleanKey.toLowerCase().endsWith('.jpg') || cleanKey.toLowerCase().endsWith('.jpeg')
+        ? 'image/jpeg'
+        : 'image/png',
+    };
+  }
   return {
     link: `${cleanSite}/products/${pin.productSlug}`,
-    imageUrl: `${cleanR2}/${cleanKey}`,
-    mediaType: cleanKey.toLowerCase().endsWith('.jpg') || cleanKey.toLowerCase().endsWith('.jpeg')
-      ? 'image/jpeg'
-      : 'image/png',
+    imageUrl: `${cleanSite}/pins/feed/${pin.id}.png`,
+    mediaType: 'image/png',
   };
 }
 

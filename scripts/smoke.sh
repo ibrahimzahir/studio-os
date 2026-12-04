@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Smoke test for Studio OS (loopback or public HTTPS origin).
+# Usage: bash scripts/smoke.sh <origin>
+set -euo pipefail
+
+ORIGIN="${1:?origin URL required (e.g. http://127.0.0.1:3200 or https://studio.ibrahimzahir.com)}"
+ORIGIN="${ORIGIN%/}"
+
+check_page() {
+  local path="$1"
+  local must_contain="$2"
+  local must_not_contain="${3:-}"
+  local body
+  body="$(curl -fsS --max-time 15 "${ORIGIN}${path}")"
+  if ! printf '%s' "$body" | grep -qF "$must_contain"; then
+    echo "FAIL ${path}: missing expected content '${must_contain}'" >&2
+    exit 1
+  fi
+  if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
+    echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
+    exit 1
+  fi
+  echo "OK   ${path}"
+}
+
+check_page "/preview" "Studio OS"
+check_page "/products" "Dockly"
+check_page "/products/mobile-detailing-planner" "Mobile Detailing Business Planner" "Product Not Found"
+check_page "/products/str-welcome-guide" "Airbnb &amp; Short-Term Rental Guest Welcome Book" "Product Not Found"
+check_page "/rss.xml" "<rss version=\"2.0\""
+check_page "/rss.xml" "str-pin-01-welcome-book-kit"
+
+# Verify dynamic 1000x1500 Pinterest pin PNG renderer returns 200 image/png
+pin_headers="$(curl -fsSI --max-time 15 "${ORIGIN}/pins/feed/mdp-auto-05-margin-vs-markup.png")"
+if ! printf '%s' "$pin_headers" | grep -iq '^content-type:.*image/png'; then
+  echo "FAIL /pins/feed/mdp-auto-05-margin-vs-markup.png: did not return image/png" >&2
+  exit 1
+fi
+echo "OK   /pins/feed/mdp-auto-05-margin-vs-markup.png (image/png)"
+
+echo "All Studio OS smoke checks passed against ${ORIGIN}."

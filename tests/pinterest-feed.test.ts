@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   pinterestFeedItems,
   renderPinterestRssXml,
+  resolvePinUrls,
   selectDuePins,
   escapeXml,
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
+import { pinText, pinTheme } from '../src/features/marketing/pin-text';
 import {
   buildProductOgMetadata,
   getPublicProductBySlug,
@@ -19,18 +21,20 @@ const FORBIDDEN_HOLIDAYS = /\b(christmas|easter|halloween|valentine|st\.?\s*patr
 
 describe('Pinterest feed invariants & gating', () => {
   it('enforces unique ids, unique images, length limits, ascending schedule, and secular content', () => {
-    expect(pinterestFeedItems.length).toBeGreaterThanOrEqual(4);
+    expect(pinterestFeedItems.length).toBe(36);
 
     const ids = new Set<string>();
-    const r2Keys = new Set<string>();
+    const imageUrls = new Set<string>();
     let prevTime = -Infinity;
 
     for (const pin of pinterestFeedItems) {
+      expect(pin.id).toMatch(/^[a-z0-9-]{1,64}$/);
       expect(ids.has(pin.id)).toBe(false);
       ids.add(pin.id);
 
-      expect(r2Keys.has(pin.r2Key)).toBe(false);
-      r2Keys.add(pin.r2Key);
+      const resolved = resolvePinUrls(pin, SITE, R2);
+      expect(imageUrls.has(resolved.imageUrl)).toBe(false);
+      imageUrls.add(resolved.imageUrl);
 
       expect(getPublicProductBySlug(pin.productSlug)).toBeDefined();
       expect(pin.title.length).toBeGreaterThan(10);
@@ -49,8 +53,8 @@ describe('Pinterest feed invariants & gating', () => {
     }
   });
 
-  it('releases the approved Mobile Detailing and STR Welcome Book pins on schedule', () => {
-    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(8);
+  it('releases the approved Mobile Detailing, STR Welcome Book, and auto-scheduled pins on schedule', () => {
+    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(36);
 
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T15:59:00+05:00'))).toHaveLength(0);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T16:01:00+05:00')).map(p => p.id)).toEqual([
@@ -59,6 +63,9 @@ describe('Pinterest feed invariants & gating', () => {
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T00:00:00+05:00'))).toHaveLength(4);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T20:00:00+05:00'))).toHaveLength(5);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-12-03T00:00:00+05:00'))).toHaveLength(8);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T11:00:00+05:00'))).toHaveLength(9);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T19:00:00+05:00'))).toHaveLength(10);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-18T00:00:00+05:00'))).toHaveLength(36);
 
     const xml = renderPinterestRssXml(pinterestFeedItems, {
       now: new Date('2026-11-25T16:01:00+05:00'),
@@ -79,6 +86,28 @@ describe('Pinterest feed invariants & gating', () => {
     expect(strXml).toContain('<guid isPermaLink="false">str-pin-01-welcome-book-kit</guid>');
     expect(strXml).toContain(`${SITE}/products/str-welcome-guide`);
     expect(strXml).not.toContain('mdp-pin-01-job-costing');
+
+    const autoPinXml = renderPinterestRssXml(pinterestFeedItems, {
+      now: new Date('2026-12-04T19:00:00+05:00'),
+      siteOrigin: SITE,
+      r2BaseUrl: R2,
+    });
+    expect(autoPinXml).toContain(`${SITE}/pins/feed/mdp-auto-05-margin-vs-markup.png`);
+    expect(autoPinXml).toContain(`${SITE}/pins/feed/str-auto-05-wifi-checkin-sheet.png`);
+  });
+
+  it('splits titles cleanly and maps product slugs to visual themes', () => {
+    expect(pinText('Margin vs. Markup – Stop Losing $26')).toEqual({
+      headline: 'Margin vs. Markup',
+      sub: 'Stop Losing $26',
+    });
+    expect(pinText('Simple Title Without Separator')).toEqual({
+      headline: 'Simple Title Without Separator',
+      sub: '',
+    });
+    expect(pinTheme('mobile-detailing-planner').primary).toBe('#1B4332');
+    expect(pinTheme('str-welcome-guide').primary).toBe('#1E3A5F');
+    expect(pinTheme('other-slug').primary).toBe('#1D4ED8');
   });
 
   it('emits only approved and due pins newest-first, and filters by ?board= case-insensitively', () => {
