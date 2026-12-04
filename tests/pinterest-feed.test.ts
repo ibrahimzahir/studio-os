@@ -4,6 +4,7 @@ import {
   renderPinterestRssXml,
   resolvePinUrls,
   selectDuePins,
+  summarizePinterestSchedule,
   escapeXml,
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
@@ -182,6 +183,23 @@ describe('Pinterest feed invariants & gating', () => {
 
   it('escapes XML special characters safely', () => {
     expect(escapeXml(`A & B <C> "D" 'E'`)).toBe('A &amp; B &lt;C&gt; &quot;D&quot; &apos;E&apos;');
+  });
+
+  it('summarizes live, upcoming, and today pins accurately for the Studio dashboard', () => {
+    const summary = summarizePinterestSchedule(
+      pinterestFeedItems,
+      new Date('2026-12-04T14:50:00+05:00'),
+    );
+    expect(summary.totalApproved).toBe(36);
+    expect(summary.liveCount).toBe(9);
+    expect(summary.upcomingCount).toBe(27);
+    expect(summary.todayDate).toBe('2026-12-04');
+    expect(summary.todayPins.map(p => p.id)).toEqual([
+      'mdp-auto-05-margin-vs-markup',
+      'str-auto-05-wifi-checkin-sheet',
+    ]);
+    expect(summary.nextUpcoming[0]?.id).toBe('str-auto-05-wifi-checkin-sheet');
+    expect(summary.recentLive[0]?.id).toBe('mdp-auto-05-margin-vs-markup');
   });
 });
 

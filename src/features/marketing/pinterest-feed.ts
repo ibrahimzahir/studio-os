@@ -495,6 +495,52 @@ export function resolvePinUrls(pin: PinterestPin, siteOrigin: string, r2BaseUrl:
   };
 }
 
+export interface PinterestScheduleSummary {
+  readonly totalApproved: number;
+  readonly liveCount: number;
+  readonly upcomingCount: number;
+  readonly nowIso: string;
+  readonly todayDate: string;
+  readonly todayPins: readonly PinterestPin[];
+  readonly nextUpcoming: readonly PinterestPin[];
+  readonly recentLive: readonly PinterestPin[];
+}
+
+const STUDIO_TZ_OFFSET_MS = 5 * 60 * 60 * 1000;
+
+export function summarizePinterestSchedule(
+  items: readonly PinterestPin[],
+  now: Date,
+  options: { readonly upcomingLimit?: number; readonly recentLimit?: number } = {},
+): PinterestScheduleSummary {
+  const nowMs = now.getTime();
+  const todayDate = new Date(nowMs + STUDIO_TZ_OFFSET_MS).toISOString().slice(0, 10);
+  const approved = items.filter(pin => pin.approved && !Number.isNaN(Date.parse(pin.publishAt)));
+
+  const live = approved
+    .filter(pin => Date.parse(pin.publishAt) <= nowMs)
+    .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt));
+
+  const upcoming = approved
+    .filter(pin => Date.parse(pin.publishAt) > nowMs)
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+
+  const todayPins = approved
+    .filter(pin => pin.publishAt.slice(0, 10) === todayDate)
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+
+  return {
+    totalApproved: approved.length,
+    liveCount: live.length,
+    upcomingCount: upcoming.length,
+    nowIso: now.toISOString(),
+    todayDate,
+    todayPins,
+    nextUpcoming: upcoming.slice(0, options.upcomingLimit ?? 6),
+    recentLive: live.slice(0, options.recentLimit ?? 4),
+  };
+}
+
 export function selectDuePins(
   items: readonly PinterestPin[],
   now: Date,

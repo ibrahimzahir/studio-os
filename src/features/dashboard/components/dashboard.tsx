@@ -25,6 +25,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import type { OpportunityPage } from '@/contracts/opportunities';
 import { DeveloperControls } from '@/features/administration/components/developer-controls';
 import { PublishingScheduleCard } from '@/features/dashboard/components/publishing-schedule-card';
+import {
+  pinterestFeedItems,
+  summarizePinterestSchedule,
+} from '@/features/marketing/pinterest-feed';
 import { CreateOpportunity } from '@/features/opportunities/components/create-opportunity';
 import { OpportunityRadar } from '@/features/opportunities/components/opportunity-radar';
 import type { DraftManifest, DraftManifestWithKey } from '@/server/drafts/load-draft-manifest';
@@ -159,6 +163,7 @@ export function Dashboard({
   const showWorkbench = ['overview', 'opportunities', 'marketing', 'analytics'].includes(section);
   const showPrimary = ['overview', 'opportunities'].includes(section);
   const showRail = ['overview', 'marketing', 'analytics'].includes(section);
+  const rssSummary = preview ? null : summarizePinterestSchedule(pinterestFeedItems, new Date());
 
   return (
     <div className="flex flex-col gap-7">
@@ -247,8 +252,12 @@ export function Dashboard({
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2 rounded-lg bg-card px-3.5 py-2.5 shadow-2xs sm:flex-col sm:items-start md:flex-row md:items-center">
-                      <span className="text-xs font-medium text-muted-foreground">Daily Pin slots</span>
-                      <span className="text-lg font-semibold tabular-nums text-foreground">0 / 4</span>
+                      <span className="text-xs font-medium text-muted-foreground">
+                        {rssSummary ? 'Pinterest RSS' : 'Daily Pin slots'}
+                      </span>
+                      <span className="text-lg font-semibold tabular-nums text-foreground">
+                        {rssSummary ? `${rssSummary.liveCount} live · ${rssSummary.upcomingCount} queued` : '0 / 4'}
+                      </span>
                     </div>
                   </div>
                 </CardContent>
@@ -334,7 +343,11 @@ export function Dashboard({
           {showRail && (
             <aside className="flex flex-col gap-6" aria-label="Studio priorities">
               {['overview', 'marketing'].includes(section) && (
-                <PublishingScheduleCard canConfigure={developer || preview} preview={preview} />
+                <PublishingScheduleCard
+                  canConfigure={developer || preview}
+                  preview={preview}
+                  rssSummary={rssSummary}
+                />
               )}
 
               {section === 'marketing' && draftPackage && (
