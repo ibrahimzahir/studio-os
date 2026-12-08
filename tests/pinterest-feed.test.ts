@@ -8,7 +8,7 @@ import {
   escapeXml,
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
-import { pinText, pinTheme } from '../src/features/marketing/pin-text';
+import { pinHighlights, pinText, pinTheme, pinVariant } from '../src/features/marketing/pin-text';
 import {
   buildProductOgMetadata,
   getPublicProductBySlug,
@@ -109,6 +109,11 @@ describe('Pinterest feed invariants & gating', () => {
     expect(pinTheme('mobile-detailing-planner').primary).toBe('#1B4332');
     expect(pinTheme('str-welcome-guide').primary).toBe('#1E3A5F');
     expect(pinTheme('other-slug').primary).toBe('#1D4ED8');
+
+    const v1 = pinVariant('mdp-auto-10-break-even-jobs', 'mobile-detailing-planner');
+    const v2 = pinVariant('mdp-auto-11-upsell-menu', 'mobile-detailing-planner');
+    expect(v1.primary).not.toBe(v2.primary);
+    expect(pinHighlights('First point here. Second point here. Third point here. #tag')).toHaveLength(3);
   });
 
   it('emits only approved and due pins newest-first, and filters by ?board= case-insensitively', () => {

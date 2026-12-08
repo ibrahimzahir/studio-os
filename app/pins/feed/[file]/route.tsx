@@ -1,10 +1,13 @@
 import { ImageResponse } from 'next/og';
 import { pinterestFeedItems } from '@/features/marketing/pinterest-feed';
-import { pinText, pinTheme } from '@/features/marketing/pin-text';
+import { pinHighlights, pinText, pinTheme, pinVariant } from '@/features/marketing/pin-text';
 
 /**
  * Dynamic 1000x1500 (2:3) Pinterest Pin PNG renderer for scheduled feed items
  * that do not point to a custom R2 artwork key.
+ *
+ * Uses per-pin palettes, 3 distinct editorial layouts, and pin-specific highlights
+ * so scheduled pins never look like identical clones.
  *
  * Satori / next/og constraints:
  * - Every multi-child div explicitly sets display: 'flex'
@@ -24,24 +27,373 @@ export async function GET(
 
   const { headline, sub } = pinText(item.title);
   const theme = pinTheme(item.productSlug);
+  const variant = pinVariant(item.id, item.productSlug);
+  const highlights = pinHighlights(item.description);
   const headlineSize =
-    headline.length <= 24 ? 92 : headline.length <= 36 ? 80 : headline.length <= 48 ? 70 : 62;
+    headline.length <= 24 ? 88 : headline.length <= 36 ? 76 : headline.length <= 48 ? 66 : 58;
 
   const isDetailing = item.productSlug === 'mobile-detailing-planner';
-  const previewRows = isDetailing
+  const statBoxes = isDetailing
     ? [
-        { label: '01  Job Costing & Target-Margin Calculator', tag: 'XLSX' },
-        { label: '02  Tiered Vehicle Service Menu (US & A4)', tag: 'PDF' },
-        { label: '03  1-Page 5-View Vehicle Inspection Form', tag: 'PDF' },
-        { label: '04  15-Minute Margin vs. Markup Guide', tag: 'PDF' },
+        { kpi: '40%', label: 'Target Margin' },
+        { kpi: '3-Tab', label: 'Excel + Sheets' },
+        { kpi: 'US + A4', label: 'Print Verified' },
       ]
     : [
-        { label: '01  Welcome, Wi-Fi & Emergency Contacts', tag: 'P.1' },
-        { label: '02  House Rules & Home Systems Guide', tag: 'P.2' },
-        { label: '03  Local Dining, Coffee & Essentials', tag: 'P.3' },
-        { label: '04  5-Minute Checkout & Turnover List', tag: 'P.4' },
+        { kpi: '4 Pages', label: 'Binder Ready' },
+        { kpi: '5 Min', label: 'Guest Checkout' },
+        { kpi: 'US + A4', label: 'Grayscale Safe' },
       ];
 
+  const footerBar = (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '28px 64px 44px',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div
+          style={{
+            width: 56,
+            height: 56,
+            borderRadius: 16,
+            background: variant.primary,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#FFFFFF',
+            fontSize: 32,
+            fontWeight: 800,
+          }}
+        >
+          D
+        </div>
+        <div style={{ display: 'flex', fontSize: 32, fontWeight: 800, color: '#0F172A' }}>
+          Dockly
+        </div>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          fontSize: 28,
+          fontWeight: 700,
+          color: '#FFFFFF',
+          background: variant.secondary,
+          padding: '12px 26px',
+          borderRadius: 999,
+        }}
+      >
+        studio.ibrahimzahir.com
+      </div>
+    </div>
+  );
+
+  if (variant.layout === 'kpi-dashboard') {
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            background: variant.surface,
+            color: '#0F172A',
+          }}
+        >
+          {/* Top Accent Strip + Clean Light Editorial Header */}
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <div style={{ display: 'flex', width: '100%', height: 22, background: variant.primary }} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: '56px 64px 28px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    background: variant.primary,
+                    color: '#FFFFFF',
+                    fontSize: 26,
+                    fontWeight: 800,
+                    padding: '10px 24px',
+                    borderRadius: 999,
+                    letterSpacing: 1.5,
+                  }}
+                >
+                  {variant.badge}
+                </div>
+                <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: variant.secondary }}>
+                  {theme.footerLabel}
+                </div>
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  fontSize: headlineSize,
+                  fontWeight: 800,
+                  lineHeight: 1.08,
+                  letterSpacing: -1.5,
+                  color: '#0F172A',
+                }}
+              >
+                {headline}
+              </div>
+              {sub ? (
+                <div style={{ display: 'flex', fontSize: 34, lineHeight: 1.32, color: '#334155', fontWeight: 600 }}>
+                  {sub}
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          {/* 3-Column KPI Tiles */}
+          <div style={{ display: 'flex', gap: 20, padding: '12px 64px' }}>
+            {statBoxes.map(stat => (
+              <div
+                key={stat.kpi}
+                style={{
+                  display: 'flex',
+                  flex: 1,
+                  flexDirection: 'column',
+                  gap: 8,
+                  background: '#FFFFFF',
+                  border: `3px solid ${variant.primary}`,
+                  borderRadius: 22,
+                  padding: '26px 24px',
+                }}
+              >
+                <div style={{ display: 'flex', fontSize: 46, fontWeight: 800, color: variant.primary }}>
+                  {stat.kpi}
+                </div>
+                <div style={{ display: 'flex', fontSize: 24, fontWeight: 700, color: '#475569' }}>
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Pin-Specific Highlights Card */}
+          <div style={{ display: 'flex', flex: 1, padding: '24px 64px 0' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                flex: 1,
+                justifyContent: 'space-between',
+                background: variant.primary,
+                color: '#FFFFFF',
+                borderRadius: 28,
+                padding: '40px 44px',
+              }}
+            >
+              <div style={{ display: 'flex', fontSize: 26, fontWeight: 800, color: variant.accent, letterSpacing: 1.5 }}>
+                WHAT IS INSIDE THIS KIT
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                {highlights.map((point, idx) => (
+                  <div
+                    key={point}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 18,
+                      background: 'rgba(255,255,255,0.1)',
+                      borderRadius: 16,
+                      padding: '20px 24px',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        width: 38,
+                        height: 38,
+                        borderRadius: 19,
+                        background: variant.accent,
+                        color: '#111827',
+                        fontSize: 22,
+                        fontWeight: 800,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {idx + 1}
+                    </div>
+                    <div style={{ display: 'flex', fontSize: 26, lineHeight: 1.38, fontWeight: 600 }}>
+                      {point}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {footerBar}
+        </div>
+      ),
+      { width: 1000, height: 1500, headers: { 'Cache-Control': 'public, max-age=86400' } },
+    );
+  }
+
+  if (variant.layout === 'editorial-sheet') {
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            background: variant.surface,
+            color: '#0F172A',
+          }}
+        >
+          {/* Editorial Framed Sheet */}
+          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: '56px 64px 0', gap: 32 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  background: variant.accent,
+                  color: '#111827',
+                  fontSize: 26,
+                  fontWeight: 800,
+                  padding: '10px 22px',
+                  borderRadius: 10,
+                  letterSpacing: 1.4,
+                }}
+              >
+                {variant.badge}
+              </div>
+              <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: variant.primary }}>
+                {theme.chips.join(' · ')}
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 20,
+                borderLeft: `14px solid ${variant.primary}`,
+                paddingLeft: 32,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  fontSize: headlineSize,
+                  fontWeight: 800,
+                  lineHeight: 1.08,
+                  letterSpacing: -1.5,
+                }}
+              >
+                {headline}
+              </div>
+              {sub ? (
+                <div style={{ display: 'flex', fontSize: 34, lineHeight: 1.3, color: '#334155', fontWeight: 600 }}>
+                  {sub}
+                </div>
+              ) : null}
+            </div>
+
+            {/* White Framed Mockup Sheet */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                flex: 1,
+                justifyContent: 'space-between',
+                background: '#FFFFFF',
+                border: `4px solid ${variant.primary}`,
+                borderRadius: 28,
+                padding: '40px 44px',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  borderBottom: '2px solid #E2E8F0',
+                  paddingBottom: 20,
+                }}
+              >
+                <div style={{ display: 'flex', fontSize: 28, fontWeight: 800, color: variant.primary }}>
+                  {theme.footerLabel}
+                </div>
+                <div style={{ display: 'flex', fontSize: 22, fontWeight: 800, color: variant.secondary }}>
+                  ONE-TIME DOWNLOAD
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+                {highlights.map((point, idx) => (
+                  <div
+                    key={point}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 18,
+                      background: variant.surface,
+                      borderRadius: 16,
+                      padding: '22px 24px',
+                      border: '2px solid #E2E8F0',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        width: 36,
+                        height: 36,
+                        borderRadius: 10,
+                        background: variant.primary,
+                        color: '#FFFFFF',
+                        fontSize: 22,
+                        fontWeight: 800,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {idx + 1}
+                    </div>
+                    <div style={{ display: 'flex', fontSize: 26, lineHeight: 1.38, color: '#1E293B', fontWeight: 600 }}>
+                      {point}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  borderTop: '2px solid #E2E8F0',
+                  paddingTop: 18,
+                  fontSize: 24,
+                  fontWeight: 700,
+                  color: '#475569',
+                }}
+              >
+                <div style={{ display: 'flex' }}>Color &amp; Black-and-White Print Verified</div>
+                <div style={{ display: 'flex', color: variant.primary }}>No Subscription</div>
+              </div>
+            </div>
+          </div>
+
+          {footerBar}
+        </div>
+      ),
+      { width: 1000, height: 1500, headers: { 'Cache-Control': 'public, max-age=86400' } },
+    );
+  }
+
+  // Layout C: bold-checklist
   return new ImageResponse(
     (
       <div
@@ -50,35 +402,35 @@ export async function GET(
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          background: theme.surface,
+          justifyContent: 'space-between',
+          background: variant.surface,
           color: '#111827',
         }}
       >
-        {/* Top Hero Banner */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: 28,
-            background: theme.primary,
+            gap: 26,
+            background: variant.primary,
             color: '#FFFFFF',
-            padding: '72px 68px 74px',
+            padding: '68px 64px 70px',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
             <div
               style={{
                 display: 'flex',
-                background: theme.accent,
+                background: variant.accent,
                 color: '#111827',
-                fontSize: 30,
+                fontSize: 28,
                 fontWeight: 800,
                 padding: '10px 24px',
                 borderRadius: 12,
-                letterSpacing: 2,
+                letterSpacing: 1.8,
               }}
             >
-              {theme.badge}
+              {variant.badge}
             </div>
           </div>
           <div
@@ -93,59 +445,36 @@ export async function GET(
             {headline}
           </div>
           {sub ? (
-            <div
-              style={{
-                display: 'flex',
-                fontSize: 38,
-                lineHeight: 1.3,
-                opacity: 0.9,
-              }}
-            >
+            <div style={{ display: 'flex', fontSize: 36, lineHeight: 1.3, opacity: 0.92 }}>
               {sub}
             </div>
           ) : null}
         </div>
 
-        {/* Spec Chips */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 16,
-            padding: '42px 68px 0',
-          }}
-        >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, padding: '32px 64px 0' }}>
           {theme.chips.map(chip => (
             <div
               key={chip}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 14,
-                fontSize: 30,
+                gap: 12,
+                fontSize: 28,
                 fontWeight: 700,
-                padding: '12px 24px',
+                padding: '10px 22px',
                 borderRadius: 999,
-                border: `3px solid ${theme.primary}`,
+                border: `3px solid ${variant.primary}`,
                 background: '#FFFFFF',
                 color: '#111827',
               }}
             >
-              <div
-                style={{
-                  width: 14,
-                  height: 14,
-                  borderRadius: 7,
-                  background: theme.accent,
-                }}
-              />
+              <div style={{ width: 12, height: 12, borderRadius: 6, background: variant.accent }} />
               {chip}
             </div>
           ))}
         </div>
 
-        {/* Clean Document Sheet Preview Card */}
-        <div style={{ display: 'flex', flex: 1, padding: '40px 68px 0' }}>
+        <div style={{ display: 'flex', flex: 1, padding: '32px 64px 0' }}>
           <div
             style={{
               display: 'flex',
@@ -155,64 +484,38 @@ export async function GET(
               background: '#FFFFFF',
               border: '3px solid #E2E8F0',
               borderRadius: 24,
-              padding: '38px 44px',
+              padding: '36px 40px',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                borderBottom: '2px solid #E2E8F0',
-                paddingBottom: 22,
-              }}
-            >
-              <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, color: theme.primary }}>
-                {theme.footerLabel}
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  fontSize: 24,
-                  fontWeight: 700,
-                  color: '#475569',
-                  letterSpacing: 1.5,
-                }}
-              >
-                PRINT &amp; DIGITAL
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 28, padding: '18px 0' }}>
-              {previewRows.map(row => (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              {highlights.map((point, idx) => (
                 <div
-                  key={row.label}
+                  key={point}
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
                     gap: 18,
-                    padding: '18px 22px',
+                    padding: '20px 22px',
                     borderRadius: 14,
-                    background: theme.surface,
+                    background: variant.surface,
                     border: '2px solid #E5E7EB',
                   }}
                 >
-                  <div style={{ display: 'flex', fontSize: 28, fontWeight: 600, color: '#1E293B' }}>
-                    {row.label}
-                  </div>
                   <div
                     style={{
                       display: 'flex',
                       fontSize: 22,
                       fontWeight: 800,
                       color: '#FFFFFF',
-                      background: theme.primary,
-                      padding: '6px 16px',
+                      background: variant.primary,
+                      padding: '8px 14px',
                       borderRadius: 8,
                     }}
                   >
-                    {row.tag}
+                    0{idx + 1}
+                  </div>
+                  <div style={{ display: 'flex', fontSize: 26, lineHeight: 1.38, fontWeight: 600, color: '#1E293B' }}>
+                    {point}
                   </div>
                 </div>
               ))}
@@ -227,45 +530,12 @@ export async function GET(
                 paddingTop: 18,
               }}
             >
-              One-time download · Color &amp; black-and-white print verified
+              {theme.footerLabel} · One-time download · Print verified
             </div>
           </div>
         </div>
 
-        {/* Footer Brand Bar */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '36px 68px 48px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            <div
-              style={{
-                width: 60,
-                height: 60,
-                borderRadius: 16,
-                background: '#2563EB',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#FFFFFF',
-                fontSize: 34,
-                fontWeight: 800,
-              }}
-            >
-              D
-            </div>
-            <div style={{ display: 'flex', fontSize: 34, fontWeight: 800, color: '#0F172A' }}>
-              Dockly
-            </div>
-          </div>
-          <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, color: theme.primary }}>
-            studio.ibrahimzahir.com
-          </div>
-        </div>
+        {footerBar}
       </div>
     ),
     {
