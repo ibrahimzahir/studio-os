@@ -75,11 +75,14 @@ function mapDbProduct(row: {
   };
 }
 
-export async function listMergedPublicProducts(db?: PrismaClient): Promise<PublicProduct[]> {
-  if (!db || !process.env.DATABASE_URL) {
+export async function listMergedPublicProducts(
+  getDb?: (() => PrismaClient) | PrismaClient,
+): Promise<PublicProduct[]> {
+  if (!getDb || !process.env.DATABASE_URL) {
     return [...publicProducts];
   }
   try {
+    const db = typeof getDb === 'function' ? getDb() : getDb;
     const rows = await db.catalogProduct.findMany({
       orderBy: [{ createdAt: 'asc' }],
     });
@@ -102,9 +105,9 @@ export async function listMergedPublicProducts(db?: PrismaClient): Promise<Publi
 
 export async function getMergedPublicProductBySlug(
   slug: string,
-  db?: PrismaClient,
+  getDb?: (() => PrismaClient) | PrismaClient,
 ): Promise<PublicProduct | undefined> {
-  const all = await listMergedPublicProducts(db);
+  const all = await listMergedPublicProducts(getDb);
   return all.find(item => item.slug === slug);
 }
 

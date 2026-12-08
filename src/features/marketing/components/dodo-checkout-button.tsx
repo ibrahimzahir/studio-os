@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Download, Loader2 } from 'lucide-react';
 
 interface DodoCheckoutButtonProps {
@@ -9,6 +9,8 @@ interface DodoCheckoutButtonProps {
   readonly fallbackCheckoutUrl?: string | undefined;
 }
 
+const subscribeNoop = () => () => {};
+
 export function DodoCheckoutButton({
   slug,
   priceUsd,
@@ -16,6 +18,11 @@ export function DodoCheckoutButton({
 }: DodoCheckoutButtonProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const checkoutSuccess = useSyncExternalStore(
+    subscribeNoop,
+    () => new URLSearchParams(window.location.search).get('checkout') === 'success',
+    () => false,
+  );
 
   async function handleCheckout() {
     setLoading(true);
@@ -49,6 +56,11 @@ export function DodoCheckoutButton({
 
   return (
     <div className="space-y-2">
+      {checkoutSuccess ? (
+        <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+          Payment received — check your Dodo receipt or email for your instant download link.
+        </div>
+      ) : null}
       <button
         type="button"
         onClick={handleCheckout}

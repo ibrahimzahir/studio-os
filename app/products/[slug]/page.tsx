@@ -30,14 +30,13 @@ export const dynamic = 'force-dynamic';
 
 interface PageProps {
   readonly params: Promise<{ slug: string }>;
-  readonly searchParams?: Promise<{ checkout?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getMergedPublicProductBySlug(
     slug,
-    process.env.DATABASE_URL ? getDatabase() : undefined,
+    process.env.DATABASE_URL ? getDatabase : undefined,
   );
   if (!product) {
     return {
@@ -48,13 +47,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildProductOgMetadata(product);
 }
 
-export default async function PublicProductPage({ params, searchParams }: PageProps) {
+export default async function PublicProductPage({ params }: PageProps) {
   const { slug } = await params;
-  const query = searchParams ? await searchParams : {};
-  const checkoutSuccess = query.checkout === 'success';
   const product = await getMergedPublicProductBySlug(
     slug,
-    process.env.DATABASE_URL ? getDatabase() : undefined,
+    process.env.DATABASE_URL ? getDatabase : undefined,
   );
   if (!product) notFound();
 
@@ -157,11 +154,6 @@ export default async function PublicProductPage({ params, searchParams }: PagePr
               <p className="mt-1.5 text-xs text-muted-foreground">{product.fileCountLabel}</p>
 
               <div className="mt-4">
-                {checkoutSuccess ? (
-                  <div className="mb-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                    Payment received — check your Dodo receipt or email for your instant download link.
-                  </div>
-                ) : null}
                 {hasCheckout ? (
                   <DodoCheckoutButton
                     slug={product.slug}

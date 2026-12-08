@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default async function ProductsCatalogPage() {
   const r2Base = getR2PublicBaseUrl();
   const catalog = await listMergedPublicProducts(
-    process.env.DATABASE_URL ? getDatabase() : undefined,
+    process.env.DATABASE_URL ? getDatabase : undefined,
   );
 
   return (
