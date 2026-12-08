@@ -14,6 +14,9 @@ check_page() {
   body="$(curl -fsS --max-time 15 "${ORIGIN}${path}")"
   if ! printf '%s' "$body" | grep -qF "$must_contain"; then
     echo "FAIL ${path}: missing expected content '${must_contain}'" >&2
+    echo "--- BODY HEAD ---" >&2
+    printf '%s' "$body" | head -c 600 >&2
+    echo "" >&2
     exit 1
   fi
   if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
