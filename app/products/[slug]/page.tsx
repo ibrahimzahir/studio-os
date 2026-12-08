@@ -15,6 +15,7 @@ import {
 import {
   buildProductOgMetadata,
   getR2PublicBaseUrl,
+  publicProducts,
 } from '@/features/marketing/public-products';
 import { getDatabase } from '@/server/database/client';
 import { getMergedPublicProductBySlug } from '@/server/dal/products';
@@ -26,7 +27,11 @@ import {
 } from '@/features/marketing/components/product-preview-gallery';
 import { LiveBrandCustomizer } from '@/features/marketing/components/live-brand-customizer';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
+
+export function generateStaticParams() {
+  return publicProducts.map(product => ({ slug: product.slug }));
+}
 
 interface PageProps {
   readonly params: Promise<{ slug: string }>;

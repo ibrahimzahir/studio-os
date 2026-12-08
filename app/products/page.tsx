@@ -9,7 +9,7 @@ import { getDatabase } from '@/server/database/client';
 import { listMergedPublicProducts } from '@/server/dal/products';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Dockly Templates — Business Calculators, Menus & Printable Operating Kits',
