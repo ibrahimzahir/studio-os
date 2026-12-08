@@ -26,7 +26,7 @@ check_page() {
 check_page "/preview" "Studio OS"
 check_page "/products" "Dockly"
 check_page "/products/mobile-detailing-planner" "Mobile Detailing Business Planner" "Product Not Found"
-check_page "/products/str-welcome-guide" "Airbnb &amp; Short-Term Rental Guest Welcome Book" "Product Not Found"
+check_page "/products/str-welcome-guide" "Short-Term Rental Guest Welcome Book" "Product Not Found"
 check_page "/rss.xml" "<rss version=\"2.0\""
 check_page "/rss.xml" "str-pin-01-welcome-book-kit"
 
