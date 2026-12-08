@@ -29,7 +29,8 @@ export interface PublicProduct {
   readonly description: string;
   readonly priceUsd: number;
   readonly fileCountLabel: string;
-  readonly checkoutUrl?: string;
+  readonly dodoProductId?: string | undefined;
+  readonly checkoutUrl?: string | undefined;
   readonly audience: string;
   readonly category: string;
   readonly statusLabel: string;
@@ -61,6 +62,7 @@ export const publicProducts: readonly PublicProduct[] = [
       'Deterministic 3-tab Excel and Google Sheets job-costing calculator (no macros), printable tiered service menu, 1-page pre-service vehicle inspection checklist with 5-view outline, and 15-minute quick-start guide in US Letter and A4 formats.',
     priceUsd: 9.99,
     fileCountLabel: '7 files · Excel/Sheets + US Letter & A4 PDFs',
+    dodoProductId: 'pdt_0NteSShLLbbgCxkc7VsUN',
     checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NteSShLLbbgCxkc7VsUN?quantity=1',
     audience: 'Solo operators and small-crew mobile auto detailers',
     category: 'Operations & Pricing Toolkit',

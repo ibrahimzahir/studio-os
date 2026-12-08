@@ -7,6 +7,8 @@ import { getDatabase } from '../database/client';
 import { AccessError, authorize, type Principal } from '../auth/authorization';
 import { opportunityDal } from '../dal/opportunities';
 import { administrationDal } from '../dal/administration';
+import { productDal } from '../dal/products';
+import { getDodoConfig, listDodoProducts } from '../payments/dodo';
 export function buildApi() {
   const app = Fastify({ logger: false, bodyLimit: 32768, trustProxy: false });
   app.setErrorHandler((error, _request, reply) => {
@@ -52,6 +54,24 @@ export function buildApi() {
   app.get('/api/me', async request => { const actor = await principal(request.headers); return { id: actor.id, role: actor.role, twoFactorEnabled: actor.twoFactorEnabled }; });
   app.get('/api/opportunities', async request => opportunityDal(getDatabase()).list(await principal(request.headers), request.query));
   app.post('/api/opportunities', async request => opportunityDal(getDatabase()).create(await principal(request.headers), request.body));
+  app.get('/api/studio/products', async request => {
+    const data = await productDal(getDatabase()).listForStudio(await principal(request.headers));
+    const dodo = getDodoConfig();
+    return {
+      ...data,
+      dodo: {
+        apiConfigured: Boolean(dodo.apiKey),
+        webhookConfigured: Boolean(dodo.webhookSecret),
+        environment: dodo.environment,
+      },
+    };
+  });
+  app.post('/api/studio/products', async request => productDal(getDatabase()).upsertProduct(await principal(request.headers), request.body));
+  app.get('/api/studio/products/dodo', async request => {
+    authorize(await principal(request.headers), 'opportunities:read');
+    const items = await listDodoProducts();
+    return { items };
+  });
   app.patch<{ Params: { id: string } }>('/api/admin/users/:id/status', async request => administrationDal(getDatabase()).setUserStatus(await principal(request.headers), request.params.id, request.body));
   app.put('/api/admin/maintenance', async request => administrationDal(getDatabase()).setMaintenance(await principal(request.headers), request.body));
   app.get('/api/health/live', async () => ({ status: 'ok' }));

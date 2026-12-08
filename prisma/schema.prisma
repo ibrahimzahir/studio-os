@@ -114,3 +114,44 @@ model AuditEvent {
   createdAt DateTime @default(now())
   @@index([studioId, createdAt])
 }
+model CatalogProduct {
+  id String @id @default(uuid())
+  studioId String
+  slug String @unique @db.VarChar(80)
+  title String @db.VarChar(180)
+  subtitle String @db.VarChar(400)
+  description String @db.VarChar(1200)
+  priceCents Int
+  fileCountLabel String @db.VarChar(160)
+  audience String @db.VarChar(240)
+  category String @db.VarChar(120)
+  statusLabel String @db.VarChar(120) @default("One-Time Purchase · No Subscription")
+  ogImageR2Key String @db.VarChar(240) @default("pins/mobile-detailing/pin-04-complete-detailing-toolkit.png")
+  ogImageAlt String @db.VarChar(300) @default("Product preview")
+  highlights Json @default("[]")
+  deliverables Json @default("[]")
+  faqs Json @default("[]")
+  dodoProductId String? @db.VarChar(120)
+  checkoutUrl String? @db.VarChar(500)
+  published Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([studioId, published, createdAt])
+}
+model DodoOrder {
+  id String @id @default(uuid())
+  dodoPaymentId String @unique @db.VarChar(160)
+  webhookEventId String? @unique @db.VarChar(160)
+  productSlug String? @db.VarChar(80)
+  dodoProductId String? @db.VarChar(120)
+  customerEmail String? @db.VarChar(320)
+  customerName String? @db.VarChar(200)
+  currency String @default("USD") @db.VarChar(12)
+  totalCents Int @default(0)
+  status String @db.VarChar(40)
+  rawPayload Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, createdAt])
+  @@index([dodoProductId])
+}

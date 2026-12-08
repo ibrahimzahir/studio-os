@@ -14,9 +14,11 @@ import {
 } from 'lucide-react';
 import {
   buildProductOgMetadata,
-  getPublicProductBySlug,
   getR2PublicBaseUrl,
 } from '@/features/marketing/public-products';
+import { getDatabase } from '@/server/database/client';
+import { getMergedPublicProductBySlug } from '@/server/dal/products';
+import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import {
   ProductPreviewGallery,
@@ -24,13 +26,19 @@ import {
 } from '@/features/marketing/components/product-preview-gallery';
 import { LiveBrandCustomizer } from '@/features/marketing/components/live-brand-customizer';
 
+export const dynamic = 'force-dynamic';
+
 interface PageProps {
   readonly params: Promise<{ slug: string }>;
+  readonly searchParams?: Promise<{ checkout?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getPublicProductBySlug(slug);
+  const product = await getMergedPublicProductBySlug(
+    slug,
+    process.env.DATABASE_URL ? getDatabase() : undefined,
+  );
   if (!product) {
     return {
       title: 'Product Not Found | Dockly',
@@ -40,13 +48,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildProductOgMetadata(product);
 }
 
-export default async function PublicProductPage({ params }: PageProps) {
+export default async function PublicProductPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
-  const product = getPublicProductBySlug(slug);
+  const query = searchParams ? await searchParams : {};
+  const checkoutSuccess = query.checkout === 'success';
+  const product = await getMergedPublicProductBySlug(
+    slug,
+    process.env.DATABASE_URL ? getDatabase() : undefined,
+  );
   if (!product) notFound();
 
   const r2Base = getR2PublicBaseUrl();
   const checkoutUrl = product.checkoutUrl || process.env.PRODUCT_CHECKOUT_URL?.trim() || undefined;
+  const hasCheckout = Boolean(checkoutUrl || product.dodoProductId);
 
   const resolvedSheets: ResolvedPreviewSheet[] = product.previewSheets.map(sheet => ({
     id: sheet.id,
@@ -143,14 +157,17 @@ export default async function PublicProductPage({ params }: PageProps) {
               <p className="mt-1.5 text-xs text-muted-foreground">{product.fileCountLabel}</p>
 
               <div className="mt-4">
-                {checkoutUrl ? (
-                  <a
-                    href={checkoutUrl}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xs transition-opacity hover:opacity-95"
-                  >
-                    <Download className="size-4" />
-                    <span>Buy &amp; Instant Download — ${product.priceUsd.toFixed(2)}</span>
-                  </a>
+                {checkoutSuccess ? (
+                  <div className="mb-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                    Payment received — check your Dodo receipt or email for your instant download link.
+                  </div>
+                ) : null}
+                {hasCheckout ? (
+                  <DodoCheckoutButton
+                    slug={product.slug}
+                    priceUsd={product.priceUsd}
+                    fallbackCheckoutUrl={checkoutUrl}
+                  />
                 ) : (
                   <a
                     href="#whats-included"
@@ -163,7 +180,7 @@ export default async function PublicProductPage({ params }: PageProps) {
               </div>
 
               <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
-                {checkoutUrl
+                {hasCheckout
                   ? 'Instant ZIP download after payment · Clean unwatermarked files · No account needed'
                   : 'Purchased ZIP includes clean unwatermarked PDFs (US Letter & A4) + Excel/Sheets workbook'}
               </p>

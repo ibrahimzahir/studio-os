@@ -4,9 +4,12 @@ import { Eye } from 'lucide-react';
 import {
   getPublicSiteOrigin,
   getR2PublicBaseUrl,
-  publicProducts,
 } from '@/features/marketing/public-products';
+import { getDatabase } from '@/server/database/client';
+import { listMergedPublicProducts } from '@/server/dal/products';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Dockly Templates — Business Calculators, Menus & Printable Operating Kits',
@@ -16,8 +19,11 @@ export const metadata: Metadata = {
   alternates: { canonical: `${getPublicSiteOrigin()}/products` },
 };
 
-export default function ProductsCatalogPage() {
+export default async function ProductsCatalogPage() {
   const r2Base = getR2PublicBaseUrl();
+  const catalog = await listMergedPublicProducts(
+    process.env.DATABASE_URL ? getDatabase() : undefined,
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -44,7 +50,7 @@ export default function ProductsCatalogPage() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {publicProducts.map(product => {
+          {catalog.map(product => {
             const coverSheet = product.previewSheets[0];
             const thumbUrl = coverSheet
               ? `${r2Base}/${coverSheet.r2Key}`
