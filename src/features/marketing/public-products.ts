@@ -59,8 +59,9 @@ export const publicProducts: readonly PublicProduct[] = [
     subtitle: 'Stop guessing prices or losing profit to markup math. Quote every vehicle by target margin and run professional clipboard walkarounds — zero monthly software fees.',
     description:
       'Deterministic 3-tab Excel and Google Sheets job-costing calculator (no macros), printable tiered service menu, 1-page pre-service vehicle inspection checklist with 5-view outline, and 15-minute quick-start guide in US Letter and A4 formats.',
-    priceUsd: 24.99,
+    priceUsd: 9.99,
     fileCountLabel: '7 files · Excel/Sheets + US Letter & A4 PDFs',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NteSShLLbbgCxkc7VsUN?quantity=1',
     audience: 'Solo operators and small-crew mobile auto detailers',
     category: 'Operations & Pricing Toolkit',
     statusLabel: 'One-Time Purchase · No Subscription',
