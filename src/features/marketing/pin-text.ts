@@ -52,6 +52,36 @@ export function pinTheme(productSlug: string): PinVisualTheme {
       chips: ['US Letter & A4', 'Grayscale Safe', 'No Subscription'],
     };
   }
+  if (productSlug === 'small-business-bookkeeping') {
+    return {
+      primary: '#115E59',
+      accent: '#FBBF24',
+      surface: '#F0FDFA',
+      badge: 'BOOKKEEPING + P&L KIT',
+      footerLabel: 'Google Sheets & Excel',
+      chips: ['Automated P&L', 'Tax Prep Ready', 'No Subscription'],
+    };
+  }
+  if (productSlug === 'freelancer-client-os') {
+    return {
+      primary: '#9A3412',
+      accent: '#FBBF24',
+      surface: '#FFF7ED',
+      badge: 'FREELANCER CLIENT KIT',
+      footerLabel: 'Invoice, Onboarding & Tax',
+      chips: ['US Letter & A4', 'Sheets + PDF', 'No Subscription'],
+    };
+  }
+  if (productSlug === 'etsy-seller-profit-tracker') {
+    return {
+      primary: '#4C1D95',
+      accent: '#F59E0B',
+      surface: '#FAF5FF',
+      badge: 'SELLER PROFIT TRACKER',
+      footerLabel: 'Fees, COGS & Margin',
+      chips: ['Google Sheets & Excel', 'Break-Even Math', 'No Subscription'],
+    };
+  }
   return {
     primary: '#1D4ED8',
     accent: '#F59E0B',

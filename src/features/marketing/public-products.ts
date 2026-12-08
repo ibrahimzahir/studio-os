@@ -299,6 +299,186 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
   },
+  {
+    slug: 'small-business-bookkeeping',
+    title: 'Small Business Bookkeeping & P&L Spreadsheet Kit – Excel & Google Sheets',
+    subtitle: 'Track every dollar of income, expenses, and tax deductions in one automated workbook — built as a clean one-time alternative to monthly accounting software.',
+    description:
+      'Automated monthly and annual Profit & Loss (P&L) dashboard, income & expense transaction log, tax-category summary, and invoice tracker in Google Sheets and Excel (no macros), plus printable US Letter & A4 quick-start PDF.',
+    priceUsd: 19.99,
+    fileCountLabel: '5 files · Excel/Sheets + US Letter & A4 PDFs',
+    audience: 'Small business owners, solopreneurs, and side-hustle founders',
+    category: 'Bookkeeping & Finance Spreadsheets',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/mobile-detailing/pin-01-job-costing-calculator.png',
+    ogImageAlt: 'Preview of the Small Business Bookkeeping & P&L Spreadsheet Kit.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: 'Automated P&L Dashboard',
+        format: 'XLSX + Google Sheets',
+        summary: 'Monthly and annual revenue, expense, and net profit overview.',
+        bullets: [
+          'Zero-macro native formulas (SUMIFS) that work in Excel & Google Sheets',
+          'Automatic monthly breakdown and category expense totals',
+          'Built-in profit margin and cash-flow summary cards',
+        ],
+      },
+      {
+        number: '02',
+        name: 'Income & Expense Transaction Log',
+        format: 'XLSX + Google Sheets',
+        summary: 'Plug-and-play ledger designed for fast weekly updates.',
+        bullets: [
+          'Dropdown tax categories for clean year-end tax prep',
+          'Supports bank CSV copy-paste without breaking formulas',
+        ],
+      },
+      {
+        number: '03',
+        name: 'Tax-Prep & Quick-Start Guide',
+        format: 'US Letter & A4 PDF',
+        summary: '5-minute setup checklist with sample entries.',
+        bullets: [
+          'Step-by-step category mapping for Schedule C style summaries',
+          'Crisp print-verified checklist for weekly 10-minute bookkeeping',
+        ],
+      },
+    ],
+    highlights: [
+      'Google Sheets & Excel compatible (no VBA macros)',
+      'Automated monthly Profit & Loss & tax category summary',
+      'Clean one-time purchase — zero monthly accounting fees',
+      'Includes 5-minute quick-start setup guide with sample data',
+    ],
+    faqs: [
+      {
+        question: 'Does this bookkeeping spreadsheet work in both Excel and Google Sheets?',
+        answer: 'Yes. It uses clean native formulas with zero macros so both Google Sheets and Microsoft Excel calculate automatically.',
+      },
+      {
+        question: 'Is this a monthly subscription?',
+        answer: 'No. Pay once and use the workbook across as many tax years as you like.',
+      },
+    ],
+  },
+  {
+    slug: 'freelancer-client-os',
+    title: 'Freelancer Invoice, Client Onboarding & Tax Kit – Templates & Tracker',
+    subtitle: 'Look polished from first proposal to final payment. Minimalist invoice, client welcome packet, rate calculator, and quarterly tax checklist in one kit.',
+    description:
+      'Complete freelancer operating kit: automated project rate & margin calculator, minimalist printable/fillable invoice template, client onboarding welcome packet, and quarterly tax prep checklist in Excel, Google Sheets, US Letter & A4 PDFs.',
+    priceUsd: 19.99,
+    fileCountLabel: '5 files · Excel/Sheets + US Letter & A4 PDFs',
+    audience: 'Freelancers, consultants, designers, and solo service providers',
+    category: 'Freelancer Operations & Client Kits',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt: 'Preview of the Freelancer Invoice, Client Onboarding & Tax Kit.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: 'Minimalist Invoice & Payment Tracker',
+        format: 'US Letter & A4 PDF + Sheets',
+        summary: 'Clean, client-ready invoice paired with an unpaid-invoice log.',
+        bullets: [
+          'Clear line-item billing, payment terms, and late-fee policy block',
+          'Tracks sent, pending, and paid invoices in one view',
+        ],
+      },
+      {
+        number: '02',
+        name: 'Client Onboarding Welcome Packet',
+        format: 'US Letter & A4 PDF',
+        summary: 'Set scope, communication hours, and milestones on Day 1.',
+        bullets: [
+          'Prevents scope creep with clear revision and timeline expectations',
+          'Print-verified in both color and grayscale',
+        ],
+      },
+      {
+        number: '03',
+        name: 'Freelance Rate & Quarterly Tax Sheet',
+        format: 'XLSX + Google Sheets',
+        summary: 'Price projects by target hourly net and set aside tax automatically.',
+        bullets: [
+          'Factor billable vs. admin hours before quoting a flat-rate project',
+          'Quarterly estimated tax reserve tracker included',
+        ],
+      },
+    ],
+    highlights: [
+      'Client-ready minimalist invoice & onboarding packet',
+      'Project rate calculator built for real billable hours',
+      'Quarterly tax reserve & deduction checklist',
+      'US Letter & A4 print-verified, zero recurring software fees',
+    ],
+    faqs: [
+      {
+        question: 'Can I customize the invoice and onboarding pages with my own business details?',
+        answer: 'Yes. Editable spreadsheet and printable PDF formats let you fill in your business name, terms, and rates cleanly.',
+      },
+      {
+        question: 'Do I need paid software to open the kit?',
+        answer: 'No. Everything opens in free Google Sheets, Microsoft Excel, or any standard PDF reader.',
+      },
+    ],
+  },
+  {
+    slug: 'etsy-seller-profit-tracker',
+    title: 'Etsy & E-Commerce Fee, COGS & Profit Margin Tracker – Sheets & Excel',
+    subtitle: 'Know your real net profit after listing fees, transaction fees, shipping labels, and material costs — stop guessing which products actually make money.',
+    description:
+      'E-commerce profit and inventory tracker for Etsy, Shopify, and digital/handmade sellers. Calculates listing fees, payment processing, shipping, Cost of Goods Sold (COGS), and net profit margin per product in Google Sheets and Excel.',
+    priceUsd: 17.99,
+    fileCountLabel: '4 files · Excel/Sheets + Pricing Guide PDF',
+    audience: 'Etsy sellers, Shopify store owners, and digital/handmade creators',
+    category: 'E-Commerce Pricing & Profit Calculators',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/mobile-detailing/pin-04-complete-detailing-toolkit.png',
+    ogImageAlt: 'Preview of the Etsy & E-Commerce Fee, COGS & Profit Margin Tracker.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: 'Fee & Profit Margin Calculator',
+        format: 'XLSX + Google Sheets',
+        summary: 'Model listing, transaction, offsite-ad, and payment fees before pricing.',
+        bullets: [
+          'Shows exact break-even price and net margin % per SKU',
+          'Works for both physical shipped goods and zero-shipping digital downloads',
+        ],
+      },
+      {
+        number: '02',
+        name: 'COGS & Inventory Log',
+        format: 'XLSX + Google Sheets',
+        summary: 'Track material costs, packaging, and stock levels.',
+        bullets: [
+          'Calculates unit cost per item from bulk supply purchases',
+          'Highlights top-margin bestsellers vs. low-profit SKUs',
+        ],
+      },
+    ],
+    highlights: [
+      'Accounts for marketplace fees, shipping, and COGS automatically',
+      'Works for both physical handmade shops and digital templates',
+      'Zero macros — works cleanly in Google Sheets and Excel',
+      'Includes quick-start pricing strategy guide PDF',
+    ],
+    faqs: [
+      {
+        question: 'Does this work for digital-only Etsy or Gumroad shops?',
+        answer: 'Yes. Set shipping and physical packaging to zero and the calculator tracks platform fees and net margin per digital sale.',
+      },
+      {
+        question: 'Are the formulas locked or editable?',
+        answer: 'Summary formulas are cleanly structured and you can adjust fee percentages anytime if a marketplace updates its rates.',
+      },
+    ],
+  },
 ];
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {

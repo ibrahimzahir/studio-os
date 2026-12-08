@@ -464,6 +464,114 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-17T18:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'bk-auto-01-bookkeeping-spreadsheet',
+    board: 'Small Business Bookkeeping & Profit Spreadsheets',
+    title: 'Small Business Bookkeeping Spreadsheet – Automated P&L in Sheets & Excel',
+    description:
+      'Replace monthly accounting subscriptions with a clean one-time Google Sheets and Excel bookkeeping workbook. Automatically calculates monthly Profit & Loss, cash flow, and tax-ready expense categories with zero macros. #smallbusinessbookkeeping #googlesheetstemplate #bookkeeping',
+    altText:
+      'Dockly pin for the Automated Small Business Bookkeeping & Profit & Loss Spreadsheet Kit in Google Sheets and Excel.',
+    productSlug: 'small-business-bookkeeping',
+    publishAt: '2026-12-18T08:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'fl-auto-01-minimalist-invoice-kit',
+    board: 'Freelancer Templates, Invoices & Client Kits',
+    title: 'Minimalist Freelance Invoice & Payment Tracker – Printable & Digital',
+    description:
+      'Send clean, client-ready invoices and track sent, pending, and paid bills in one place. Includes US Letter and A4 printable PDFs plus a Google Sheets & Excel payment log with zero subscriptions. #freelanceinvoice #invoicetemplate #freelancetips',
+    altText:
+      'Dockly pin for the Minimalist Freelance Invoice Template and Payment Tracker inside the Freelancer Client Kit.',
+    productSlug: 'freelancer-client-os',
+    publishAt: '2026-12-18T13:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-auto-01-etsy-fee-calculator',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'Etsy Fee & Profit Margin Calculator – Know Real Net Profit Per Order',
+    description:
+      'Stop guessing whether your handmade or digital products make money. Model listing fees, transaction fees, shipping labels, and material costs in Excel & Google Sheets to price every SKU profitably. #etsysellertips #etsyspreadsheet #profitmargin',
+    altText:
+      'Dockly pin for the Etsy & E-Commerce Fee and Profit Margin Calculator spreadsheet.',
+    productSlug: 'etsy-seller-profit-tracker',
+    publishAt: '2026-12-18T18:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bk-auto-02-tax-prep-expense-log',
+    board: 'Small Business Bookkeeping & Profit Spreadsheets',
+    title: 'Tax-Prep Expense Tracker – Categorize Business Deductions in 10 Min/Week',
+    description:
+      'Organize receipts, software, mileage, and supplies into clean tax-ready categories all year round. Paste bank CSV rows straight into the transaction ledger with native SUMIFS formulas — works in Excel and Google Sheets. #taxprep #smallbusinessfinance #expensetracker',
+    altText:
+      'Dockly pin for the Tax-Prep Business Expense Tracker and Category Summary sheet.',
+    productSlug: 'small-business-bookkeeping',
+    publishAt: '2026-12-19T08:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'fl-auto-02-client-onboarding-packet',
+    board: 'Freelancer Templates, Invoices & Client Kits',
+    title: 'Freelance Client Onboarding Welcome Packet – Stop Scope Creep Early',
+    description:
+      'Set clear project timelines, communication hours, revision limits, and payment milestones on Day 1. Print-verified in US Letter and A4 for consultants, designers, and solo service businesses. #clientonboarding #freelancebusiness #solopreneur',
+    altText:
+      'Dockly pin for the Freelance Client Onboarding Welcome Packet printable template.',
+    productSlug: 'freelancer-client-os',
+    publishAt: '2026-12-19T13:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-auto-02-cogs-inventory-tracker',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'COGS & Handmade Inventory Spreadsheet – Track Supply Cost Per Unit',
+    description:
+      'Turn bulk supply purchases into exact unit costs, track packaging overhead, and spot your highest-margin bestsellers across Etsy, Shopify, or digital downloads. Zero macros in Excel & Google Sheets. #inventorytracker #smallbusinessowner #etsyshop',
+    altText:
+      'Dockly pin for the COGS and Handmade Inventory Spreadsheet inside the Etsy Seller Profit Tracker.',
+    productSlug: 'etsy-seller-profit-tracker',
+    publishAt: '2026-12-19T18:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bk-auto-03-monthly-cashflow-dashboard',
+    board: 'Small Business Bookkeeping & Profit Spreadsheets',
+    title: 'Monthly Cash Flow & Net Profit Dashboard – Zero-Macro Business Sheet',
+    description:
+      'See every month side by side: gross revenue, operating expenses, net profit, and margin percentage in one clean spreadsheet dashboard. Built for solo founders who want clarity without QuickBooks fees. #cashflow #businessplanner #googlesheets',
+    altText:
+      'Dockly pin for the Monthly Cash Flow & Net Profit Dashboard spreadsheet.',
+    productSlug: 'small-business-bookkeeping',
+    publishAt: '2026-12-20T08:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'fl-auto-03-rate-and-quarterly-tax',
+    board: 'Freelancer Templates, Invoices & Client Kits',
+    title: 'Freelance Hourly Rate & Quarterly Tax Reserve Calculator – Sheets & PDF',
+    description:
+      'Price flat-rate projects around real billable vs. admin hours and automatically track what to set aside for quarterly estimated taxes. Includes Excel/Sheets workbook and printable US Letter & A4 checklists. #freelancerates #quarterlytaxes #sidehustle',
+    altText:
+      'Dockly pin for the Freelance Rate & Quarterly Tax Reserve Calculator.',
+    productSlug: 'freelancer-client-os',
+    publishAt: '2026-12-20T13:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-auto-03-digital-vs-physical-margin',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'Digital & Handmade Product Pricing Guide – Break-Even Before You List',
+    description:
+      'Compare break-even prices, discount room, and real net profit for digital templates and shipped products before publishing a listing. Includes Excel, Google Sheets, and printable pricing strategy guide. #digitalproducts #etsyseller #pricingstrategy',
+    altText:
+      'Dockly pin for the Digital & Handmade Product Pricing Guide and Break-Even Calculator.',
+    productSlug: 'etsy-seller-profit-tracker',
+    publishAt: '2026-12-20T18:30:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {

@@ -32,18 +32,36 @@ export async function GET(
   const headlineSize =
     headline.length <= 24 ? 88 : headline.length <= 36 ? 76 : headline.length <= 48 ? 66 : 58;
 
-  const isDetailing = item.productSlug === 'mobile-detailing-planner';
-  const statBoxes = isDetailing
-    ? [
-        { kpi: '40%', label: 'Target Margin' },
-        { kpi: '3-Tab', label: 'Excel + Sheets' },
-        { kpi: 'US + A4', label: 'Print Verified' },
-      ]
-    : [
-        { kpi: '4 Pages', label: 'Binder Ready' },
-        { kpi: '5 Min', label: 'Guest Checkout' },
-        { kpi: 'US + A4', label: 'Grayscale Safe' },
-      ];
+  const statBoxes =
+    item.productSlug === 'mobile-detailing-planner'
+      ? [
+          { kpi: '40%', label: 'Target Margin' },
+          { kpi: '3-Tab', label: 'Excel + Sheets' },
+          { kpi: 'US + A4', label: 'Print Verified' },
+        ]
+      : item.productSlug === 'str-welcome-guide'
+        ? [
+            { kpi: '4 Pages', label: 'Binder Ready' },
+            { kpi: '5 Min', label: 'Guest Checkout' },
+            { kpi: 'US + A4', label: 'Grayscale Safe' },
+          ]
+        : item.productSlug === 'small-business-bookkeeping'
+          ? [
+              { kpi: 'Auto P&L', label: 'Monthly + Year' },
+              { kpi: 'Zero', label: 'Macros Needed' },
+              { kpi: 'Tax Ready', label: 'Category Log' },
+            ]
+          : item.productSlug === 'freelancer-client-os'
+            ? [
+                { kpi: '5 Files', label: 'Client Ready' },
+                { kpi: 'Rate Calc', label: 'Net Hourly' },
+                { kpi: 'US + A4', label: 'Invoice + Tax' },
+              ]
+            : [
+                { kpi: 'Net %', label: 'After All Fees' },
+                { kpi: 'COGS', label: 'Inventory Log' },
+                { kpi: 'Sheets', label: '+ Excel Ready' },
+              ];
 
   const footerBar = (
     <div

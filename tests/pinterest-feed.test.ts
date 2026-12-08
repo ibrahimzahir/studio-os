@@ -22,7 +22,7 @@ const FORBIDDEN_HOLIDAYS = /\b(christmas|easter|halloween|valentine|st\.?\s*patr
 
 describe('Pinterest feed invariants & gating', () => {
   it('enforces unique ids, unique images, length limits, ascending schedule, and secular content', () => {
-    expect(pinterestFeedItems.length).toBe(36);
+    expect(pinterestFeedItems.length).toBe(45);
 
     const ids = new Set<string>();
     const imageUrls = new Set<string>();
@@ -55,7 +55,7 @@ describe('Pinterest feed invariants & gating', () => {
   });
 
   it('releases the approved Mobile Detailing, STR Welcome Book, and auto-scheduled pins on schedule', () => {
-    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(36);
+    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(45);
 
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T15:59:00+05:00'))).toHaveLength(0);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T16:01:00+05:00')).map(p => p.id)).toEqual([
@@ -67,6 +67,7 @@ describe('Pinterest feed invariants & gating', () => {
     expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T11:00:00+05:00'))).toHaveLength(9);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T19:00:00+05:00'))).toHaveLength(10);
     expect(selectDuePins(pinterestFeedItems, new Date('2026-12-18T00:00:00+05:00'))).toHaveLength(36);
+    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-21T00:00:00+05:00'))).toHaveLength(45);
 
     const xml = renderPinterestRssXml(pinterestFeedItems, {
       now: new Date('2026-11-25T16:01:00+05:00'),
@@ -195,9 +196,9 @@ describe('Pinterest feed invariants & gating', () => {
       pinterestFeedItems,
       new Date('2026-12-04T14:50:00+05:00'),
     );
-    expect(summary.totalApproved).toBe(36);
+    expect(summary.totalApproved).toBe(45);
     expect(summary.liveCount).toBe(9);
-    expect(summary.upcomingCount).toBe(27);
+    expect(summary.upcomingCount).toBe(36);
     expect(summary.todayDate).toBe('2026-12-04');
     expect(summary.todayPins.map(p => p.id)).toEqual([
       'mdp-auto-05-margin-vs-markup',
