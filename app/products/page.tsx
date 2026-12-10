@@ -148,6 +148,28 @@ export default async function ProductsCatalogPage() {
           })}
         </div>
       </main>
+
+      <footer className="border-t border-border/80 bg-card/60">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-muted-foreground">
+          <span>&copy; {new Date().getFullYear()} Dockly · Studio OS</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/tools/maldives-calculator" className="hover:text-foreground">
+              Free Maldives Calculator
+            </Link>
+            <Link href="/tools/etsy-fee-calculator" className="hover:text-foreground">
+              Free Etsy Calculator
+            </Link>
+            <a
+              href="https://bioclock.app/games"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              Free Classroom Games &amp; Worksheets (bioclock.app)
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
