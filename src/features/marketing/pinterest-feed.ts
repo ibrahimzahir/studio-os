@@ -739,6 +739,32 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-27T10:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'nr-free-01-countdown-kit',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Free 3-Page Ramadan 2027 Countdown & Kids Star Chart PDF',
+    description:
+      'Download our free 3-page Ramadan 2027 countdown kit with a family prep checklist and kids first-fast star chart — zero signup needed at Noor Family Studio. #ramadan2027 #freeramadanprintable #muslimkids',
+    altText:
+      'Free 3-page Ramadan 2027 countdown and kids star chart PDF.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    publishAt: '2026-12-13T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'nr-free-02-zakat-estimator',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Free 2.5% Zakat Calculator + Printable Ramadan Family Planner',
+    description:
+      'Estimate your 2.5% Zakat online in seconds and download our free 3-page Ramadan 2027 countdown kit at Noor Family Studio. #zakatcalculator #ramadanprep #ramadan2027',
+    altText:
+      'Free 2.5% Zakat calculator and Ramadan 2027 printable countdown.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    publishAt: '2026-12-14T10:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {

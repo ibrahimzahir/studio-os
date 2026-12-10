@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
+import { Check, Download } from 'lucide-react';
 import {
   getPublicProductBySlug,
   getPublicSiteOrigin,
 } from '@/features/marketing/public-products';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
+import { NoorZakatEstimator } from '@/features/marketing/components/noor-zakat-estimator';
 
 export const metadata: Metadata = {
   title: 'Noor Family Studio — Ramadan 2027 Printable Planners & Kids Charts',
@@ -103,8 +104,27 @@ export default function NoorFamilyStudioPage() {
                 View full deliverable details &amp; FAQ &rarr;
               </Link>
             </div>
+
+            <div className="mt-5 rounded-xl border border-emerald-700/20 bg-emerald-900/5 p-4">
+              <div className="text-xs font-semibold text-foreground">
+                Start With Our Free 3-Page Ramadan 2027 Countdown Kit
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Try our 30-day family countdown, prep checklist &amp; kids first-fast star chart free — no email required.
+              </p>
+              <a
+                href="/noor/freebie"
+                download="ramadan-2027-freebie-countdown.pdf"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-emerald-700/35 bg-background px-3.5 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-900/10 dark:text-emerald-300"
+              >
+                <Download className="size-3.5" />
+                <span>Download Free 3-Page PDF</span>
+              </a>
+            </div>
           </aside>
         </div>
+
+        <NoorZakatEstimator priceUsd={priceUsd} checkoutUrl={product?.checkoutUrl} />
       </main>
     </div>
   );
