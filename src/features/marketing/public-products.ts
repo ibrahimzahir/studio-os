@@ -598,6 +598,54 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
   },
+  {
+    slug: 'maldives-guesthouse-welcome-kit',
+    title: 'Maldives Guesthouse Welcome Book & Direct-Quote Kit (B2B)',
+    subtitle: 'Cut repetitive WhatsApp questions and save 15%–18% OTA commissions on direct bookings. Tailored for local island guesthouses across Maafushi, Ukulhas, Dhigurah & Thulusdhoo.',
+    description:
+      'Complete B2B kit for Maldives local island guesthouses: 4-page printable Guest Welcome Book (Wi-Fi, MLE speedboat times, Bikini Beach rules, excursions, IMUGA & checkout) plus zero-macro Excel/Google Sheets Direct-Quote & Tax Calculator (10% Service Charge, 17% TGST, $6 Green Tax & MVR).',
+    priceUsd: 19.99,
+    fileCountLabel: '2 files · Excel/Sheets Quote Calc + 4-Page Guest Binder PDF',
+    audience: 'Maldives guesthouse owners, boutique island hotels, and local tour operators',
+    category: 'Hospitality & Maldives B2B Toolkits',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt: 'Preview of the Maldives Guesthouse Welcome Book and Direct-Quote Calculator.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: 'Direct-Booking Quote & OTA Savings Calculator',
+        format: 'XLSX + Google Sheets',
+        summary: 'Quote direct WhatsApp inquiries in seconds with all Maldives taxes included.',
+        bullets: [
+          'Auto-calculates 10% Service Charge + 17% TGST + $6 Green Tax + Speedboat transfers',
+          'Shows exact 15%–18% OTA commission saved per direct booking',
+        ],
+      },
+      {
+        number: '02',
+        name: '4-Page Maldives Guesthouse Welcome Book',
+        format: 'Printable PDF',
+        summary: 'Room-ready guest binder covering Wi-Fi, boat times, Bikini Beach, and excursions.',
+        bullets: [
+          'Includes Friday ferry reminders, Bikini Beach etiquette, and IMUGA departure check',
+          'Helps reception upsell snorkeling, sandbank, and fishing excursions',
+        ],
+      },
+    ],
+    highlights: [
+      'Built specifically for Maldives local island guesthouse operations',
+      'Helps convert WhatsApp inquiries into direct bookings without OTA fees',
+      'Zero macros — works in Excel, Google Sheets, and any PDF printer',
+    ],
+    faqs: [
+      {
+        question: 'Can we get a custom-branded version with our guesthouse logo and boat times?',
+        answer: 'Yes! Visit /maldives-guesthouses for our $350 Done-For-You branded guesthouse setup.',
+      },
+    ],
+  },
 ];
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {
