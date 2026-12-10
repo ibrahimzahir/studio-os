@@ -40,6 +40,9 @@ export default async function ProductsCatalogPage() {
             <Link href="/tools/maldives-calculator" className="text-primary hover:underline">
               Free Maldives Calculator
             </Link>
+            <Link href="/services" className="hover:text-foreground">
+              Custom Services
+            </Link>
             <span>US Letter &amp; A4 · Zero Subscriptions</span>
           </div>
         </div>
@@ -162,12 +165,12 @@ export default async function ProductsCatalogPage() {
                 We build bespoke zero-macro Excel/Google Sheets tools, interactive web calculators, and automated digital storefront setups tailored to your business.
               </p>
             </div>
-            <a
-              href="mailto:gosoftwarelicenses@gmail.com?subject=Custom%20Dockly%20Setup%20Inquiry"
+            <Link
+              href="/services"
               className="inline-flex shrink-0 items-center justify-center rounded-lg border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
             >
-              Request Custom Setup &rarr;
-            </a>
+              View Fixed-Price Services &rarr;
+            </Link>
           </div>
         </section>
       </main>
