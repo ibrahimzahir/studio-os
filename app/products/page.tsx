@@ -147,6 +147,29 @@ export default async function ProductsCatalogPage() {
             );
           })}
         </div>
+
+        {/* Tier 3 Done-For-You Custom Setup Service CTA */}
+        <section className="mt-12 rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="space-y-1.5">
+              <span className="inline-block rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+                Done-For-You Service · Starting at $300
+              </span>
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
+                Need a Custom Calculator, Spreadsheet, or Automated Web Setup?
+              </h2>
+              <p className="max-w-2xl text-sm text-muted-foreground">
+                We build bespoke zero-macro Excel/Google Sheets tools, interactive web calculators, and automated digital storefront setups tailored to your business.
+              </p>
+            </div>
+            <a
+              href="mailto:gosoftwarelicenses@gmail.com?subject=Custom%20Dockly%20Setup%20Inquiry"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-primary bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+            >
+              Request Custom Setup &rarr;
+            </a>
+          </div>
+        </section>
       </main>
 
       <footer className="border-t border-border/80 bg-card/60">

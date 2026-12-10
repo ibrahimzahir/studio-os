@@ -92,6 +92,16 @@ export function pinTheme(productSlug: string): PinVisualTheme {
       chips: ['+28.7% Tax Calc', '7 Local Islands', '4-Page PDF'],
     };
   }
+  if (productSlug === 'ramadan-2027-family-pro-bundle') {
+    return {
+      primary: '#0F3D2E',
+      accent: '#D4AF37',
+      surface: '#FAF7F0',
+      badge: 'NOOR FAMILY STUDIO',
+      footerLabel: '19-Page Printable PDF (US & A4)',
+      chips: ['Quran & Salah', 'Kids Charts', 'Zakat & Meal Plan'],
+    };
+  }
   return {
     primary: '#1D4ED8',
     accent: '#F59E0B',

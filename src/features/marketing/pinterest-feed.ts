@@ -650,6 +650,95 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-12T14:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'nr-pin-01-ramadan-2027-bundle',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Ramadan 2027 Family Pro Bundle – 19 Printable Pages for Parents & Kids',
+    description:
+      'Prepare early for Ramadan 2027 with 19 coordinated printable pages: 30-day Quran Khatm & Salah tracker, kids good-deed & fasting star charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist. #ramadan2027 #ramadanplanner #muslimfamily',
+    altText:
+      'Ramadan 2027 Family Pro Bundle 19-page printable PDF preview by Noor Family Studio.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    publishAt: '2026-12-21T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mv-tool-03-mvr-cash-and-seaplane',
+    board: 'Maldives Travel Budget, Local Islands & Split-Stay Tips',
+    title: 'Maldives Speedboat vs. Seaplane Cost – Free Transfer & Budget Calculator',
+    description:
+      'Compare public ferries ($2-$5), shared speedboats ($25-$75), and seaplanes ($450-$850+ RT) plus official MVR conversion before booking your Maldives islands. #maldivestransfers #maldivesbudget #maldivesislands',
+    altText:
+      'Free Maldives transfer and budget calculator comparing ferry, speedboat, and seaplane costs.',
+    productSlug: 'maldives-tourist-trip-os',
+    targetPath: '/tools/maldives-calculator',
+    publishAt: '2026-12-22T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-tool-03-breakeven-pricing',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'Free Etsy Break-Even Calculator – Price Digital & Handmade Items Profitably',
+    description:
+      'Check exact listing, transaction, and payment processing fees before running a 20% discount or free shipping promo on Etsy. #etsypricing #etsysellertips #digitalproducts',
+    altText:
+      'Free Etsy break-even and profit margin calculator preview.',
+    productSlug: 'etsy-seller-profit-tracker',
+    targetPath: '/tools/etsy-fee-calculator',
+    publishAt: '2026-12-23T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'nr-pin-02-kids-ramadan-charts',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Screen-Free Kids Ramadan 2027 Star Charts & Good-Deed Tracker PDF',
+    description:
+      'Help kids build excitement for Ramadan 2027 with half-day & full-day fasting star charts, daily kindness prompts, and gratitude pages in US Letter & A4 PDF. #kidsramadan #ramadanactivities #islamicprintables',
+    altText:
+      'Kids Ramadan 2027 star charts and good-deed tracker printable PDF.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    publishAt: '2026-12-24T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bk-auto-04-no-subscription-pl',
+    board: 'Small Business Bookkeeping & Profit Spreadsheets',
+    title: 'Ditch Monthly Accounting Fees – Simple Small Business P&L Spreadsheet',
+    description:
+      'Track revenue, categorized expenses, and net profit in Excel and Google Sheets with zero macros and zero monthly subscriptions. #smallbusinessbookkeeping #profitandloss #googlesheets',
+    altText:
+      'Small business Profit & Loss spreadsheet kit preview.',
+    productSlug: 'small-business-bookkeeping',
+    publishAt: '2026-12-25T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'fl-auto-04-client-onboarding-pack',
+    board: 'Freelancer Templates, Invoices & Client Kits',
+    title: 'Stop Scope Creep on Day 1 – Freelancer Onboarding & Invoice Kit',
+    description:
+      'Set clear timelines, communication rules, and payment terms with a minimalist 2-page PDF onboarding & invoice pack plus rate calculator. #freelancetips #clientonboarding #invoicetemplate',
+    altText:
+      'Freelancer onboarding packet and rate calculator preview.',
+    productSlug: 'freelancer-client-os',
+    publishAt: '2026-12-26T10:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'nr-pin-03-zakat-suhoor-planner',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Ramadan 2027 Suhoor Meal Plan & 2.5% Zakat Worksheet – Printable Bundle',
+    description:
+      'Plan 10-minute Suhoor & Iftar meals, track 30 days of Sadaqah, and calculate 2.5% Zakat cleanly in one 19-page printable PDF bundle. #suhoor #zakat #ramadan2027',
+    altText:
+      'Ramadan 2027 Suhoor meal planner and Zakat worksheet preview.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    publishAt: '2026-12-27T10:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {

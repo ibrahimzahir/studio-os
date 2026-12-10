@@ -63,8 +63,14 @@ export async function GET(
                   { kpi: '$1,500+', label: 'Split-Stay Save' },
                   { kpi: '7 Islands', label: 'MLE Transfers' },
                 ]
-              : [
-                  { kpi: 'Net %', label: 'After All Fees' },
+              : item.productSlug === 'ramadan-2027-family-pro-bundle'
+                ? [
+                    { kpi: '19 Pages', label: 'Family Bundle' },
+                    { kpi: '30-Day', label: 'Quran & Salah' },
+                    { kpi: 'US + A4', label: 'Print & iPad' },
+                  ]
+                : [
+                    { kpi: 'Net %', label: 'After All Fees' },
                 { kpi: 'COGS', label: 'Inventory Log' },
                 { kpi: 'Sheets', label: '+ Excel Ready' },
               ];
