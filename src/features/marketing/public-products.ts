@@ -606,6 +606,8 @@ export const publicProducts: readonly PublicProduct[] = [
       'Complete B2B kit for Maldives local island guesthouses: 4-page printable Guest Welcome Book (Wi-Fi, MLE speedboat times, Bikini Beach rules, excursions, IMUGA & checkout) plus zero-macro Excel/Google Sheets Direct-Quote & Tax Calculator (10% Service Charge, 17% TGST, $6 Green Tax & MVR).',
     priceUsd: 19.99,
     fileCountLabel: '2 files · Excel/Sheets Quote Calc + 4-Page Guest Binder PDF',
+    dodoProductId: 'pdt_0NtmnRchYyv09FmyOorWE',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtmnRchYyv09FmyOorWE?quantity=1',
     audience: 'Maldives guesthouse owners, boutique island hotels, and local tour operators',
     category: 'Hospitality & Maldives B2B Toolkits',
     statusLabel: 'One-Time Purchase · No Subscription',

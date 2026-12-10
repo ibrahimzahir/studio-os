@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
-import { getPublicSiteOrigin } from '@/features/marketing/public-products';
+import {
+  getPublicProductBySlug,
+  getPublicSiteOrigin,
+} from '@/features/marketing/public-products';
+import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 
 export const metadata: Metadata = {
   title: 'Maldives Guesthouse & Tour Operator Digital Kit & Setup | Dockly',
@@ -13,6 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default function MaldivesGuesthousesPage() {
+  const product = getPublicProductBySlug('maldives-guesthouse-welcome-kit');
+  const priceUsd = product?.priceUsd ?? 19.99;
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/80 bg-card/90 backdrop-blur-md">
@@ -66,12 +73,22 @@ export default function MaldivesGuesthousesPage() {
                 </li>
               </ul>
             </div>
-            <Link
-              href="/products/maldives-guesthouse-welcome-kit"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-primary/35 bg-primary/5 px-4 py-2.5 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              Inspect Kit &amp; Details &rarr;
-            </Link>
+            <div className="mt-6 space-y-2.5">
+              <DodoCheckoutButton
+                slug="maldives-guesthouse-welcome-kit"
+                priceUsd={priceUsd}
+                label={`Buy & Instant Download — $${priceUsd.toFixed(2)}`}
+                fallbackCheckoutUrl={product?.checkoutUrl}
+              />
+              <div className="text-center">
+                <Link
+                  href="/products/maldives-guesthouse-welcome-kit"
+                  className="text-xs font-medium text-primary hover:underline"
+                >
+                  Inspect Kit &amp; Details &rarr;
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-col justify-between rounded-2xl border border-primary bg-primary/5 p-6 shadow-xs">
