@@ -122,7 +122,93 @@ export default async function PublicProductPage({ params }: PageProps) {
         {/* Jotform-inspired Above-the-Fold Split Hero: Left Live Document Preview | Right Title & CTA */}
         <section className="grid gap-8 lg:grid-cols-[1.45fr_0.95fr] lg:items-start">
           <div>
-            <ProductPreviewGallery sheets={resolvedSheets} />
+            {resolvedSheets.length > 0 ? (
+              <ProductPreviewGallery sheets={resolvedSheets} />
+            ) : (
+              <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+                  <div>
+                    <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                      {product.category}
+                    </span>
+                    <h2 className="mt-2 text-lg font-bold text-foreground">
+                      What&apos;s Inside Your Instant ZIP Download
+                    </h2>
+                  </div>
+                  <span className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                    {product.fileCountLabel}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  {product.deliverables.map(item => (
+                    <div
+                      key={item.number}
+                      className="rounded-xl border border-border bg-background p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span className="flex size-6 items-center justify-center rounded-md bg-primary/10 text-xs font-bold text-primary">
+                            {item.number}
+                          </span>
+                          <span className="text-sm font-semibold text-foreground">{item.name}</span>
+                        </div>
+                        <span className="text-[11px] font-medium text-muted-foreground">
+                          {item.format}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-xs text-muted-foreground">{item.summary}</p>
+                      <ul className="mt-2 space-y-1">
+                        {item.bullets.map(bullet => (
+                          <li key={bullet} className="flex items-start gap-2 text-xs text-foreground/90">
+                            <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                {product.slug === 'maldives-tourist-trip-os' && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+                    <div className="text-xs">
+                      <div className="font-semibold text-foreground">
+                        Try the Free Interactive Maldives Calculator First
+                      </div>
+                      <div className="text-muted-foreground">
+                        Test 10% Service Charge, 17% TGST &amp; Split-Stay savings live in your browser.
+                      </div>
+                    </div>
+                    <Link
+                      href="/tools/maldives-calculator"
+                      className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    >
+                      Open Free Calculator &rarr;
+                    </Link>
+                  </div>
+                )}
+
+                {product.slug === 'etsy-seller-profit-tracker' && (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+                    <div className="text-xs">
+                      <div className="font-semibold text-foreground">
+                        Try the Free Interactive Etsy Fee Calculator First
+                      </div>
+                      <div className="text-muted-foreground">
+                        Model listing, transaction, payment &amp; COGS fees live before downloading.
+                      </div>
+                    </div>
+                    <Link
+                      href="/tools/etsy-fee-calculator"
+                      className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
+                    >
+                      Open Free Calculator &rarr;
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-20">
