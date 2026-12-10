@@ -544,6 +544,60 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
   },
+  {
+    slug: 'ramadan-2027-family-pro-bundle',
+    title: 'Ramadan 2027 Family Pro Bundle – 19 Printable Pages (US Letter & A4)',
+    subtitle: 'Bring structure and joy to Ramadan 2027 for parents and kids: 30-day Quran Khatm & Salah tracker, kids’ star charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist.',
+    description:
+      '19-page printable Ramadan 2027 Family Pro Bundle in US Letter and A4 PDF: 30-Day Quran Khatm & Salah tracker, kids’ good-deed & fasting star charts, Suhoor/Iftar meal planner, Zakat & Sadaqah calculation log, and Eid gift budget checklist.',
+    priceUsd: 9.99,
+    fileCountLabel: '19-page printable PDF · US Letter & A4',
+    dodoProductId: 'pdt_0NtlYmQd72uGBgWfHpwYE',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtlYmQd72uGBgWfHpwYE?quantity=1',
+    audience: 'Muslim families, parents, and homeschoolers preparing for Ramadan 2027',
+    category: 'Noor Family Studio · Seasonal Printables',
+    statusLabel: 'One-Time Purchase · No Subscription',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt: 'Preview of the Ramadan 2027 Family Pro Bundle by Noor Family Studio.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: '30-Day Quran Khatm, Salah & Kids Star Charts',
+        format: 'Printable PDF (US Letter & A4)',
+        summary: 'Visual daily worship, good-deed, and first-fast tracking for the whole family.',
+        bullets: [
+          '30-day Quran Khatm reading grid & daily Salah tracker',
+          'Screen-free kids’ good-deed, fasting star chart, and gratitude prompts',
+        ],
+      },
+      {
+        number: '02',
+        name: 'Suhoor/Iftar Meal Plan, Zakat Log & Eid Checklist',
+        format: 'Printable PDF (US Letter & A4)',
+        summary: 'Practical kitchen, charity, and Eid prep sheets in one coordinated bundle.',
+        bullets: [
+          '10-minute Suhoor & Iftar weekly meal planning + grocery sheets',
+          'Simple 2.5% Zakat calculation worksheet, Sadaqah log & Eid gift budget',
+        ],
+      },
+    ],
+    highlights: [
+      '19 coordinated printable pages for adults and children',
+      'Works cleanly printed at home or annotated on GoodNotes / iPad',
+      'Includes US Letter and A4 sizing with zero recurring fees',
+    ],
+    faqs: [
+      {
+        question: 'Can I print multiple copies for all my kids?',
+        answer: 'Yes. Once purchased, you can print as many copies as you need for your household.',
+      },
+      {
+        question: 'Does it work on iPad / GoodNotes as well as paper?',
+        answer: 'Yes. It is delivered as a clean high-resolution PDF that works both printed and in tablet annotation apps.',
+      },
+    ],
+  },
 ];
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {

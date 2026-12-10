@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/products`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${origin}/tools/maldives-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/tools/etsy-fee-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${origin}/noor`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = publicProducts.map(product => ({
