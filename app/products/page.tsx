@@ -36,9 +36,12 @@ export default async function ProductsCatalogPage() {
             <StudioLogoMark className="size-6 text-primary" />
             <span>Dockly</span>
           </Link>
-          <span className="text-xs font-medium text-muted-foreground">
-            US Letter &amp; A4 · Zero Subscriptions
-          </span>
+          <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
+            <Link href="/tools/maldives-calculator" className="text-primary hover:underline">
+              Free Maldives Calculator
+            </Link>
+            <span>US Letter &amp; A4 · Zero Subscriptions</span>
+          </div>
         </div>
       </header>
 
