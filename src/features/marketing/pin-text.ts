@@ -82,6 +82,16 @@ export function pinTheme(productSlug: string): PinVisualTheme {
       chips: ['Google Sheets & Excel', 'Break-Even Math', 'No Subscription'],
     };
   }
+  if (productSlug === 'maldives-tourist-trip-os') {
+    return {
+      primary: '#0F4C5C',
+      accent: '#06B6D4',
+      surface: '#ECFEFF',
+      badge: 'MALDIVES TRIP & TAX OS',
+      footerLabel: 'Free Calculator + Excel & PDF',
+      chips: ['+28.7% Tax Calc', '7 Local Islands', '4-Page PDF'],
+    };
+  }
   return {
     primary: '#1D4ED8',
     accent: '#F59E0B',

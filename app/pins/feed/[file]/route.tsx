@@ -57,8 +57,14 @@ export async function GET(
                 { kpi: 'Rate Calc', label: 'Net Hourly' },
                 { kpi: 'US + A4', label: 'Invoice + Tax' },
               ]
-            : [
-                { kpi: 'Net %', label: 'After All Fees' },
+            : item.productSlug === 'maldives-tourist-trip-os'
+              ? [
+                  { kpi: '+28.7%', label: 'Hidden Tax Calc' },
+                  { kpi: '$1,500+', label: 'Split-Stay Save' },
+                  { kpi: '7 Islands', label: 'MLE Transfers' },
+                ]
+              : [
+                  { kpi: 'Net %', label: 'After All Fees' },
                 { kpi: 'COGS', label: 'Inventory Log' },
                 { kpi: 'Sheets', label: '+ Excel Ready' },
               ];

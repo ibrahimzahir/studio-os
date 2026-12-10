@@ -16,6 +16,8 @@ export interface PinterestPin {
   readonly description: string;
   readonly altText: string;
   readonly productSlug: string;
+  /** Optional custom landing path (e.g. `/tools/maldives-calculator`) instead of `/products/<slug>`. */
+  readonly targetPath?: string | undefined;
   /** Optional custom R2 artwork key. When omitted, resolves to `/pins/feed/<id>.png`. */
   readonly r2Key?: string | undefined;
   readonly publishAt: string;
@@ -572,6 +574,82 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-20T18:30:00+05:00',
     approved: true,
   },
+  {
+    id: 'mv-tool-01-hidden-tax-calc',
+    board: 'Maldives Travel Budget, Local Islands & Split-Stay Tips',
+    title: 'Free Maldives Hidden Tax Calculator – See the +28.7% Resort & Guesthouse Math',
+    description:
+      'Before booking the Maldives, calculate the real out-the-door price with compounded 10% Service Charge, 17% TGST, Green Tax, and MLE airport transfers. Free interactive tool at Dockly. #maldivestravel #maldivesbudget #maldivestips',
+    altText:
+      'Free interactive Maldives Hidden Tax and Transfer Calculator showing Service Charge, TGST, Green Tax, and MVR conversion.',
+    productSlug: 'maldives-tourist-trip-os',
+    targetPath: '/tools/maldives-calculator',
+    publishAt: '2026-12-10T09:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-tool-01-free-fee-calc',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'Free Etsy Fee & Profit Margin Calculator – Check Net Profit Per Order',
+    description:
+      'Calculate Etsy $0.20 listing fees, 6.5% transaction fees, 3% + $0.25 payment fees, shipping labels, and COGS live in your browser before pricing your shop listings. #etsycalculator #etsysellertips #smallbusiness',
+    altText:
+      'Free interactive Etsy Fee and Profit Margin Calculator showing per-order net profit and margin percentage.',
+    productSlug: 'etsy-seller-profit-tracker',
+    targetPath: '/tools/etsy-fee-calculator',
+    publishAt: '2026-12-10T14:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mv-tool-02-split-stay-savings',
+    board: 'Maldives Travel Budget, Local Islands & Split-Stay Tips',
+    title: 'Save $1,500+ in the Maldives – Local Island + Resort Split-Stay Calculator',
+    description:
+      'Compare 7 nights at a full resort + seaplane against a Smart Split-Stay (5 nights local island + 2 nights resort) with our free interactive Maldives budget calculator. #maldivesonaBudget #maldivessplitstay #islandhopping',
+    altText:
+      'Maldives Split-Stay Calculator comparing local island guesthouse stays against full resort seaplane trips.',
+    productSlug: 'maldives-tourist-trip-os',
+    targetPath: '/tools/maldives-calculator',
+    publishAt: '2026-12-11T09:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mv-pin-01-budget-transfer-os',
+    board: 'Maldives Travel Budget, Local Islands & Split-Stay Tips',
+    title: 'Maldives Tourist Trip OS – Excel Budget Planner & 4-Page Visitor PDF',
+    description:
+      'Avoid +28.7% tax surprises, Friday public ferry traps, and $500+ seaplane shocks. Includes 3-tab Excel/Google Sheets planner, 7 local island transfer tables, and 4-page offline visitor survival PDF. #maldivesplanner #maldivestravelguide #travelspreadsheet',
+    altText:
+      'Preview of the Maldives Tourist Trip OS Excel calculator and 4-page printable visitor essentials PDF.',
+    productSlug: 'maldives-tourist-trip-os',
+    publishAt: '2026-12-11T14:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'et-tool-02-net-margin-check',
+    board: 'Etsy Seller Pricing & Profit Margin Calculators',
+    title: 'Free Etsy Offsite Ads & Shipping Profit Check – Stop Underpricing SKUs',
+    description:
+      'Toggle 15% Etsy Offsite Ads, shipping label costs, and digital vs. physical presets to verify your real net profit margin before running a sale. #etsyseller #handmadebusiness #digitaldownloads',
+    altText:
+      'Free Etsy Offsite Ads and Shipping Profit Calculator preview.',
+    productSlug: 'etsy-seller-profit-tracker',
+    targetPath: '/tools/etsy-fee-calculator',
+    publishAt: '2026-12-12T09:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'mv-pin-02-local-island-rules',
+    board: 'Maldives Travel Budget, Local Islands & Split-Stay Tips',
+    title: 'Maldives Local Island Rules – IMUGA, Crisp USD Bills, Bikini Beach & Friday Ferries',
+    description:
+      'Know the exact Maldives visitor rules before landing at MLE: free official IMUGA portal, crisp post-2013 USD bill rule, Friday ferry pause, and Bikini Beach etiquette in our printable 4-page PDF + Excel kit. #maldiveslocalislands #maafushi #dhigurah',
+    altText:
+      'Maldives Visitor Essentials 4-page PDF guide covering IMUGA, USD cash rules, Friday ferries, and local island etiquette.',
+    productSlug: 'maldives-tourist-trip-os',
+    publishAt: '2026-12-12T14:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {
@@ -586,10 +664,11 @@ export function escapeXml(value: string): string {
 export function resolvePinUrls(pin: PinterestPin, siteOrigin: string, r2BaseUrl: string) {
   const cleanSite = siteOrigin.replace(/\/+$/, '');
   const cleanR2 = r2BaseUrl.replace(/\/+$/, '');
+  const targetPath = pin.targetPath ?? `/products/${pin.productSlug}`;
   if (pin.r2Key) {
     const cleanKey = pin.r2Key.replace(/^\/+/, '');
     return {
-      link: `${cleanSite}/products/${pin.productSlug}`,
+      link: `${cleanSite}${targetPath}`,
       imageUrl: `${cleanR2}/${cleanKey}`,
       mediaType: cleanKey.toLowerCase().endsWith('.jpg') || cleanKey.toLowerCase().endsWith('.jpeg')
         ? 'image/jpeg'
@@ -597,7 +676,7 @@ export function resolvePinUrls(pin: PinterestPin, siteOrigin: string, r2BaseUrl:
     };
   }
   return {
-    link: `${cleanSite}/products/${pin.productSlug}`,
+    link: `${cleanSite}${targetPath}`,
     imageUrl: `${cleanSite}/pins/feed/${pin.id}.png`,
     mediaType: 'image/png',
   };
