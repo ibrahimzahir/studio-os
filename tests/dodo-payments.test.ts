@@ -1,8 +1,9 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { upsertCatalogProductSchema } from '../src/contracts/products';
+import { checkoutRequestSchema, upsertCatalogProductSchema } from '../src/contracts/products';
 import {
   createDodoCheckoutSession,
+  getAllAccessPassConfig,
   verifyDodoWebhookSignature,
 } from '../src/server/payments/dodo';
 
@@ -116,5 +117,12 @@ describe('Dodo Payments integration', () => {
       checkoutUrl: 'http://checkout.dodopayments.com/buy/pdt_12345',
     });
     expect(invalidUrl.success).toBe(false);
+
+    const passCheckout = checkoutRequestSchema.safeParse({
+      slug: 'mobile-detailing-planner',
+      plan: 'all_access',
+    });
+    expect(passCheckout.success).toBe(true);
+    expect(getAllAccessPassConfig().priceUsd).toBe(9);
   });
 });

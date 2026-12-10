@@ -43,6 +43,7 @@ export type UpsertCatalogProductInput = z.infer<typeof upsertCatalogProductSchem
 export const checkoutRequestSchema = z
   .object({
     slug: slugSchema,
+    plan: z.enum(['single', 'all_access']).default('single'),
     customerEmail: z.string().trim().email().max(320).optional(),
   })
   .strict();

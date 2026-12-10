@@ -21,6 +21,24 @@ export function getDodoConfig(): DodoConfig {
   return { apiKey, webhookSecret, environment, baseUrl };
 }
 
+export interface AllAccessPassConfig {
+  readonly priceUsd: number;
+  readonly productId: string | undefined;
+  readonly checkoutUrl: string | undefined;
+  readonly enabled: boolean;
+}
+
+export function getAllAccessPassConfig(): AllAccessPassConfig {
+  const productId = process.env.DODO_ALL_ACCESS_PRODUCT_ID?.trim() || undefined;
+  const checkoutUrl = process.env.DODO_ALL_ACCESS_CHECKOUT_URL?.trim() || undefined;
+  return {
+    priceUsd: 9,
+    productId,
+    checkoutUrl,
+    enabled: Boolean(checkoutUrl || (productId && getDodoConfig().apiKey)),
+  };
+}
+
 const WEBHOOK_TOLERANCE_SECONDS = 300;
 
 /**

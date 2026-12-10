@@ -19,6 +19,7 @@ import {
 } from '@/features/marketing/public-products';
 import { getDatabase } from '@/server/database/client';
 import { getMergedPublicProductBySlug } from '@/server/dal/products';
+import { getAllAccessPassConfig } from '@/server/payments/dodo';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import {
@@ -63,6 +64,7 @@ export default async function PublicProductPage({ params }: PageProps) {
   const r2Base = getR2PublicBaseUrl();
   const checkoutUrl = product.checkoutUrl || process.env.PRODUCT_CHECKOUT_URL?.trim() || undefined;
   const hasCheckout = Boolean(checkoutUrl || product.dodoProductId);
+  const allAccess = getAllAccessPassConfig();
 
   const resolvedSheets: ResolvedPreviewSheet[] = product.previewSheets.map(sheet => ({
     id: sheet.id,
@@ -181,6 +183,25 @@ export default async function PublicProductPage({ params }: PageProps) {
                   ? 'Instant ZIP download after payment · Clean unwatermarked files · No account needed'
                   : 'Purchased ZIP includes clean unwatermarked PDFs (US Letter & A4) + Excel/Sheets workbook'}
               </p>
+
+              {allAccess.enabled ? (
+                <div className="mt-4 space-y-2.5 border-t border-border pt-4">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-foreground">Or get Dockly All-Access Pass</span>
+                    <span className="font-bold text-primary">${allAccess.priceUsd}/mo</span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Unlock all kits + new monthly template drops. Cancel anytime.
+                  </p>
+                  <DodoCheckoutButton
+                    slug={product.slug}
+                    plan="all_access"
+                    priceUsd={allAccess.priceUsd}
+                    variant="outline"
+                    fallbackCheckoutUrl={allAccess.checkoutUrl}
+                  />
+                </div>
+              ) : null}
             </div>
 
             {/* Key Specs */}

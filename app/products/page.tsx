@@ -7,6 +7,8 @@ import {
 } from '@/features/marketing/public-products';
 import { getDatabase } from '@/server/database/client';
 import { listMergedPublicProducts } from '@/server/dal/products';
+import { getAllAccessPassConfig } from '@/server/payments/dodo';
+import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 
 export const revalidate = 60;
@@ -24,6 +26,7 @@ export default async function ProductsCatalogPage() {
   const catalog = await listMergedPublicProducts(
     process.env.DATABASE_URL ? getDatabase : undefined,
   );
+  const allAccess = getAllAccessPassConfig();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -48,6 +51,37 @@ export default async function ProductsCatalogPage() {
             Preview every sheet before you buy. Deterministic Excel/Sheets calculators and print-safe US Letter &amp; A4 PDFs built for solo pros and small teams.
           </p>
         </div>
+
+        {/* All-Access Pass Banner */}
+        <section className="mt-8 rounded-2xl border border-primary/25 bg-primary/5 p-6 shadow-xs">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                Dockly All-Access Pass · ${allAccess.priceUsd}/month
+              </div>
+              <h2 className="text-lg font-bold text-foreground">
+                Unlock all {catalog.length} business kits + new monthly template drops
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Get every Excel/Google Sheets calculator and printable PDF kit in one pass — cancel anytime.
+              </p>
+            </div>
+            <div className="w-full shrink-0 md:w-72">
+              {allAccess.enabled ? (
+                <DodoCheckoutButton
+                  slug={catalog[0]?.slug ?? 'mobile-detailing-planner'}
+                  plan="all_access"
+                  priceUsd={allAccess.priceUsd}
+                  fallbackCheckoutUrl={allAccess.checkoutUrl}
+                />
+              ) : (
+                <div className="rounded-lg border border-border bg-card px-4 py-2.5 text-center text-xs font-medium text-muted-foreground">
+                  All-Access Pass (${allAccess.priceUsd}/mo) — Launching Soon
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.map(product => {

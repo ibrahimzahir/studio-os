@@ -3,7 +3,11 @@ import { checkoutRequestSchema } from '@/contracts/products';
 import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getDatabase } from '@/server/database/client';
 import { getMergedPublicProductBySlug } from '@/server/dal/products';
-import { createDodoCheckoutSession, getDodoConfig } from '@/server/payments/dodo';
+import {
+  createDodoCheckoutSession,
+  getAllAccessPassConfig,
+  getDodoConfig,
+} from '@/server/payments/dodo';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +24,34 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid checkout request.' }, { status: 400 });
   }
 
+  const dodoConfig = getDodoConfig();
+  const origin = getPublicSiteOrigin();
+
+  if (parsed.data.plan === 'all_access') {
+    const pass = getAllAccessPassConfig();
+    if (dodoConfig.apiKey && pass.productId) {
+      try {
+        const session = await createDodoCheckoutSession({
+          productId: pass.productId,
+          returnUrl: `${origin}/products/${parsed.data.slug}?checkout=success`,
+          ...(parsed.data.customerEmail ? { customerEmail: parsed.data.customerEmail } : {}),
+          metadata: { productSlug: 'all-access-pass', sourceSlug: parsed.data.slug },
+          config: dodoConfig,
+        });
+        return NextResponse.json({ checkoutUrl: session.checkoutUrl, mode: 'session' });
+      } catch {
+        if (pass.checkoutUrl) {
+          return NextResponse.json({ checkoutUrl: pass.checkoutUrl, mode: 'payment_link' });
+        }
+        return NextResponse.json({ error: 'Unable to start All-Access checkout right now.' }, { status: 502 });
+      }
+    }
+    if (pass.checkoutUrl) {
+      return NextResponse.json({ checkoutUrl: pass.checkoutUrl, mode: 'payment_link' });
+    }
+    return NextResponse.json({ error: 'All-Access Pass checkout is not configured yet.' }, { status: 409 });
+  }
+
   const product = await getMergedPublicProductBySlug(
     parsed.data.slug,
     process.env.DATABASE_URL ? getDatabase() : undefined,
@@ -28,10 +60,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Product not found.' }, { status: 404 });
   }
 
-  const dodoConfig = getDodoConfig();
   if (dodoConfig.apiKey && product.dodoProductId) {
     try {
-      const origin = getPublicSiteOrigin();
       const session = await createDodoCheckoutSession({
         productId: product.dodoProductId,
         returnUrl: `${origin}/products/${product.slug}?checkout=success`,
