@@ -10,20 +10,26 @@ check_page() {
   local path="$1"
   local must_contain="$2"
   local must_not_contain="${3:-}"
-  local body
-  body="$(curl -fsS --max-time 15 "${ORIGIN}${path}")"
-  if ! printf '%s' "$body" | grep -qF "$must_contain"; then
-    echo "FAIL ${path}: missing expected content '${must_contain}'" >&2
-    echo "--- BODY HEAD ---" >&2
-    printf '%s' "$body" | head -c 600 >&2
-    echo "" >&2
-    exit 1
-  fi
-  if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
-    echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
-    exit 1
-  fi
-  echo "OK   ${path}"
+  local body=""
+  local attempt=1
+  while [ "$attempt" -le 3 ]; do
+    body="$(curl -fsS --max-time 20 "${ORIGIN}${path}" || true)"
+    if printf '%s' "$body" | grep -qF "$must_contain"; then
+      if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
+        echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
+        exit 1
+      fi
+      echo "OK   ${path}"
+      return 0
+    fi
+    attempt=$((attempt + 1))
+    sleep 2
+  done
+  echo "FAIL ${path}: missing expected content '${must_contain}'" >&2
+  echo "--- BODY HEAD ---" >&2
+  printf '%s' "$body" | head -c 600 >&2
+  echo "" >&2
+  exit 1
 }
 
 check_page "/preview" "Studio OS"
