@@ -17,12 +17,21 @@ export const metadata: Metadata = {
 };
 
 const INCLUDED_ITEMS = [
-  '30-Day Quran Khatm & Daily Salah Tracker',
-  'Kids Good-Deed & First-Fast Star Charts',
-  'Suhoor & Iftar Weekly Meal Planner + Grocery List',
-  'Simple 2.5% Zakat Calculator & 30-Day Sadaqah Log',
-  'Last 10 Nights Laylat al-Qadr Worship Checklist',
-  'Eid al-Fitr Gift Budget & Family Prep Sheet',
+  '82 Coordinated Pages (Cream, Sand & Sage Minimal Design)',
+  '114-Surah Checklist + 30-Juz Grid + Quran Reading Tracker',
+  '30 Dedicated Daily Ramadan Pages With Pre-Defined Duas',
+  '1st, 2nd & 3rd Ashra Planners + Laylatul Qadr Odd-Nights Guide',
+  'Salah & Sunnah 30-Day Grid + 30-Day Taraweeh Challenge',
+  'Suhoor/Iftar Meal Plan, Categorized Grocery List & Zakat Log',
+  '6-Page Eid ul-Fitr Prep, Gift List & Shawwal Tracker',
+  'Bonus Kids Good-Deed Countdown & First-Fast Star Charts',
+] as const;
+
+const PREVIEW_CARDS = [
+  { src: '/noor/previews/noor-etsy-flatlay-01-overview.jpg', alt: 'Ramadan 2027 82-page Planner Overview flat-lay preview' },
+  { src: '/noor/previews/noor-etsy-flatlay-02-quran-salah.jpg', alt: 'Quran 114-Surah Checklist, 30-Juz & Salah Tracker preview' },
+  { src: '/noor/previews/noor-etsy-flatlay-03-daily-ashra.jpg', alt: '30 Daily Ramadan Pages & Ashra 1-3 Planners preview' },
+  { src: '/noor/previews/noor-etsy-flatlay-04-meal-eid.jpg', alt: 'Suhoor Meal Plan, Zakat Log & Eid Ul-Fitr Pages preview' },
 ] as const;
 
 export default function NoorFamilyStudioPage() {
@@ -49,18 +58,32 @@ export default function NoorFamilyStudioPage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="space-y-5 lg:col-span-7">
             <span className="inline-block rounded-full bg-emerald-900/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-              Ramadan 2027 Edition · Instant PDF Download
+              Ramadan 2027 Aesthetic Edition · 82 Pages · Printable + iPad PDF
             </span>
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Ramadan 2027 Family Pro Bundle (19 Printable Pages)
+              Ramadan 2027 Planner &amp; Journal Bundle (82 Pages)
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Everything your family needs for a peaceful, organized Ramadan 2027 — print at home (US Letter &amp; A4) or use on your iPad / GoodNotes.
+              Warm minimal cream, sand &amp; sage aesthetic with arched frames, 114-Surah checklist, 30 daily Dua pages, 3 Ashra planners, Suhoor/Iftar meals, Zakat log, and Eid + Kids charts.
             </p>
+
+            {/* Etsy-style Visual Flat-Lay Preview Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {PREVIEW_CARDS.map(card => (
+                <div key={card.src} className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    className="aspect-[2/3] w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
 
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Included in the 19-Page Bundle
+                Included in the 82-Page Bundle
               </h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {INCLUDED_ITEMS.map(item => (

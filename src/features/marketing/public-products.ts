@@ -546,12 +546,12 @@ export const publicProducts: readonly PublicProduct[] = [
   },
   {
     slug: 'ramadan-2027-family-pro-bundle',
-    title: 'Ramadan 2027 Family Pro Bundle – 19 Printable Pages (US Letter & A4)',
-    subtitle: 'Bring structure and joy to Ramadan 2027 for parents and kids: 30-day Quran Khatm & Salah tracker, kids’ star charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist.',
+    title: 'Ramadan 2027 Aesthetic Planner & Journal Bundle – 82 Pages (Printable + iPad PDF)',
+    subtitle: 'Minimal cream, sand & sage Ramadan 2027 planner: 114-Surah checklist, 30 daily Dua pages, 3 Ashra planners, Salah & Taraweeh trackers, Suhoor meals, Zakat log, Eid & Kids charts.',
     description:
-      '19-page printable Ramadan 2027 Family Pro Bundle in US Letter and A4 PDF: 30-Day Quran Khatm & Salah tracker, kids’ good-deed & fasting star charts, Suhoor/Iftar meal planner, Zakat & Sadaqah calculation log, and Eid gift budget checklist.',
+      '82-page printable & iPad/GoodNotes Ramadan 2027 Planner & Journal Bundle (US Letter PDF): Ramadan Calendar, 30-Day Circles, 114-Surah Checklist, 30-Juz Grid, 30 Daily Pages with Duas, 3 Ashra Planners, Laylatul Qadr guide, Meal/Grocery/Zakat logs, Eid 6-page pack & Kids charts.',
     priceUsd: 9.99,
-    fileCountLabel: '19-page printable PDF · US Letter & A4',
+    fileCountLabel: '82-page aesthetic PDF · Printable + GoodNotes/iPad',
     dodoProductId: 'pdt_0NtlYmQd72uGBgWfHpwYE',
     checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtlYmQd72uGBgWfHpwYE?quantity=1',
     audience: 'Muslim families, parents, and homeschoolers preparing for Ramadan 2027',

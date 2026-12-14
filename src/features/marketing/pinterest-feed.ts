@@ -18,6 +18,8 @@ export interface PinterestPin {
   readonly productSlug: string;
   /** Optional custom landing path (e.g. `/tools/maldives-calculator`) instead of `/products/<slug>`. */
   readonly targetPath?: string | undefined;
+  /** Optional site-local image path (e.g. `/noor/previews/noor-etsy-flatlay-01-overview.jpg`). */
+  readonly imagePath?: string | undefined;
   /** Optional custom R2 artwork key. When omitted, resolves to `/pins/feed/<id>.png`. */
   readonly r2Key?: string | undefined;
   readonly publishAt: string;
@@ -742,26 +744,28 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
   {
     id: 'nr-free-01-countdown-kit',
     board: 'Ramadan 2027 Family Planners & Kids Activities',
-    title: 'Free 3-Page Ramadan 2027 Countdown & Kids Star Chart PDF',
+    title: 'Ramadan 2027 Aesthetic 82-Page Planner & Free 3-Page Countdown PDF',
     description:
-      'Download our free 3-page Ramadan 2027 countdown kit with a family prep checklist and kids first-fast star chart — zero signup needed at Noor Family Studio. #ramadan2027 #freeramadanprintable #muslimkids',
+      'Preview our minimal cream & gold 82-page Ramadan 2027 Planner & Journal (114-Surah checklist, 30 daily Dua pages, Ashra 1-3, Meal/Zakat & Eid pack) plus download the free 3-page countdown PDF at Noor Family Studio. #ramadan2027 #ramadanplanner #islamicplanner',
     altText:
-      'Free 3-page Ramadan 2027 countdown and kids star chart PDF.',
+      'Flat-lay preview of the 82-page Ramadan 2027 Aesthetic Planner & Journal Bundle.',
     productSlug: 'ramadan-2027-family-pro-bundle',
     targetPath: '/noor',
+    imagePath: '/noor/previews/noor-etsy-flatlay-01-overview.jpg',
     publishAt: '2026-12-13T10:00:00+05:00',
     approved: true,
   },
   {
     id: 'nr-free-02-zakat-estimator',
     board: 'Ramadan 2027 Family Planners & Kids Activities',
-    title: 'Free 2.5% Zakat Calculator + Printable Ramadan Family Planner',
+    title: '114-Surah Checklist, 30-Juz Grid & Free 2.5% Zakat Calculator (Ramadan 2027)',
     description:
-      'Estimate your 2.5% Zakat online in seconds and download our free 3-page Ramadan 2027 countdown kit at Noor Family Studio. #zakatcalculator #ramadanprep #ramadan2027',
+      'Estimate your 2.5% Zakat online and explore the 82-page Ramadan 2027 Planner with 114-Surah checklist, 30-Day Salah & Taraweeh trackers, and 30 daily Dua pages. #zakatcalculator #ramadan2027 #qurantracker',
     altText:
-      'Free 2.5% Zakat calculator and Ramadan 2027 printable countdown.',
+      'Flat-lay preview of the Quran, 114-Surah checklist, and Salah tracker pages.',
     productSlug: 'ramadan-2027-family-pro-bundle',
     targetPath: '/noor',
+    imagePath: '/noor/previews/noor-etsy-flatlay-02-quran-salah.jpg',
     publishAt: '2026-12-14T10:00:00+05:00',
     approved: true,
   },
@@ -780,6 +784,16 @@ export function resolvePinUrls(pin: PinterestPin, siteOrigin: string, r2BaseUrl:
   const cleanSite = siteOrigin.replace(/\/+$/, '');
   const cleanR2 = r2BaseUrl.replace(/\/+$/, '');
   const targetPath = pin.targetPath ?? `/products/${pin.productSlug}`;
+  if (pin.imagePath) {
+    const cleanImg = pin.imagePath.startsWith('/') ? pin.imagePath : `/${pin.imagePath}`;
+    return {
+      link: `${cleanSite}${targetPath}`,
+      imageUrl: `${cleanSite}${cleanImg}`,
+      mediaType: cleanImg.toLowerCase().endsWith('.jpg') || cleanImg.toLowerCase().endsWith('.jpeg')
+        ? 'image/jpeg'
+        : 'image/png',
+    };
+  }
   if (pin.r2Key) {
     const cleanKey = pin.r2Key.replace(/^\/+/, '');
     return {
