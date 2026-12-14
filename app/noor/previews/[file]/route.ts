@@ -16,6 +16,21 @@ const ALLOWED_FILES = new Set([
   'pin-04-terracotta-lineart-ramadan.jpg',
   'pin-05-6in1-muslim-planner-bundle.jpg',
   'pin-06-little-stars-kids-girls-bundle.jpg',
+  'pin-dec22-kids-star-countdown.jpg',
+  'pin-dec23-kids-good-deed-jar.jpg',
+  'pin-dec24-eid-money-envelopes.jpg',
+  'pin-dec25-16-pastel-stickers.jpg',
+  'pin-dec26-eid-gift-tags.jpg',
+  'pin-dec27-clipart-objects.jpg',
+  'pin-dec28-clipart-badges.jpg',
+  'pin-dec29-clipart-cozy-decor.jpg',
+  'pin-dec30-transparent-png-proof.jpg',
+  'pin-dec31-free-countdown-pdf.jpg',
+  'pin-jan01-114-surah-checklist.jpg',
+  'pin-jan02-30-daily-ashra.jpg',
+  'pin-jan03-suhoor-meal-zakat.jpg',
+  'pin-jan04-free-zakat-estimator.jpg',
+  'pin-jan05-kids-certificate-puzzle.jpg',
 ]);
 
 export async function GET(
