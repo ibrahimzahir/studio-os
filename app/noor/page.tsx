@@ -36,7 +36,9 @@ const PREVIEW_CARDS = [
 
 export default function NoorFamilyStudioPage() {
   const product = getPublicProductBySlug('ramadan-2027-family-pro-bundle');
-  const priceUsd = product?.priceUsd ?? 9.99;
+  const kidsProduct = getPublicProductBySlug('little-stars-kids-ramadan-eid-2027-bundle');
+  const clipartProduct = getPublicProductBySlug('noor-ramadan-eid-watercolor-clipart-pack');
+  const priceUsd = product?.priceUsd ?? 4.99;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -148,6 +150,74 @@ export default function NoorFamilyStudioPage() {
         </div>
 
         <NoorZakatEstimator priceUsd={priceUsd} checkoutUrl={product?.checkoutUrl} />
+
+        <section className="mt-12 space-y-5">
+          <div>
+            <span className="inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">
+              New Ramadan &amp; Eid 2027 Editions · $4.99 Launch Price
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
+              Kids Activity Book &amp; 300-DPI Watercolor Clipart Packs
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              {
+                slug: 'little-stars-kids-ramadan-eid-2027-bundle',
+                item: kidsProduct,
+                image: '/noor/previews/little-stars-hero-1x1.jpg',
+                alt: 'Little Stars Kids & Girls Ramadan & Eid 2027 Bundle preview',
+                badge: 'Ages 5–12 · 32 Pages + 16 Stickers',
+              },
+              {
+                slug: 'noor-ramadan-eid-watercolor-clipart-pack',
+                item: clipartProduct,
+                image: '/noor/previews/noor-clipart-hero-1x1.jpg',
+                alt: 'Noor Ramadan & Eid Watercolor Clipart 48-PNG Pack preview',
+                badge: '48 Transparent 300-DPI PNGs · Commercial Use',
+              },
+            ].map(card => {
+              const cardPrice = card.item?.priceUsd ?? 4.99;
+              return (
+                <div key={card.slug} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    className="aspect-square w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="flex flex-1 flex-col justify-between space-y-4 p-6">
+                    <div className="space-y-2">
+                      <span className="inline-block rounded-full bg-emerald-900/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                        {card.badge}
+                      </span>
+                      <h3 className="text-lg font-bold text-foreground">
+                        {card.item?.title ?? card.slug}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {card.item?.subtitle}
+                      </p>
+                    </div>
+                    <div className="space-y-3 pt-2">
+                      <DodoCheckoutButton
+                        slug={card.slug}
+                        priceUsd={cardPrice}
+                        label={`Buy & Instant Download — $${cardPrice.toFixed(2)}`}
+                        fallbackCheckoutUrl={card.item?.checkoutUrl}
+                      />
+                      <div className="text-center">
+                        <Link href={`/products/${card.slug}`} className="text-xs font-medium text-primary hover:underline">
+                          View full details &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </main>
     </div>
   );

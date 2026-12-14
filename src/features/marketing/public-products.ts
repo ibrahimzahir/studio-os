@@ -550,7 +550,7 @@ export const publicProducts: readonly PublicProduct[] = [
     subtitle: 'Minimal cream, sand & sage Ramadan 2027 planner: 114-Surah checklist, 30 daily Dua pages, 3 Ashra planners, Salah & Taraweeh trackers, Suhoor meals, Zakat log, Eid & Kids charts.',
     description:
       '82-page printable & iPad/GoodNotes Ramadan 2027 Planner & Journal Bundle (US Letter PDF): Ramadan Calendar, 30-Day Circles, 114-Surah Checklist, 30-Juz Grid, 30 Daily Pages with Duas, 3 Ashra Planners, Laylatul Qadr guide, Meal/Grocery/Zakat logs, Eid 6-page pack & Kids charts.',
-    priceUsd: 9.99,
+    priceUsd: 4.99,
     fileCountLabel: '82-page aesthetic PDF · Printable + GoodNotes/iPad',
     dodoProductId: 'pdt_0NtlYmQd72uGBgWfHpwYE',
     checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtlYmQd72uGBgWfHpwYE?quantity=1',
@@ -595,6 +595,95 @@ export const publicProducts: readonly PublicProduct[] = [
       {
         question: 'Does it work on iPad / GoodNotes as well as paper?',
         answer: 'Yes. It is delivered as a clean high-resolution PDF that works both printed and in tablet annotation apps.',
+      },
+    ],
+  },
+  {
+    slug: 'little-stars-kids-ramadan-eid-2027-bundle',
+    title: 'Little Stars Kids & Girls Ramadan & Eid 2027 Bundle (32 Pages + 16 Stickers)',
+    subtitle: 'Sweet pastel activity book & planner for ages 5–12: 30-day star countdown, prayer & water-drop trackers, Good Deed Jar, puzzles, 16 transparent stickers & 2 Eid money envelopes.',
+    description:
+      '32-page pastel printable Ramadan & Eid 2027 Activity Book & Planner for kids and girls (ages 5–12) plus 16 transparent 300-DPI PNG stickers, word search, masjid maze, coloring pages, 2 printable Eid money envelopes (including Color-Your-Own), 6 Eid gift tags, and Certificate of Achievement.',
+    priceUsd: 4.99,
+    fileCountLabel: '32-page printable PDF + 16 transparent 300-DPI PNG stickers',
+    dodoProductId: 'pdt_0Nu3R8XSarpSPZHWTROte',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Nu3R8XSarpSPZHWTROte?quantity=1',
+    audience: 'Muslim parents, teachers, and kids ages 5–12 preparing for Ramadan & Eid 2027',
+    category: 'Noor Family Studio · Kids & Seasonal Printables',
+    statusLabel: 'One-Time Purchase · Instant ZIP Download',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt: 'Little Stars Kids & Girls Ramadan & Eid 2027 Bundle preview.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: '32-Page Pastel Kids Activity Book & Planner PDF',
+        format: 'Printable A4 PDF (unlimited home copies)',
+        summary: '30-day star countdown, daily prayer/hydration/mood logs, Good Deed Jar, word search, maze & coloring pages.',
+        bullets: [
+          'Includes 2 printable Eid Money Envelopes (pastel + Color-Your-Own)',
+          'Includes 6 Eid Gift Tags & Ramadan Little Star Certificate',
+        ],
+      },
+      {
+        number: '02',
+        name: '16 Cute Pastel 300-DPI PNG Stickers',
+        format: 'Transparent PNG folder + printable sticker sheet',
+        summary: 'Smiling crescent, pastel mosque, little girl & boy, reward medals & Eid cupcake.',
+        bullets: [
+          'Print on home sticker paper or use in GoodNotes / Canva',
+        ],
+      },
+    ],
+    highlights: [
+      '32 pastel pages designed specifically for kids & girls ages 5–12',
+      'Includes Color-Your-Own Eid money envelope + 16 transparent PNG stickers',
+      'Print unlimited copies for your home or Islamic school classroom',
+    ],
+    faqs: [
+      {
+        question: 'What age group is Little Stars designed for?',
+        answer: 'Ages 5–12. Younger kids love the coloring pages, stickers, and star countdown; older kids enjoy the daily prayer, hydration, and Good Deed Jar logs.',
+      },
+    ],
+  },
+  {
+    slug: 'noor-ramadan-eid-watercolor-clipart-pack',
+    title: 'Noor Ramadan & Eid Watercolor Clipart Pack (48 Transparent 300-DPI PNGs)',
+    subtitle: '48 studio-grade 300-DPI transparent watercolor PNGs & calligraphy badges in navy, emerald, gold & cream — with Unlimited Commercial Use for POD, cards, stickers & crafts.',
+    description:
+      '48 high-resolution 300-DPI transparent PNG watercolor illustrations and hand-lettered Ramadan & Eid calligraphy badges (lanterns, crescent moons, prayer rug, Quran on rehal, dates, Arabic coffee pot, gift boxes, Eid envelopes, plus 16 lettering badges) with Unlimited Commercial Use.',
+    priceUsd: 4.99,
+    fileCountLabel: '48 transparent 300-DPI PNGs · Unlimited Commercial Use',
+    dodoProductId: 'pdt_0Nu3RgDdry5eqJyRGUKAW',
+    checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Nu3RgDdry5eqJyRGUKAW?quantity=1',
+    audience: 'Crafters, Etsy/POD sellers, teachers, card makers & GoodNotes journalers',
+    category: 'Noor Family Studio · Clipart & Stickers',
+    statusLabel: 'One-Time Purchase · Commercial Use Included',
+    ogImageR2Key: 'pins/str-welcome-guide/pin-01-airbnb-welcome-book-template.png',
+    ogImageAlt: 'Noor Ramadan & Eid Watercolor Clipart 48-PNG Pack preview.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: '48 Transparent 300-DPI PNG Illustrations & Badges',
+        format: 'ZIP archive with 48 clean cutout PNGs',
+        summary: '32 Ramadan & Eid watercolor objects/decor + 16 hand-lettered typography badges.',
+        bullets: [
+          'True transparent backgrounds — zero white boxes around artwork',
+          'Works in Canva, GoodNotes, Cricut, Silhouette, Procreate & Photoshop',
+        ],
+      },
+    ],
+    highlights: [
+      '48 cohesive navy, emerald, gold & cream watercolor PNGs at 300 DPI',
+      'Unlimited Commercial Use License included for mugs, shirts, cards & client work',
+      'Instant ZIP download under 20 MB',
+    ],
+    faqs: [
+      {
+        question: 'Can I sell mugs, cards, or stickers made with this clipart?',
+        answer: 'Yes. Unlimited Commercial Use is included for finished physical or end products (you just cannot resell the raw PNG files as standalone clipart).',
       },
     ],
   },
