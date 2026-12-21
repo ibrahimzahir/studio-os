@@ -31,6 +31,9 @@ const ALLOWED_FILES = new Set([
   'pin-jan03-suhoor-meal-zakat.jpg',
   'pin-jan04-free-zakat-estimator.jpg',
   'pin-jan05-kids-certificate-puzzle.jpg',
+  'reel-01-ramadan-2027-planner-lifestyle.mp4',
+  'reel-02-little-stars-kids-lifestyle.mp4',
+  'reel-03-watercolor-clipart-crafter-lifestyle.mp4',
 ]);
 
 export async function GET(
@@ -43,10 +46,11 @@ export async function GET(
   }
   const filePath = join(process.cwd(), 'antigravity', 'noor', 'previews', file);
   const bytes = await readFile(filePath);
+  const contentType = file.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg';
   return new Response(bytes, {
     status: 200,
     headers: {
-      'Content-Type': 'image/jpeg',
+      'Content-Type': contentType,
       'Cache-Control': 'public, max-age=31536000, immutable',
     },
   });
