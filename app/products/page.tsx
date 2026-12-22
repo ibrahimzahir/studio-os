@@ -185,6 +185,9 @@ export default async function ProductsCatalogPage() {
             <Link href="/tools/etsy-fee-calculator" className="hover:text-foreground">
               Free Etsy Calculator
             </Link>
+            <Link href="/tools/pin-reel-studio" className="hover:text-foreground">
+              Free Pin &amp; Reel Studio
+            </Link>
             <a
               href="https://bioclock.app/games"
               target="_blank"
