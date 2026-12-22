@@ -15,16 +15,18 @@ interface PinTheme {
   cardBorder: string;
 }
 
+const DEFAULT_THEME: PinTheme = {
+  id: 'cream-sage',
+  label: 'Cream & Sage',
+  bg: '#FAF6EF',
+  accent: '#1C4A3E',
+  ink: '#1C1C1C',
+  muted: '#6E665E',
+  cardBorder: '#E0D8CD',
+};
+
 const PIN_THEMES: readonly PinTheme[] = [
-  {
-    id: 'cream-sage',
-    label: 'Cream & Sage',
-    bg: '#FAF6EF',
-    accent: '#1C4A3E',
-    ink: '#1C1C1C',
-    muted: '#6E665E',
-    cardBorder: '#E0D8CD',
-  },
+  DEFAULT_THEME,
   {
     id: 'navy-gold',
     label: 'Navy & Gold',
@@ -56,7 +58,7 @@ const PIN_THEMES: readonly PinTheme[] = [
 
 interface PinReelStudioProps {
   allAccessPriceUsd: number;
-  allAccessCheckoutUrl?: string;
+  allAccessCheckoutUrl?: string | undefined;
 }
 
 function escapeCsvCell(value: string): string {
@@ -83,7 +85,7 @@ export function PinReelStudio({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const loadedImageRef = useRef<HTMLImageElement | null>(null);
 
-  const theme = PIN_THEMES.find(t => t.id === themeId) ?? PIN_THEMES[0];
+  const theme = PIN_THEMES.find(t => t.id === themeId) ?? DEFAULT_THEME;
 
   const drawPinCanvas = () => {
     const canvas = canvasRef.current;
