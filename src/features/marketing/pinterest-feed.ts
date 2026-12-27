@@ -1157,6 +1157,32 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-28T18:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'nr-pin-25-muslimah-discipline',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Muslimah 2027: Intentional Discipline & Daily Routine Planner ($4.99)',
+    description:
+      'Begin with Fajr & Dua, set clear Niyyah, plan your day calmly, guard your focus, and stay consistent & grateful. Pair with our 82-page Printable + GoodNotes Ramadan 2027 Planner ($4.99) at Noor Family Studio. #muslimahplanner #islamicroutine #ramadan2027',
+    altText: '3D clay art Muslimah 2027 intentional discipline Pinterest pin.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    imagePath: '/noor/previews/pin-noor-clay-01-muslimah-discipline-2027.jpg',
+    publishAt: '2026-12-27T19:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'nr-pin-26-muslimah-daily-routine',
+    board: 'Ramadan 2027 Family Planners & Kids Activities',
+    title: 'Muslimah Daily Routine — 2027 Planner & 114-Surah Quran Tracker PDF',
+    description:
+      'Fajr & Morning Adhkar, Daily Quran Pages, 5 Daily Salah On Time, Focused Work, Family & Home Care, and Evening Muhasabah. Track it all inside our 82-page printable + GoodNotes planner ($4.99). #muslimahroutine #qurantracker #islamicplanner',
+    altText: '3D clay art Muslimah Daily Routine 2027 planner and Quran tracker pin.',
+    productSlug: 'ramadan-2027-family-pro-bundle',
+    targetPath: '/noor',
+    imagePath: '/noor/previews/pin-noor-clay-02-muslimah-daily-routine-2027.jpg',
+    publishAt: '2026-12-28T19:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {

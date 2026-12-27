@@ -34,6 +34,8 @@ const ALLOWED_FILES = new Set([
   'reel-01-ramadan-2027-planner-lifestyle.mp4',
   'reel-02-little-stars-kids-lifestyle.mp4',
   'reel-03-watercolor-clipart-crafter-lifestyle.mp4',
+  'pin-noor-clay-01-muslimah-discipline-2027.jpg',
+  'pin-noor-clay-02-muslimah-daily-routine-2027.jpg',
 ]);
 
 export async function GET(
