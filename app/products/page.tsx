@@ -188,6 +188,9 @@ export default async function ProductsCatalogPage() {
             <Link href="/tools/pin-reel-studio" className="hover:text-foreground">
               Free Pin &amp; Reel Studio
             </Link>
+            <Link href="/book-bingo-2027" className="hover:text-foreground">
+              2027 Book Bingo
+            </Link>
             <a
               href="https://bioclock.app/games"
               target="_blank"

@@ -1,0 +1,160 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { BookOpen, CheckCircle2, Download, Sparkles } from 'lucide-react';
+import { StudioLogoMark } from '@/components/shared/studio-logo';
+import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
+import { getPublicSiteOrigin } from '@/features/marketing/public-products';
+import { getAllAccessPassConfig } from '@/server/payments/dodo';
+
+const BOOK_BINGO_CHECKOUT_URL =
+  process.env.DODO_BOOK_BINGO_CHECKOUT_URL?.trim() || undefined;
+
+export const metadata: Metadata = {
+  title: '2027 Book Bingo & Aesthetic Reading Journal Bundle (36 Pages + 24 Stickers) | Dockly',
+  description:
+    'Download a free 2027 Book Bingo Printable PDF or grab the complete 36-page 2027 Reading Journal with 5 themed Book Bingo boards, Bookshelf Tracker, 50-Book Log & 24 Bookish Stickers.',
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${getPublicSiteOrigin()}/book-bingo-2027` },
+};
+
+const PREVIEWS = [
+  {
+    file: 'pin-01-book-bingo-2027-classic.jpg',
+    title: 'Classic 2027 Book Bingo',
+    caption: '5×5 Reading Challenge (Freebie Page 1)',
+  },
+  {
+    file: 'pin-02-book-bingo-2027-journal-bundle.jpg',
+    title: '36-Page Reading Journal',
+    caption: '5 Bingo Boards + Monthly Logs + Reviews',
+  },
+  {
+    file: 'pin-03-bookshelf-tracker-2027.jpg',
+    title: '40-Book Bookshelf Tracker',
+    caption: 'Color each spine as you finish (Freebie Page 2)',
+  },
+  {
+    file: 'pin-04-bookish-stickers-2027.jpg',
+    title: 'BookTok Bundle + 24 Stickers',
+    caption: 'Printable US Letter & GoodNotes iPad PDF',
+  },
+] as const;
+
+export default function BookBingo2027Page() {
+  const allAccess = getAllAccessPassConfig();
+  const checkoutFallback = BOOK_BINGO_CHECKOUT_URL ?? allAccess.checkoutUrl;
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border/80 bg-card/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/products" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
+            <StudioLogoMark className="size-6 text-primary" />
+            <span>Dockly</span>
+          </Link>
+          <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
+            <Link href="/tools/pin-reel-studio" className="hover:text-foreground">
+              Pin &amp; Reel Studio
+            </Link>
+            <Link href="/noor" className="hover:text-foreground">
+              Noor Studio
+            </Link>
+            <Link href="/products" className="hover:text-foreground">
+              All Templates
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-12">
+        <section className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-6 lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              <Sparkles className="size-3.5" />
+              <span>2027 Reading Challenge · Printable &amp; GoodNotes PDF</span>
+            </span>
+
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              2027 Book Bingo &amp; Aesthetic Reading Journal
+            </h1>
+
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Track every book you read in 2027 with <strong>5 themed Book Bingo boards</strong> (Classic BookTok, Romance, Fantasy, Mystery &amp; Non-Fiction), a 40-book coloring bookshelf, 12 monthly logs, 10 detailed review pages, and <strong>24 bookish PNG stickers</strong>.
+            </p>
+
+            <ul className="grid gap-2.5 text-sm text-foreground sm:grid-cols-2">
+              {[
+                '36-page Printable + GoodNotes PDF',
+                '5 unique 2027 Book Bingo 5×5 boards',
+                '40-book coloring Bookshelf Tracker',
+                '24 transparent bookish PNG stickers',
+              ].map(item => (
+                <li key={item} className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+              <div className="sm:w-72">
+                <DodoCheckoutButton
+                  slug="2027-book-bingo-reading-journal"
+                  priceUsd={4.99}
+                  label="Get Full 36-Page Bundle — $4.99"
+                  fallbackCheckoutUrl={checkoutFallback}
+                />
+              </div>
+              <a
+                href="/book-bingo-2027/freebie"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground hover:bg-muted/50"
+              >
+                <Download className="size-4 text-primary" />
+                <span>Download Free 2027 Book Bingo PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              <BookOpen className="size-4" />
+              <span>What&apos;s Inside the $4.99 Bundle</span>
+            </div>
+            <div className="mt-4 space-y-3 text-sm text-muted-foreground">
+              <p><strong className="text-foreground">5 Book Bingo Cards:</strong> Classic BookTok, Cozy Romance, Fantasy/Sci-Fi, Mystery/Thriller, and Personal Growth.</p>
+              <p><strong className="text-foreground">12 Monthly Trackers:</strong> Jan–Dec 2027 reading logs with format &amp; star ratings.</p>
+              <p><strong className="text-foreground">50-Book Master Log + 10 Review Sheets:</strong> Save favorite quotes, tropes, and honest ratings.</p>
+              <p><strong className="text-foreground">24 Bookish PNG Stickers:</strong> Pre-cropped stickers for GoodNotes, Notability, or printable sticker sheets.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Preview Pages
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Clean US Letter &amp; GoodNotes-ready layouts designed for crisp home printing or iPad annotation.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PREVIEWS.map(item => (
+              <div key={item.file} className="overflow-hidden rounded-xl border border-border bg-card">
+                <img
+                  src={`/book-bingo-2027/previews/${item.file}`}
+                  alt={item.title}
+                  width={1000}
+                  height={1500}
+                  className="h-auto w-full object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{item.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

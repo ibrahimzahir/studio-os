@@ -1027,6 +1027,58 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2027-01-05T10:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'bb-pin-01-book-bingo-2027-freebie',
+    board: '2027 Reading Challenge & Book Bingo Printables',
+    title: 'Free 2027 Book Bingo Printable PDF — 5x5 Reading Challenge',
+    description:
+      'Kick off your 2027 reading challenge with this free printable 2027 Book Bingo 5x5 card + coloring bookshelf tracker. Upgrade anytime to the full 36-page Reading Journal + 24 Bookish Stickers ($4.99). #bookbingo #2027readingchallenge #booktok #readingjournal',
+    altText: 'Free 2027 Book Bingo 5x5 printable reading challenge PDF.',
+    productSlug: '2027-book-bingo-reading-journal',
+    targetPath: '/book-bingo-2027',
+    imagePath: '/book-bingo-2027/previews/pin-01-book-bingo-2027-classic.jpg',
+    publishAt: '2026-12-27T17:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bb-pin-02-reading-journal-bundle',
+    board: '2027 Reading Challenge & Book Bingo Printables',
+    title: '2027 Book Bingo & Reading Journal Bundle (36 Pages + 24 Stickers)',
+    description:
+      'Everything for your 2027 reading goals: 5 themed Book Bingo boards (Classic, Romance, Fantasy, Mystery, Non-Fiction), 12 monthly logs, 50-book tracker, 10 review pages & 24 PNG stickers ($4.99). #readingjournal #bookbingo2027 #goodnotes',
+    altText: '2027 Book Bingo and 36-page Reading Journal printable bundle.',
+    productSlug: '2027-book-bingo-reading-journal',
+    targetPath: '/book-bingo-2027',
+    imagePath: '/book-bingo-2027/previews/pin-02-book-bingo-2027-journal-bundle.jpg',
+    publishAt: '2026-12-28T17:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bb-pin-03-bookshelf-tracker',
+    board: '2027 Reading Challenge & Book Bingo Printables',
+    title: '2027 Printable Bookshelf Tracker — Color 40 Books You Read',
+    description:
+      'Color each book spine and write the title as you finish every read in 2027! Grab the free printable bookshelf tracker or the full 36-page Book Bingo & Reading Journal PDF ($4.99). #bookshelftracker #readingtracker #bookish',
+    altText: '2027 printable 40-book coloring bookshelf tracker PDF.',
+    productSlug: '2027-book-bingo-reading-journal',
+    targetPath: '/book-bingo-2027',
+    imagePath: '/book-bingo-2027/previews/pin-03-bookshelf-tracker-2027.jpg',
+    publishAt: '2026-12-29T17:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'bb-pin-04-booktok-stickers-bundle',
+    board: '2027 Reading Challenge & Book Bingo Printables',
+    title: '2027 BookTok Reading Challenge Kit — 5 Bingo Cards + 24 Stickers',
+    description:
+      'Printable & GoodNotes iPad 2027 Reading Journal with 5 Book Bingo themes, monthly TBR & favorite quotes logs, plus 24 bookish PNG stickers ($4.99 instant download). #booktok #bookbingo #digitalreadingjournal',
+    altText: '2027 BookTok Reading Challenge Kit with 5 Bingo cards and 24 stickers.',
+    productSlug: '2027-book-bingo-reading-journal',
+    targetPath: '/book-bingo-2027',
+    imagePath: '/book-bingo-2027/previews/pin-04-bookish-stickers-2027.jpg',
+    publishAt: '2026-12-30T17:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {
