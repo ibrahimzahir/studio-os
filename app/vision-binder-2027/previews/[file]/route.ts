@@ -6,6 +6,8 @@ const ALLOWED_FILES = new Set([
   'pin-02-vision-binder-40-habits.jpg',
   'pin-03-vision-binder-full-kit.jpg',
   'pin-04-life-binder-reset-checklist.jpg',
+  'pin-05-3d-clay-5-steps-2027.jpg',
+  'pin-06-3d-clay-8-areas-2027.jpg',
 ]);
 
 export async function GET(

@@ -1131,6 +1131,32 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-30T17:30:00+05:00',
     approved: true,
   },
+  {
+    id: 'vb-pin-05-3d-clay-5-steps',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: '5 Steps to Make 2027 Your Best Year — Vision Board & Goal Binder PDF',
+    description:
+      'Clarify what matters most, set clear goals, build calm daily habits, and stay consistent & grateful in 2027. Download the free 2-page Goal Map PDF or full 32-page Vision & Life Binder ($5.99). #visionboard2027 #2027goals #visionbinder',
+    altText: '3D clay style 5 Steps to Make 2027 Your Best Year Pinterest pin.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-05-3d-clay-5-steps-2027.jpg',
+    publishAt: '2026-12-27T18:00:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'vb-pin-06-3d-clay-8-areas',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: '2027 8 Life Areas Vision Binder — Printable Goal & Habit Kit ($5.99)',
+    description:
+      'Organize 2027 across 8 life areas: Health & Energy, Honest Finances, Career & Skills, Faith & Gratitude, Family & Home, Personal Growth, Travel & Nature, and Creative Projects. #visionbinder #2027visionboard #lifebinder',
+    altText: '3D clay style 2027 8 Life Areas Vision Binder Pinterest pin.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-06-3d-clay-8-areas-2027.jpg',
+    publishAt: '2026-12-28T18:00:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {
