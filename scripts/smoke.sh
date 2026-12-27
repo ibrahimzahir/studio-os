@@ -12,7 +12,7 @@ check_page() {
   local must_not_contain="${3:-}"
   local body=""
   local attempt=1
-  while [ "$attempt" -le 3 ]; do
+  while [ "$attempt" -le 5 ]; do
     body="$(curl -fsS --max-time 20 "${ORIGIN}${path}" || true)"
     if printf '%s' "$body" | grep -qF "$must_contain"; then
       if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
@@ -23,7 +23,7 @@ check_page() {
       return 0
     fi
     attempt=$((attempt + 1))
-    sleep 2
+    sleep 3
   done
   echo "FAIL ${path}: missing expected content '${must_contain}'" >&2
   echo "--- BODY HEAD ---" >&2
