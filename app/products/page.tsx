@@ -191,6 +191,9 @@ export default async function ProductsCatalogPage() {
             <Link href="/book-bingo-2027" className="hover:text-foreground">
               2027 Book Bingo
             </Link>
+            <Link href="/vision-binder-2027" className="hover:text-foreground">
+              2027 Vision Binder
+            </Link>
             <a
               href="https://bioclock.app/games"
               target="_blank"

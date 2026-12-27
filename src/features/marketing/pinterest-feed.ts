@@ -1079,6 +1079,58 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     publishAt: '2026-12-30T17:00:00+05:00',
     approved: true,
   },
+  {
+    id: 'vb-pin-01-8-areas-freebie',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: 'Free 2027 Vision Binder — 8 Life Areas Goal Map Printable PDF',
+    description:
+      'Plan a calmer, more intentional 2027 across 8 life areas: Health, Finances, Career, Faith & Character, Family & Home, Growth, Travel & Creative Projects. Free 2-page PDF + full 32-page Life Binder ($5.99). #visionbinder #2027goals #lifebinder',
+    altText: 'Free 2027 Vision Board 8 Life Areas printable goal map PDF.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-01-vision-binder-8-areas.jpg',
+    publishAt: '2026-12-27T17:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'vb-pin-02-40-habits',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: '40 Intentional Habits & Goals Checklist for 2027 (Free PDF)',
+    description:
+      'Simple, realistic daily and weekly habits for health, saving money, home resets, and personal growth in 2027. Download the free 2-page checklist or grab the full 32-page Vision & Life Binder ($5.99). #2027goalslist #habittracker #lifebinder',
+    altText: '40 Intentional Habits and Goals checklist for 2027.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-02-vision-binder-40-habits.jpg',
+    publishAt: '2026-12-28T17:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'vb-pin-03-full-binder-kit',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: '2027 Vision & Life Binder — 32 Printable Pages + 16 Stickers ($5.99)',
+    description:
+      'Complete 32-page 2027 Vision & Life Binder with 8 Life Area worksheets, 12 monthly focus & habit trackers, quarterly reviews, home/digital resets & 16 PNG stickers. US Letter & GoodNotes ready. #visionbinder2027 #goalplanner #printableplanner',
+    altText: '32-page 2027 Vision and Life Binder printable bundle preview.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-03-vision-binder-full-kit.jpg',
+    publishAt: '2026-12-29T17:30:00+05:00',
+    approved: true,
+  },
+  {
+    id: 'vb-pin-04-reset-checklist',
+    board: '2027 Vision Binder & Intentional Goal Planners',
+    title: '2027 Home, Digital & Budget Reset Checklists — Life Binder Kit',
+    description:
+      'Start 2027 organized with step-by-step room reset, digital declutter, and monthly savings checklists inside our 32-page Vision & Life Binder ($5.99). #homereset #digitaldeclutter #2027planner',
+    altText: '2027 Home, Digital and Budget Reset checklists preview.',
+    productSlug: '2027-vision-life-binder',
+    targetPath: '/vision-binder-2027',
+    imagePath: '/vision-binder-2027/previews/pin-04-life-binder-reset-checklist.jpg',
+    publishAt: '2026-12-30T17:30:00+05:00',
+    approved: true,
+  },
 ];
 
 export function escapeXml(value: string): string {

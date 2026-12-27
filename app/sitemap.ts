@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/tools/etsy-fee-calculator`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/tools/pin-reel-studio`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/book-bingo-2027`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${origin}/vision-binder-2027`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/noor`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${origin}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${origin}/maldives-guesthouses`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
