@@ -219,6 +219,52 @@ export default function NoorFamilyStudioPage() {
             })}
           </div>
         </section>
+
+        {/* Muslimah Daily Routine & Intentional Islamic Living (2027) */}
+        <section className="mt-14 rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-4 lg:col-span-6">
+              <span className="inline-block rounded-full bg-emerald-900/10 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                Muslimah Daily Routine &amp; Intentional 2027
+              </span>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                Fajr, Quran, Discipline &amp; Calm Daily Routines
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Build a balanced, barakah-filled 2027 anchored around 5 daily Salah, morning adhkar, daily Quran pages, honest finances, and evening muhasabah — designed for Muslimahs and families.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <a
+                  href="/vision-binder-2027/freebie"
+                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                >
+                  <Download className="size-3.5" />
+                  <span>Free 2027 Faith &amp; Life Goal Map PDF</span>
+                </a>
+                <Link
+                  href="/vision-binder-2027"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-muted/50"
+                >
+                  <span>32-Page 2027 Vision &amp; Life Binder &rarr;</span>
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+              <img
+                src="/noor/previews/pin-noor-clay-01-muslimah-discipline-2027.jpg"
+                alt="Muslimah 2027 7 Steps to Intentional Discipline"
+                className="aspect-[2/3] w-full rounded-xl border border-border object-cover shadow-xs"
+                loading="lazy"
+              />
+              <img
+                src="/noor/previews/pin-noor-clay-02-muslimah-daily-routine-2027.jpg"
+                alt="Muslimah Daily Routine 2027 Planner & Quran Tracker"
+                className="aspect-[2/3] w-full rounded-xl border border-border object-cover shadow-xs"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
