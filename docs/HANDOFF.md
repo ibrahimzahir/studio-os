@@ -52,3 +52,6 @@ Opportunity capture changed from Sheet to official shadcn Base UI Dialog per own
 After dialog conversion: lint and strict typecheck passed; Vitest 18 passed, 6 PostgreSQL integration cases skipped without isolated database configuration. Browser interaction acceptance was not run in this change. No /studio# or hash href navigation remains in app/ or src/.
 
 Production path visibility correction: the Research → Release track now renders only for section=pipeline (/studio/pipeline), removed from overview and preview. All other section routes already exclude it.
+
+## Home page opens the shop — 2 January 2027
+Owner approved: `/` now redirects to `/products` instead of `/studio`, because the Dockly Pinterest profile links to the bare domain and visitors landed on the staff sign-in. Staff open `/studio` directly. Checks: lint, typecheck and build passed; the built `/` sends visitors to `/products` and keeps the Pinterest verification tag. Blocker: three assertions in `tests/pinterest-feed.test.ts` still expect 45 pins while the feed has 164, so CI on `main` is red and the automatic deploy is skipped.
