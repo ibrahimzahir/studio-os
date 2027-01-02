@@ -7,6 +7,9 @@ const config: NextConfig = {
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${apiOrigin}/api/:path*` }];
   },
+  async redirects() {
+    return [{ source: '/services', destination: '/products', permanent: false }];
+  },
   async headers() {
     return [
       {

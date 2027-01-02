@@ -32,9 +32,6 @@ export default function MaldivesGuesthousesPage() {
             <Link href="/tools/maldives-calculator" className="hover:text-foreground">
               Free Maldives Calculator
             </Link>
-            <Link href="/services" className="hover:text-foreground">
-              All Services
-            </Link>
           </div>
         </div>
       </header>
@@ -52,7 +49,7 @@ export default function MaldivesGuesthousesPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid max-w-xl gap-6">
           <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs">
             <div>
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -89,38 +86,6 @@ export default function MaldivesGuesthousesPage() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          <div className="flex flex-col justify-between rounded-2xl border border-primary bg-primary/5 p-6 shadow-xs">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                Done-For-You · 3–5 Days
-              </span>
-              <h2 className="mt-2 text-xl font-bold text-foreground">
-                Custom Branded Guesthouse Setup
-              </h2>
-              <div className="mt-3 text-3xl font-bold text-foreground">$350 <span className="text-xs font-normal text-muted-foreground">flat fee</span></div>
-              <ul className="mt-5 space-y-2.5 text-xs text-foreground">
-                <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>Custom-branded 4-page PDF Welcome Book with your logo, Wi-Fi, boat schedule &amp; excursion prices</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>Custom Direct-Booking Quote Sheet + WhatsApp quote template</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>Optional direct-booking web calculator page for your guesthouse</span>
-                </li>
-              </ul>
-            </div>
-            <a
-              href="mailto:gosoftwarelicenses@gmail.com?subject=Maldives%20Guesthouse%20Setup%20(%24350)"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
-            >
-              Book Custom Guesthouse Setup &rarr;
-            </a>
           </div>
         </div>
       </main>

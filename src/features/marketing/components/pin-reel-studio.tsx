@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { Check, Copy, Download, ImagePlus, Sparkles } from 'lucide-react';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 
@@ -513,7 +512,7 @@ export function PinReelStudio({
                 Want Automated Weekly Pin Batches, RSS Feeds &amp; 9:16 Lifestyle Reels?
               </h3>
               <p className="text-xs text-muted-foreground">
-                Unlock Dockly All-Access (${allAccessPriceUsd.toFixed(0)}/mo) or book a Done-For-You Pin &amp; Reel Pipeline setup.
+                Unlock Dockly All-Access (${allAccessPriceUsd.toFixed(0)}/mo).
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-2">
@@ -525,12 +524,6 @@ export function PinReelStudio({
                   fallbackCheckoutUrl={allAccessCheckoutUrl}
                 />
               ) : null}
-              <Link
-                href="/services"
-                className="text-center text-xs font-semibold text-primary hover:underline"
-              >
-                Or book Done-For-You Setup ($350) &rarr;
-              </Link>
             </div>
           </div>
         </div>

@@ -730,8 +730,8 @@ export const publicProducts: readonly PublicProduct[] = [
     ],
     faqs: [
       {
-        question: 'Can we get a custom-branded version with our guesthouse logo and boat times?',
-        answer: 'Yes! Visit /maldives-guesthouses for our $350 Done-For-You branded guesthouse setup.',
+        question: 'Which programs does the kit work in?',
+        answer: 'The quote calculator opens in Excel and Google Sheets, with no macros. The welcome book is a PDF for any printer.',
       },
     ],
   },

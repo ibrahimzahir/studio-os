@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/book-bingo-2027`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/vision-binder-2027`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${origin}/noor`, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${origin}/services`, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${origin}/maldives-guesthouses`, changeFrequency: 'weekly', priority: 0.85 },
   ];
 
