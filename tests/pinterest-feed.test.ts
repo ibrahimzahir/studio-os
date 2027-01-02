@@ -82,7 +82,7 @@ describe('Pinterest feed invariants & gating', () => {
   it('holds back single paused pins without deleting them or touching published ones', () => {
     const pausedOn = Date.parse('2027-01-02T23:59:00+05:00');
     const paused = pinterestFeedItems.filter(p => pausedPinIds.has(p.id));
-    expect(paused).toHaveLength(24);
+    expect(paused).toHaveLength(27);
     expect(paused.map(p => p.id).sort()).toEqual([...pausedPinIds].sort());
     expect(paused.every(p => Date.parse(p.publishAt) > pausedOn)).toBe(true);
 

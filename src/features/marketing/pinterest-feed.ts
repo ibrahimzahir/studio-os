@@ -49,6 +49,10 @@ export const pausedPinIds: ReadonlySet<string> = new Set([
   'nr-pin-62-auto',
   'nr-pin-66-auto',
   'nr-pin-67-auto',
+  // Paused 2 Jan 2027: vision binder pins that showed $5.99. Their pictures are corrected to $4.99, so these can be restored.
+  'dc-pin-07-auto',
+  'dc-pin-15-auto',
+  'dc-pin-23-auto',
   // Paused 2 Jan 2027: Book Bingo, held until the owner confirms it fits the halal-only rule.
   'dc-pin-02-auto',
   'dc-pin-04-auto',
