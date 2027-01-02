@@ -64,3 +64,6 @@ Search titles, descriptions, sharing images and structured data now come from `s
 
 ## Queued pins paused — 2 January 2027
 The owner chose "Pause all 27" on 2 January 2027. Not live until the next deploy. 27 single pins are held out of `/rss.xml` and the schedule by `pausedPinIds` in `pinterest-feed.ts`: nine Noor pins whose picture and title show a wrong countdown to Ramadan (expected 8 February 2027), three vision binder pins that showed $5.99 (pictures now corrected, so they can be restored), and 15 Book Bingo pins, held until the owner confirms they fit the halal-only rule. Ids and dates are unchanged; delete an id there to restore that pin. Based on `fix/binder-pin-images`. Checks: lint on the changed files, typecheck and the full test suite passed (6 database cases skipped).
+
+## Custom services removed — 2 January 2027
+The owner chose to take custom services off this site, because Dodo's merchant policy excludes custom design, development and freelance work and Dodo is reviewing the site. `/services` now redirects to `/products`; the guesthouse page keeps only the $9.99 kit. Do not add service offers here while Dodo is the checkout. Checks: lint, typecheck, tests and build passed, and the changed pages were read from the built site. Not live until the next deploy.
