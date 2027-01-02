@@ -6,6 +6,8 @@ import {
   selectDuePins,
   summarizePinterestSchedule,
   escapeXml,
+  isPinActive,
+  pausedPinIds,
   pausedPinProductSlugs,
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
@@ -77,6 +79,19 @@ describe('Pinterest feed invariants & gating', () => {
     );
   });
 
+  it('holds back single paused pins without deleting them or touching published ones', () => {
+    const pausedOn = Date.parse('2027-01-02T23:59:00+05:00');
+    const paused = pinterestFeedItems.filter(p => pausedPinIds.has(p.id));
+    expect(paused).toHaveLength(24);
+    expect(paused.map(p => p.id).sort()).toEqual([...pausedPinIds].sort());
+    expect(paused.every(p => Date.parse(p.publishAt) > pausedOn)).toBe(true);
+
+    const due = selectDuePins(pinterestFeedItems, new Date('2030-01-01T00:00:00+05:00'));
+    expect(due.some(p => pausedPinIds.has(p.id))).toBe(false);
+    // Every pin that counts down to Ramadan is paused: those countdowns are wrong for 8 Feb 2027.
+    expect(due.filter(p => /\b(days|weeks) to ramadan\b/i.test(p.title))).toEqual([]);
+  });
+
   it('keeps paused products out of the feed and schedule without deleting their pins', () => {
     const afterAll = new Date('2030-01-01T00:00:00+05:00');
     const paused = pinterestFeedItems.filter(p => pausedPinProductSlugs.has(p.productSlug));
@@ -84,7 +99,7 @@ describe('Pinterest feed invariants & gating', () => {
     expect(paused.every(p => p.productSlug === 'str-welcome-guide' && p.approved)).toBe(true);
 
     const due = selectDuePins(pinterestFeedItems, afterAll);
-    expect(due).toHaveLength(pinterestFeedItems.filter(p => p.approved).length - 18);
+    expect(due).toHaveLength(pinterestFeedItems.filter(p => p.approved).length - 18 - pausedPinIds.size);
     expect(due.some(p => p.productSlug === 'str-welcome-guide')).toBe(false);
     expect(summarizePinterestSchedule(pinterestFeedItems, afterAll).totalApproved).toBe(due.length);
 
@@ -200,9 +215,7 @@ describe('Pinterest feed invariants & gating', () => {
       pinterestFeedItems,
       new Date('2026-12-04T14:50:00+05:00'),
     );
-    const active = pinterestFeedItems.filter(
-      p => p.approved && !pausedPinProductSlugs.has(p.productSlug),
-    );
+    const active = pinterestFeedItems.filter(isPinActive);
     expect(summary.totalApproved).toBe(active.length);
     expect(summary.liveCount).toBe(5);
     expect(summary.upcomingCount).toBe(active.length - 5);

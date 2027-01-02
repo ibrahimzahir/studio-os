@@ -34,8 +34,41 @@ export const pausedPinProductSlugs: ReadonlySet<string> = new Set([
   'str-welcome-guide', // Paused 2 Jan 2027: no Dodo product, so visitors cannot buy it.
 ]);
 
-function isPinActive(pin: PinterestPin): boolean {
-  return pin.approved && !pausedPinProductSlugs.has(pin.productSlug);
+/**
+ * Single queued pins held back from the RSS feed and the publishing schedule.
+ * To restore one, delete its id here; the pin itself is unchanged.
+ */
+export const pausedPinIds: ReadonlySet<string> = new Set([
+  // Paused 2 Jan 2027: the picture and title show a wrong countdown to Ramadan (expected 8 Feb 2027).
+  'nr-pin-27-auto',
+  'nr-pin-34-auto',
+  'nr-pin-41-auto',
+  'nr-pin-47-auto',
+  'nr-pin-48-auto',
+  'nr-pin-55-auto',
+  'nr-pin-62-auto',
+  'nr-pin-66-auto',
+  'nr-pin-67-auto',
+  // Paused 2 Jan 2027: Book Bingo, held until the owner confirms it fits the halal-only rule.
+  'dc-pin-02-auto',
+  'dc-pin-04-auto',
+  'dc-pin-06-auto',
+  'dc-pin-08-auto',
+  'dc-pin-10-auto',
+  'dc-pin-12-auto',
+  'dc-pin-14-auto',
+  'dc-pin-16-auto',
+  'dc-pin-18-auto',
+  'dc-pin-20-auto',
+  'dc-pin-22-auto',
+  'dc-pin-24-auto',
+  'dc-pin-26-auto',
+  'dc-pin-28-auto',
+  'dc-pin-30-auto',
+]);
+
+export function isPinActive(pin: PinterestPin): boolean {
+  return pin.approved && !pausedPinProductSlugs.has(pin.productSlug) && !pausedPinIds.has(pin.id);
 }
 
 export const pinterestFeedItems: readonly PinterestPin[] = [
