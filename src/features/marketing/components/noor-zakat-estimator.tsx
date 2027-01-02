@@ -106,7 +106,7 @@ export function NoorZakatEstimator({ priceUsd, checkoutUrl }: NoorZakatEstimator
             <DodoCheckoutButton
               slug="ramadan-2027-family-pro-bundle"
               priceUsd={priceUsd}
-              label={`Get Full 19-Page Bundle + Zakat Log — $${priceUsd.toFixed(2)}`}
+              label={`Get Full 82-Page Bundle + Zakat Log — $${priceUsd.toFixed(2)}`}
               fallbackCheckoutUrl={checkoutUrl}
             />
           </div>

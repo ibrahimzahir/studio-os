@@ -65,7 +65,7 @@ export async function GET(
                 ]
               : item.productSlug === 'ramadan-2027-family-pro-bundle'
                 ? [
-                    { kpi: '19 Pages', label: 'Family Bundle' },
+                    { kpi: '82 Pages', label: 'Family Bundle' },
                     { kpi: '30-Day', label: 'Quran & Salah' },
                     { kpi: 'US + A4', label: 'Print & iPad' },
                   ]

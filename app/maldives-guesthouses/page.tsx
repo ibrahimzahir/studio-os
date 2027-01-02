@@ -11,14 +11,14 @@ import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkou
 export const metadata: Metadata = {
   title: 'Maldives Guesthouse & Tour Operator Digital Kit & Setup | Dockly',
   description:
-    'Save 15%–18% OTA commissions and cut repetitive guest WhatsApp messages. Get the $19.99 Maldives Guesthouse Welcome Kit or a $350 Done-For-You branded setup.',
+    'Save 15%–18% OTA commissions and cut repetitive guest WhatsApp messages. Get the $9.99 Maldives Guesthouse Welcome Kit or a $350 Done-For-You branded setup.',
   robots: { index: true, follow: true },
   alternates: { canonical: `${getPublicSiteOrigin()}/maldives-guesthouses` },
 };
 
 export default function MaldivesGuesthousesPage() {
   const product = getPublicProductBySlug('maldives-guesthouse-welcome-kit');
-  const priceUsd = product?.priceUsd ?? 19.99;
+  const priceUsd = product?.priceUsd ?? 9.99;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -61,7 +61,7 @@ export default function MaldivesGuesthousesPage() {
               <h2 className="mt-2 text-xl font-bold text-foreground">
                 Maldives Guesthouse Welcome &amp; Quote Kit
               </h2>
-              <div className="mt-3 text-3xl font-bold text-foreground">$19.99</div>
+              <div className="mt-3 text-3xl font-bold text-foreground">${priceUsd.toFixed(2)}</div>
               <ul className="mt-5 space-y-2.5 text-xs text-foreground">
                 <li className="flex items-start gap-2">
                   <Check className="mt-0.5 size-4 shrink-0 text-primary" />

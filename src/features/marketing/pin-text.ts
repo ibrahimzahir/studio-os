@@ -98,7 +98,7 @@ export function pinTheme(productSlug: string): PinVisualTheme {
       accent: '#D4AF37',
       surface: '#FAF7F0',
       badge: 'NOOR FAMILY STUDIO',
-      footerLabel: '19-Page Printable PDF (US & A4)',
+      footerLabel: '82-Page Printable PDF (US & A4)',
       chips: ['Quran & Salah', 'Kids Charts', 'Zakat & Meal Plan'],
     };
   }

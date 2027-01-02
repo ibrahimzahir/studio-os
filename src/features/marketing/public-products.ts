@@ -583,7 +583,7 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
     highlights: [
-      '19 coordinated printable pages for adults and children',
+      '82 coordinated printable pages for adults and children',
       'Works cleanly printed at home or annotated on GoodNotes / iPad',
       'Includes US Letter and A4 sizing with zero recurring fees',
     ],
@@ -693,7 +693,7 @@ export const publicProducts: readonly PublicProduct[] = [
     subtitle: 'Cut repetitive WhatsApp questions and save 15%–18% OTA commissions on direct bookings. Tailored for local island guesthouses across Maafushi, Ukulhas, Dhigurah & Thulusdhoo.',
     description:
       'Complete B2B kit for Maldives local island guesthouses: 4-page printable Guest Welcome Book (Wi-Fi, MLE speedboat times, Bikini Beach rules, excursions, IMUGA & checkout) plus zero-macro Excel/Google Sheets Direct-Quote & Tax Calculator (10% Service Charge, 17% TGST, $6 Green Tax & MVR).',
-    priceUsd: 19.99,
+    priceUsd: 9.99,
     fileCountLabel: '2 files · Excel/Sheets Quote Calc + 4-Page Guest Binder PDF',
     dodoProductId: 'pdt_0NtmnRchYyv09FmyOorWE',
     checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtmnRchYyv09FmyOorWE?quantity=1',
@@ -792,7 +792,7 @@ export const publicProducts: readonly PublicProduct[] = [
     subtitle: 'Build a calmer, more intentional 2027 across 8 core life areas — Health, Honest Finances, Career, Faith & Gratitude, Family & Home, Growth, Travel, and Creative Projects.',
     description:
       'Complete 32-page Printable + GoodNotes 2027 Vision & Life Binder with 8 Life Area worksheets, 40 Intentional Habits checklist, Home/Digital/Budget reset sheets, 12 monthly focus logs, 4 quarterly reviews, and 16 PNG stickers.',
-    priceUsd: 5.99,
+    priceUsd: 4.99,
     fileCountLabel: '1 ZIP · 32-Page PDF + 16 PNG Stickers',
     dodoProductId: 'pdt_0NvQ4DElRZTp3HMVja8rI',
     checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0NvQ4DElRZTp3HMVja8rI?quantity=1',

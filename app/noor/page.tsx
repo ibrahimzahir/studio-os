@@ -11,7 +11,7 @@ import { NoorZakatEstimator } from '@/features/marketing/components/noor-zakat-e
 export const metadata: Metadata = {
   title: 'Noor Family Studio — Ramadan 2027 Printable Planners & Kids Charts',
   description:
-    '19-page printable Ramadan 2027 Family Pro Bundle (US Letter & A4 PDF): Quran Khatm tracker, kids good-deed & fasting charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist.',
+    '82-page printable Ramadan 2027 Family Pro Bundle (US Letter & A4 PDF): Quran Khatm tracker, kids good-deed & fasting charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist.',
   robots: { index: true, follow: true },
   alternates: { canonical: `${getPublicSiteOrigin()}/noor` },
   other: { 'p:domain_verify': '93ab6ec087a2a05bfa6973132bf5d0f2' },

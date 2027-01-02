@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CheckCircle2, Compass, Download, Sparkles } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
-import { getPublicSiteOrigin } from '@/features/marketing/public-products';
+import { getPublicProductBySlug, getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 
 const VISION_BINDER_CHECKOUT_URL =
@@ -43,6 +43,7 @@ const PREVIEWS = [
 
 export default function VisionBinder2027Page() {
   const allAccess = getAllAccessPassConfig();
+  const priceUsd = getPublicProductBySlug('2027-vision-life-binder')?.priceUsd ?? 4.99;
   const checkoutFallback = VISION_BINDER_CHECKOUT_URL ?? allAccess.checkoutUrl;
 
   return (
@@ -104,8 +105,8 @@ export default function VisionBinder2027Page() {
               <div className="sm:w-72">
                 <DodoCheckoutButton
                   slug="2027-vision-life-binder"
-                  priceUsd={5.99}
-                  label="Get Full 32-Page Binder — $5.99"
+                  priceUsd={priceUsd}
+                  label={`Get Full 32-Page Binder — $${priceUsd.toFixed(2)}`}
                   fallbackCheckoutUrl={checkoutFallback}
                 />
               </div>
@@ -122,7 +123,7 @@ export default function VisionBinder2027Page() {
           <div className="rounded-2xl border border-border bg-card p-6 lg:col-span-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
               <Compass className="size-4" />
-              <span>Inside the $5.99 Life Binder</span>
+              <span>Inside the ${priceUsd.toFixed(2)} Life Binder</span>
             </div>
             <div className="mt-4 space-y-3 text-sm text-muted-foreground">
               <p><strong className="text-foreground">8 Life Area Worksheets:</strong> Clear goals, daily non-negotiables, and measurable 2027 milestones.</p>

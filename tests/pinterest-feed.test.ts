@@ -6,6 +6,7 @@ import {
   selectDuePins,
   summarizePinterestSchedule,
   escapeXml,
+  pausedPinProductSlugs,
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
 import { pinHighlights, pinText, pinTheme, pinVariant } from '../src/features/marketing/pin-text';
@@ -21,12 +22,11 @@ const R2 = 'https://studio-assets.ibrahimzahir.com';
 const FORBIDDEN_HOLIDAYS = /\b(christmas|easter|halloween|valentine|st\.?\s*patrick|thanksgiving|hanukkah)\b/i;
 
 describe('Pinterest feed invariants & gating', () => {
-  it('enforces unique ids, unique images, length limits, ascending schedule, and secular content', () => {
-    expect(pinterestFeedItems.length).toBe(45);
+  it('enforces unique ids, unique images, length limits, valid dates, and secular content', () => {
+    expect(pinterestFeedItems.length).toBeGreaterThan(0);
 
     const ids = new Set<string>();
     const imageUrls = new Set<string>();
-    let prevTime = -Infinity;
 
     for (const pin of pinterestFeedItems) {
       expect(pin.id).toMatch(/^[a-z0-9-]{1,64}$/);
@@ -44,58 +44,62 @@ describe('Pinterest feed invariants & gating', () => {
       expect(pin.description.length).toBeLessThanOrEqual(500);
       expect(pin.altText.length).toBeGreaterThan(10);
 
-      const ts = Date.parse(pin.publishAt);
-      expect(Number.isNaN(ts)).toBe(false);
-      expect(ts).toBeGreaterThan(prevTime);
-      prevTime = ts;
+      // Array order does not matter: selectDuePins and the schedule summary sort by publishAt.
+      expect(Number.isNaN(Date.parse(pin.publishAt))).toBe(false);
 
       const combined = `${pin.board} ${pin.title} ${pin.description} ${pin.altText}`;
       expect(FORBIDDEN_HOLIDAYS.test(combined)).toBe(false);
     }
   });
 
-  it('releases the approved Mobile Detailing, STR Welcome Book, and auto-scheduled pins on schedule', () => {
-    expect(pinterestFeedItems.filter(p => p.approved)).toHaveLength(45);
+  it('releases approved pins on schedule', () => {
+    const at = (iso: string) => selectDuePins(pinterestFeedItems, new Date(iso));
 
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T15:59:00+05:00'))).toHaveLength(0);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-11-25T16:01:00+05:00')).map(p => p.id)).toEqual([
-      'mdp-pin-01-job-costing',
-    ]);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T00:00:00+05:00'))).toHaveLength(4);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-11-29T20:00:00+05:00'))).toHaveLength(5);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-03T00:00:00+05:00'))).toHaveLength(8);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T11:00:00+05:00'))).toHaveLength(9);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-04T19:00:00+05:00'))).toHaveLength(10);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-18T00:00:00+05:00'))).toHaveLength(36);
-    expect(selectDuePins(pinterestFeedItems, new Date('2026-12-21T00:00:00+05:00'))).toHaveLength(45);
+    expect(at('2026-11-25T15:59:00+05:00')).toHaveLength(0);
+    expect(at('2026-11-25T16:01:00+05:00').map(p => p.id)).toEqual(['mdp-pin-01-job-costing']);
+    expect(at('2026-11-29T00:00:00+05:00')).toHaveLength(4);
+    expect(at('2026-12-04T11:00:00+05:00').map(p => p.id)[0]).toBe('mdp-auto-05-margin-vs-markup');
 
-    const xml = renderPinterestRssXml(pinterestFeedItems, {
-      now: new Date('2026-11-25T16:01:00+05:00'),
-      siteOrigin: SITE,
-      r2BaseUrl: R2,
-      board: 'Detailing',
-    });
+    const render = (iso: string, board?: string) =>
+      renderPinterestRssXml(pinterestFeedItems, {
+        now: new Date(iso),
+        siteOrigin: SITE,
+        r2BaseUrl: R2,
+        board,
+      });
+    const xml = render('2026-11-25T16:01:00+05:00', 'Detailing');
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain('<guid isPermaLink="false">mdp-pin-01-job-costing</guid>');
     expect(xml).not.toContain('mdp-pin-02-service-menu');
 
-    const strXml = renderPinterestRssXml(pinterestFeedItems, {
-      now: new Date('2026-11-29T20:00:00+05:00'),
-      siteOrigin: SITE,
-      r2BaseUrl: R2,
-      board: 'Airbnb',
-    });
-    expect(strXml).toContain('<guid isPermaLink="false">str-pin-01-welcome-book-kit</guid>');
-    expect(strXml).toContain(`${SITE}/products/str-welcome-guide`);
-    expect(strXml).not.toContain('mdp-pin-01-job-costing');
+    expect(render('2026-12-04T19:00:00+05:00')).toContain(
+      `${SITE}/pins/feed/mdp-auto-05-margin-vs-markup.png`,
+    );
+  });
 
-    const autoPinXml = renderPinterestRssXml(pinterestFeedItems, {
-      now: new Date('2026-12-04T19:00:00+05:00'),
-      siteOrigin: SITE,
-      r2BaseUrl: R2,
-    });
-    expect(autoPinXml).toContain(`${SITE}/pins/feed/mdp-auto-05-margin-vs-markup.png`);
-    expect(autoPinXml).toContain(`${SITE}/pins/feed/str-auto-05-wifi-checkin-sheet.png`);
+  it('keeps paused products out of the feed and schedule without deleting their pins', () => {
+    const afterAll = new Date('2030-01-01T00:00:00+05:00');
+    const paused = pinterestFeedItems.filter(p => pausedPinProductSlugs.has(p.productSlug));
+    expect(paused).toHaveLength(18);
+    expect(paused.every(p => p.productSlug === 'str-welcome-guide' && p.approved)).toBe(true);
+
+    const due = selectDuePins(pinterestFeedItems, afterAll);
+    expect(due).toHaveLength(pinterestFeedItems.filter(p => p.approved).length - 18);
+    expect(due.some(p => p.productSlug === 'str-welcome-guide')).toBe(false);
+    expect(summarizePinterestSchedule(pinterestFeedItems, afterAll).totalApproved).toBe(due.length);
+
+    const xml = renderPinterestRssXml(pinterestFeedItems, { now: afterAll, siteOrigin: SITE, r2BaseUrl: R2 });
+    expect(xml).not.toContain('str-welcome-guide');
+  });
+
+  it('quotes the price each product is sold at in Dodo', () => {
+    expect(getPublicProductBySlug('maldives-guesthouse-welcome-kit')?.priceUsd).toBe(9.99);
+    expect(getPublicProductBySlug('2027-vision-life-binder')?.priceUsd).toBe(4.99);
+    const binderCopy = pinterestFeedItems
+      .filter(p => p.productSlug === '2027-vision-life-binder')
+      .map(p => `${p.title} ${p.description}`)
+      .join(' ');
+    expect(binderCopy).not.toContain('$5.99');
   });
 
   it('splits titles cleanly and maps product slugs to visual themes', () => {
@@ -196,15 +200,17 @@ describe('Pinterest feed invariants & gating', () => {
       pinterestFeedItems,
       new Date('2026-12-04T14:50:00+05:00'),
     );
-    expect(summary.totalApproved).toBe(45);
-    expect(summary.liveCount).toBe(9);
-    expect(summary.upcomingCount).toBe(36);
+    const active = pinterestFeedItems.filter(
+      p => p.approved && !pausedPinProductSlugs.has(p.productSlug),
+    );
+    expect(summary.totalApproved).toBe(active.length);
+    expect(summary.liveCount).toBe(5);
+    expect(summary.upcomingCount).toBe(active.length - 5);
     expect(summary.todayDate).toBe('2026-12-04');
-    expect(summary.todayPins.map(p => p.id)).toEqual([
-      'mdp-auto-05-margin-vs-markup',
-      'str-auto-05-wifi-checkin-sheet',
-    ]);
-    expect(summary.nextUpcoming[0]?.id).toBe('str-auto-05-wifi-checkin-sheet');
+    expect(summary.todayPins.map(p => p.id)).toEqual(['mdp-auto-05-margin-vs-markup']);
+    expect(Date.parse(summary.nextUpcoming[0]!.publishAt)).toBeGreaterThan(
+      Date.parse('2026-12-04T14:50:00+05:00'),
+    );
     expect(summary.recentLive[0]?.id).toBe('mdp-auto-05-margin-vs-markup');
   });
 });

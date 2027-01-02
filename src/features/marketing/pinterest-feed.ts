@@ -26,6 +26,18 @@ export interface PinterestPin {
   readonly approved: boolean;
 }
 
+/**
+ * Products whose pins are held back from the RSS feed and the publishing schedule.
+ * To restore a product's pins, delete its slug here; the pins themselves are unchanged.
+ */
+export const pausedPinProductSlugs: ReadonlySet<string> = new Set([
+  'str-welcome-guide', // Paused 2 Jan 2027: no Dodo product, so visitors cannot buy it.
+]);
+
+function isPinActive(pin: PinterestPin): boolean {
+  return pin.approved && !pausedPinProductSlugs.has(pin.productSlug);
+}
+
 export const pinterestFeedItems: readonly PinterestPin[] = [
   {
     id: 'mdp-pin-01-job-costing',
@@ -655,11 +667,11 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
   {
     id: 'nr-pin-01-ramadan-2027-bundle',
     board: 'Ramadan 2027 Family Planners & Kids Activities',
-    title: 'Ramadan 2027 Family Pro Bundle – 19 Printable Pages for Parents & Kids',
+    title: 'Ramadan 2027 Family Pro Bundle – 82 Printable Pages for Parents & Kids',
     description:
-      'Prepare early for Ramadan 2027 with 19 coordinated printable pages: 30-day Quran Khatm & Salah tracker, kids good-deed & fasting star charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist. #ramadan2027 #ramadanplanner #muslimfamily',
+      'Prepare early for Ramadan 2027 with 82 coordinated printable pages: 30-day Quran Khatm & Salah tracker, kids good-deed & fasting star charts, Suhoor/Iftar meal plans, Zakat log, and Eid checklist. #ramadan2027 #ramadanplanner #muslimfamily',
     altText:
-      'Ramadan 2027 Family Pro Bundle 19-page printable PDF preview by Noor Family Studio.',
+      'Ramadan 2027 Family Pro Bundle 82-page printable PDF preview by Noor Family Studio.',
     productSlug: 'ramadan-2027-family-pro-bundle',
     targetPath: '/noor',
     publishAt: '2026-12-21T10:00:00+05:00',
@@ -733,7 +745,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: 'Ramadan 2027 Family Planners & Kids Activities',
     title: 'Ramadan 2027 Suhoor Meal Plan & 2.5% Zakat Worksheet – Printable Bundle',
     description:
-      'Plan 10-minute Suhoor & Iftar meals, track 30 days of Sadaqah, and calculate 2.5% Zakat cleanly in one 19-page printable PDF bundle. #suhoor #zakat #ramadan2027',
+      'Plan 10-minute Suhoor & Iftar meals, track 30 days of Sadaqah, and calculate 2.5% Zakat cleanly in one 82-page printable PDF bundle. #suhoor #zakat #ramadan2027',
     altText:
       'Ramadan 2027 Suhoor meal planner and Zakat worksheet preview.',
     productSlug: 'ramadan-2027-family-pro-bundle',
@@ -1084,7 +1096,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: 'Free 2027 Vision Binder — 8 Life Areas Goal Map Printable PDF',
     description:
-      'Plan a calmer, more intentional 2027 across 8 life areas: Health, Finances, Career, Faith & Character, Family & Home, Growth, Travel & Creative Projects. Free 2-page PDF + full 32-page Life Binder ($5.99). #visionbinder #2027goals #lifebinder',
+      'Plan a calmer, more intentional 2027 across 8 life areas: Health, Finances, Career, Faith & Character, Family & Home, Growth, Travel & Creative Projects. Free 2-page PDF + full 32-page Life Binder ($4.99). #visionbinder #2027goals #lifebinder',
     altText: 'Free 2027 Vision Board 8 Life Areas printable goal map PDF.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1097,7 +1109,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '40 Intentional Habits & Goals Checklist for 2027 (Free PDF)',
     description:
-      'Simple, realistic daily and weekly habits for health, saving money, home resets, and personal growth in 2027. Download the free 2-page checklist or grab the full 32-page Vision & Life Binder ($5.99). #2027goalslist #habittracker #lifebinder',
+      'Simple, realistic daily and weekly habits for health, saving money, home resets, and personal growth in 2027. Download the free 2-page checklist or grab the full 32-page Vision & Life Binder ($4.99). #2027goalslist #habittracker #lifebinder',
     altText: '40 Intentional Habits and Goals checklist for 2027.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1108,7 +1120,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
   {
     id: 'vb-pin-03-full-binder-kit',
     board: '2027 Vision Binder & Intentional Goal Planners',
-    title: '2027 Vision & Life Binder — 32 Printable Pages + 16 Stickers ($5.99)',
+    title: '2027 Vision & Life Binder — 32 Printable Pages + 16 Stickers ($4.99)',
     description:
       'Complete 32-page 2027 Vision & Life Binder with 8 Life Area worksheets, 12 monthly focus & habit trackers, quarterly reviews, home/digital resets & 16 PNG stickers. US Letter & GoodNotes ready. #visionbinder2027 #goalplanner #printableplanner',
     altText: '32-page 2027 Vision and Life Binder printable bundle preview.',
@@ -1123,7 +1135,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '2027 Home, Digital & Budget Reset Checklists — Life Binder Kit',
     description:
-      'Start 2027 organized with step-by-step room reset, digital declutter, and monthly savings checklists inside our 32-page Vision & Life Binder ($5.99). #homereset #digitaldeclutter #2027planner',
+      'Start 2027 organized with step-by-step room reset, digital declutter, and monthly savings checklists inside our 32-page Vision & Life Binder ($4.99). #homereset #digitaldeclutter #2027planner',
     altText: '2027 Home, Digital and Budget Reset checklists preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1136,7 +1148,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '5 Steps to Make 2027 Your Best Year — Vision Board & Goal Binder PDF',
     description:
-      'Clarify what matters most, set clear goals, build calm daily habits, and stay consistent & grateful in 2027. Download the free 2-page Goal Map PDF or full 32-page Vision & Life Binder ($5.99). #visionboard2027 #2027goals #visionbinder',
+      'Clarify what matters most, set clear goals, build calm daily habits, and stay consistent & grateful in 2027. Download the free 2-page Goal Map PDF or full 32-page Vision & Life Binder ($4.99). #visionboard2027 #2027goals #visionbinder',
     altText: '3D clay style 5 Steps to Make 2027 Your Best Year Pinterest pin.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1147,7 +1159,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
   {
     id: 'vb-pin-06-3d-clay-8-areas',
     board: '2027 Vision Binder & Intentional Goal Planners',
-    title: '2027 8 Life Areas Vision Binder — Printable Goal & Habit Kit ($5.99)',
+    title: '2027 8 Life Areas Vision Binder — Printable Goal & Habit Kit ($4.99)',
     description:
       'Organize 2027 across 8 life areas: Health & Energy, Honest Finances, Career & Skills, Faith & Gratitude, Family & Home, Personal Growth, Travel & Nature, and Creative Projects. #visionbinder #2027visionboard #lifebinder',
     altText: '3D clay style 2027 8 Life Areas Vision Binder Pinterest pin.',
@@ -1721,7 +1733,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '5 Steps to Your Best Year — 2027 Vision Binder',
     description:
-      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: '5 Steps to Your Best Year printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1747,7 +1759,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: 'Health, Finances, Faith & Home — 8 Life Areas Map',
     description:
-      'Health, Finances, Faith & Home. 32-Page Life Binder ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      'Health, Finances, Faith & Home. 32-Page Life Binder ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: 'Health, Finances, Faith & Home printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1825,7 +1837,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '5 Steps to Your Best Year — 2027 Vision Binder',
     description:
-      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: '5 Steps to Your Best Year printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1851,7 +1863,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: 'Health, Finances, Faith & Home — 8 Life Areas Map',
     description:
-      'Health, Finances, Faith & Home. 32-Page Life Binder ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      'Health, Finances, Faith & Home. 32-Page Life Binder ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: 'Health, Finances, Faith & Home printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1929,7 +1941,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '5 Steps to Your Best Year — 2027 Vision Binder',
     description:
-      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: '5 Steps to Your Best Year printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -1955,7 +1967,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: 'Health, Finances, Faith & Home — 8 Life Areas Map',
     description:
-      'Health, Finances, Faith & Home. 32-Page Life Binder ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      'Health, Finances, Faith & Home. 32-Page Life Binder ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: 'Health, Finances, Faith & Home printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -2033,7 +2045,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: '5 Steps to Your Best Year — 2027 Vision Binder',
     description:
-      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      '5 Steps to Your Best Year. Free 2-Page PDF + 32p Kit ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: '5 Steps to Your Best Year printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -2059,7 +2071,7 @@ export const pinterestFeedItems: readonly PinterestPin[] = [
     board: '2027 Vision Binder & Intentional Goal Planners',
     title: 'Health, Finances, Faith & Home — 8 Life Areas Map',
     description:
-      'Health, Finances, Faith & Home. 32-Page Life Binder ($5.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
+      'Health, Finances, Faith & Home. 32-Page Life Binder ($4.99). Instant printable PDF & GoodNotes bundle at Dockly Studio. #2027planner #goalsetting #printablepdf',
     altText: 'Health, Finances, Faith & Home printable preview.',
     productSlug: '2027-vision-life-binder',
     targetPath: '/vision-binder-2027',
@@ -2168,7 +2180,7 @@ export function summarizePinterestSchedule(
 ): PinterestScheduleSummary {
   const nowMs = now.getTime();
   const todayDate = new Date(nowMs + STUDIO_TZ_OFFSET_MS).toISOString().slice(0, 10);
-  const approved = items.filter(pin => pin.approved && !Number.isNaN(Date.parse(pin.publishAt)));
+  const approved = items.filter(pin => isPinActive(pin) && !Number.isNaN(Date.parse(pin.publishAt)));
 
   const live = approved
     .filter(pin => Date.parse(pin.publishAt) <= nowMs)
@@ -2204,7 +2216,7 @@ export function selectDuePins(
 
   return items
     .filter(pin => {
-      if (!pin.approved) return false;
+      if (!isPinActive(pin)) return false;
       const publishMs = Date.parse(pin.publishAt);
       if (Number.isNaN(publishMs) || publishMs > nowMs) return false;
       if (boardFilter && !pin.board.toLowerCase().includes(boardFilter)) return false;
