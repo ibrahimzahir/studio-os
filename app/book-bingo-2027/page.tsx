@@ -7,7 +7,8 @@ import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 
 const BOOK_BINGO_CHECKOUT_URL =
-  process.env.DODO_BOOK_BINGO_CHECKOUT_URL?.trim() || undefined;
+  process.env.DODO_BOOK_BINGO_CHECKOUT_URL?.trim() ||
+  'https://checkout.dodopayments.com/buy/pdt_0NvQ3g1AUJSPglFhujiUz?quantity=1';
 
 export const metadata: Metadata = {
   title: '2027 Book Bingo & Aesthetic Reading Journal Bundle (36 Pages + 24 Stickers) | Dockly',

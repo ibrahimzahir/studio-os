@@ -7,7 +7,8 @@ import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 
 const VISION_BINDER_CHECKOUT_URL =
-  process.env.DODO_VISION_BINDER_CHECKOUT_URL?.trim() || undefined;
+  process.env.DODO_VISION_BINDER_CHECKOUT_URL?.trim() ||
+  'https://checkout.dodopayments.com/buy/pdt_0NvQ4DElRZTp3HMVja8rI?quantity=1';
 
 export const metadata: Metadata = {
   title: '2027 Vision & Life Binder — 32-Page Printable Goal & Habit Kit | Dockly',
