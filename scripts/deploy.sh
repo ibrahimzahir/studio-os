@@ -35,6 +35,9 @@ echo "== Checkout ${SHA} in ${TARGET_DIR}"
 git config core.fileMode false || true
 git fetch --quiet origin main
 git reset --hard "$SHA"
+# umask 077 (kept for the database dumps) makes changed files root-only, which breaks the
+# non-root migrator image. Restore read access on tracked files; .env and backups/ are untracked.
+git ls-tree -r -t -z --name-only HEAD | xargs -0 chmod go+rX
 
 # Re-execute once so changes to scripts/deploy.sh in this commit take effect immediately.
 if [ -z "${DEPLOY_REEXECUTED:-}" ]; then
