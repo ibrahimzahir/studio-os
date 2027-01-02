@@ -14,8 +14,9 @@ check_page() {
   local attempt=1
   while [ "$attempt" -le 5 ]; do
     if body="$(curl -fsS --max-time 20 "${ORIGIN}${path}" 2>/dev/null)"; then
-      if printf '%s' "$body" | grep -qF "$must_contain"; then
-        if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
+      # No pipe to grep -q: on pages over 64 KB it exits early and pipefail reports a false failure.
+      if [[ "$body" == *"$must_contain"* ]]; then
+        if [[ -n "$must_not_contain" && "$body" == *"$must_not_contain"* ]]; then
           echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
           exit 1
         fi
@@ -44,7 +45,7 @@ check_page "/book-bingo-2027" "2027 Book Bingo"
 check_page "/vision-binder-2027" "2027 Vision"
 check_page "/noor" "Noor Family Studio"
 check_page "/rss.xml" "<rss version=\"2.0\""
-check_page "/rss.xml" "str-pin-01-welcome-book-kit"
+check_page "/rss.xml" "mdp-pin-01-job-costing"
 
 # Verify dynamic 1000x1500 Pinterest pin PNG renderer returns 200 image/png
 pin_headers="$(curl -fsSI --max-time 15 "${ORIGIN}/pins/feed/mdp-auto-05-margin-vs-markup.png")"
