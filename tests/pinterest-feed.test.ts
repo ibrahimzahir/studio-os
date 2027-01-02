@@ -10,8 +10,8 @@ import {
   type PinterestPin,
 } from '../src/features/marketing/pinterest-feed';
 import { pinHighlights, pinText, pinTheme, pinVariant } from '../src/features/marketing/pin-text';
+import { buildProductOgMetadata, productJsonLd, productSeo, productShareImage } from '../src/features/marketing/seo';
 import {
-  buildProductOgMetadata,
   getPublicProductBySlug,
   publicProducts,
 } from '../src/features/marketing/public-products';
@@ -220,7 +220,7 @@ describe('Public Rich Pin landing pages & CSP', () => {
     const product = publicProducts[0]!;
     const meta = buildProductOgMetadata(product, SITE, R2);
     expect(meta.robots).toEqual({ index: true, follow: true });
-    expect(meta.openGraph?.title).toBe(product.title);
+    expect(meta.openGraph?.title).toBe(productSeo[product.slug]!.title);
     expect(meta.openGraph?.url).toBe(`${SITE}/products/${product.slug}`);
     expect(meta.openGraph?.images).toEqual([
       {
@@ -230,6 +230,30 @@ describe('Public Rich Pin landing pages & CSP', () => {
         alt: product.ogImageAlt,
       },
     ]);
+  });
+
+  it('gives every product its own search text and never another product\'s cover', () => {
+    const titles = new Set<string>();
+    for (const product of publicProducts) {
+      const seo = productSeo[product.slug];
+      expect(seo, product.slug).toBeDefined();
+      expect(seo!.title.length, product.slug).toBeLessThanOrEqual(65);
+      expect(seo!.description.length, product.slug).toBeLessThanOrEqual(160);
+      titles.add(seo!.title);
+      if (product.slug === 'str-welcome-guide') continue;
+      expect(productShareImage(product, SITE, R2).url, product.slug).not.toContain('str-welcome-guide');
+      if (product.slug !== 'mobile-detailing-planner') {
+        expect(productShareImage(product, SITE, R2).url, product.slug).not.toContain('/pins/mobile-detailing/');
+      }
+    }
+    expect(titles.size).toBe(publicProducts.length);
+  });
+
+  it('offers a product in structured data only when it can be bought', () => {
+    const types = (canBuy: boolean) =>
+      productJsonLd(publicProducts[0]!, canBuy).map(item => (item as { '@type': string })['@type']);
+    expect(types(true)).toEqual(['Product', 'BreadcrumbList']);
+    expect(types(false)).toEqual(['BreadcrumbList']);
   });
 
   it('adds only valid HTTPS R2 origin to production CSP img-src', () => {

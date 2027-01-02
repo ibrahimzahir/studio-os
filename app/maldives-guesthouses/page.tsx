@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { Check } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import {
   getPublicProductBySlug,
-  getPublicSiteOrigin,
 } from '@/features/marketing/public-products';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
 
-export const metadata: Metadata = {
-  title: 'Maldives Guesthouse & Tour Operator Digital Kit & Setup | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/maldives-guesthouses',
+  title: 'Maldives Guesthouse Welcome Book & Direct Booking Kit | Dockly',
   description:
-    'Save 15%–18% OTA commissions and cut repetitive guest WhatsApp messages. Get the $9.99 Maldives Guesthouse Welcome Kit or a $350 Done-For-You branded setup.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/maldives-guesthouses` },
-};
+    'Answer guest questions once and quote direct bookings with every tax included. A welcome book and quote calculator for Maldives guesthouses, $9.99.',
+  image: { path: '/pins/feed/mv-pin-02-local-island-rules.png', width: 1000, height: 1500, alt: 'Local island guide for Maldives guesthouse guests' },
+});
 
 export default function MaldivesGuesthousesPage() {
   const product = getPublicProductBySlug('maldives-guesthouse-welcome-kit');

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { CheckCircle2, Compass, Download, Sparkles } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
@@ -10,13 +11,13 @@ const VISION_BINDER_CHECKOUT_URL =
   process.env.DODO_VISION_BINDER_CHECKOUT_URL?.trim() ||
   'https://checkout.dodopayments.com/buy/pdt_0NvQ4DElRZTp3HMVja8rI?quantity=1';
 
-export const metadata: Metadata = {
-  title: '2027 Vision & Life Binder — 32-Page Printable Goal & Habit Kit | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/vision-binder-2027',
+  title: 'Free 2027 Vision Board & Habit Printable (PDF) | Dockly',
   description:
-    'Download a free 2-page 2027 Vision Board & 40 Intentional Habits PDF or get the complete 32-page 2027 Vision & Life Binder with 8 Life Area worksheets, Home/Digital resets, monthly focus logs & 16 stickers.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/vision-binder-2027` },
-};
+    'Download a free 2-page 2027 vision board and habit checklist as a PDF. A 32-page goal binder with monthly logs is available if you want more.',
+  image: { path: '/vision-binder-2027/previews/pin-01-vision-binder-8-areas.jpg', width: 1000, height: 1500, alt: 'Free printable 2027 vision board with eight life areas' },
+});
 
 const PREVIEWS = [
   {

@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { BookOpen, CheckCircle2, Download, Sparkles } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import { DodoCheckoutButton } from '@/features/marketing/components/dodo-checkout-button';
-import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 
 const BOOK_BINGO_CHECKOUT_URL =
   process.env.DODO_BOOK_BINGO_CHECKOUT_URL?.trim() ||
   'https://checkout.dodopayments.com/buy/pdt_0NvQ3g1AUJSPglFhujiUz?quantity=1';
 
-export const metadata: Metadata = {
-  title: '2027 Book Bingo & Aesthetic Reading Journal Bundle (36 Pages + 24 Stickers) | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/book-bingo-2027',
+  title: 'Free 2027 Book Bingo Printable (PDF) | Dockly',
   description:
-    'Download a free 2027 Book Bingo Printable PDF or grab the complete 36-page 2027 Reading Journal with 5 themed Book Bingo boards, Bookshelf Tracker, 50-Book Log & 24 Bookish Stickers.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/book-bingo-2027` },
-};
+    'Download a free 2027 book bingo card and bookshelf tracker as a PDF. No email needed. A 36-page reading journal is available if you want more.',
+  image: { path: '/book-bingo-2027/previews/pin-01-book-bingo-2027-classic.jpg', width: 1000, height: 1500, alt: 'Free printable 2027 book bingo card' },
+});
 
 const PREVIEWS = [
   {

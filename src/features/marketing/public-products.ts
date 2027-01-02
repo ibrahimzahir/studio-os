@@ -1,5 +1,3 @@
-import type { Metadata } from 'next';
-
 export interface ProductDeliverable {
   readonly number: string;
   readonly name: string;
@@ -839,43 +837,4 @@ export const publicProducts: readonly PublicProduct[] = [
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {
   return publicProducts.find(product => product.slug === slug);
-}
-
-export function buildProductOgMetadata(
-  product: PublicProduct,
-  siteOrigin: string = getPublicSiteOrigin(),
-  r2BaseUrl: string = getR2PublicBaseUrl(),
-): Metadata {
-  const cleanSite = siteOrigin.replace(/\/+$/, '');
-  const cleanR2 = r2BaseUrl.replace(/\/+$/, '');
-  const canonicalUrl = `${cleanSite}/products/${product.slug}`;
-  const ogImageUrl = `${cleanR2}/${product.ogImageR2Key}`;
-
-  return {
-    title: product.title,
-    description: product.description,
-    robots: { index: true, follow: true },
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
-      type: 'website',
-      title: product.title,
-      description: product.description,
-      url: canonicalUrl,
-      siteName: 'Studio OS',
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1000,
-          height: 1500,
-          alt: product.ogImageAlt,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: product.title,
-      description: product.description,
-      images: [ogImageUrl],
-    },
-  };
 }

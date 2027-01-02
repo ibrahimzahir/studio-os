@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { Check } from 'lucide-react';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
-import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 
-export const metadata: Metadata = {
-  title: 'Custom Spreadsheets, Calculators & Web Automation Services | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/services',
+  title: 'Custom Excel & Google Sheets Spreadsheets | Dockly',
   description:
-    'Fixed-price productized setups for small businesses: custom Excel & Google Sheets calculators ($350), Operations & Client Hubs ($750), and automated digital storefronts ($1,250).',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/services` },
-};
+    'Custom spreadsheets and calculators for small businesses at fixed prices: single tools from $350, full client kits from $750, online storefronts from $1,250.',
+  image: { path: '/pins/feed/bk-auto-01-bookkeeping-spreadsheet.png', width: 1000, height: 1500, alt: 'Dockly custom spreadsheets and calculators' },
+});
 
 const TIERS = [
   {

@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
 import {
   getPublicProductBySlug,
-  getPublicSiteOrigin,
 } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 import { EtsyCalculatorWidget } from '@/features/marketing/components/etsy-calculator-widget';
 
-export const metadata: Metadata = {
-  title: 'Free Etsy Fee & Profit Margin Calculator | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/tools/etsy-fee-calculator',
+  title: 'Free Etsy Fee & Profit Calculator | Dockly',
   description:
-    'Calculate Etsy listing fees ($0.20), 6.5% transaction fees, 3% + $0.25 payment processing, shipping, COGS, and net profit margin per order.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/tools/etsy-fee-calculator` },
-};
+    'Work out your Etsy profit per order after the $0.20 listing fee, 6.5% transaction fee, payment processing, shipping and materials. Free, no signup.',
+  image: { path: '/pins/feed/et-auto-01-etsy-fee-calculator.png', width: 1000, height: 1500, alt: 'Etsy fee and profit calculator' },
+});
 
 export default function EtsyCalculatorPage() {
   const product = getPublicProductBySlug('etsy-seller-profit-tracker');

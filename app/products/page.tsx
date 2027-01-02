@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Eye } from 'lucide-react';
-import {
-  getPublicSiteOrigin,
-  getR2PublicBaseUrl,
-} from '@/features/marketing/public-products';
+import { getR2PublicBaseUrl } from '@/features/marketing/public-products';
+import { productShareImage, publicPageMetadata } from '@/features/marketing/seo';
 import { getDatabase } from '@/server/database/client';
 import { listMergedPublicProducts } from '@/server/dal/products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
@@ -13,13 +11,13 @@ import { StudioLogoMark } from '@/components/shared/studio-logo';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Dockly Templates — Business Calculators, Menus & Printable Operating Kits',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/products',
+  title: 'Business Spreadsheet Templates & Calculators | Dockly',
   description:
-    'Browse print-ready US Letter & A4 PDF templates and macro-free Excel/Google Sheets calculators built for independent service businesses.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/products` },
-};
+    'Spreadsheet calculators for Excel and Google Sheets, plus printable templates for freelancers, Etsy sellers, detailers and rental hosts. Pay once, no macros.',
+  image: { path: '/pins/feed/bk-auto-01-bookkeeping-spreadsheet.png', width: 1000, height: 1500, alt: 'Dockly spreadsheet templates and calculators' },
+});
 
 export default async function ProductsCatalogPage() {
   const r2Base = getR2PublicBaseUrl();
@@ -94,7 +92,7 @@ export default async function ProductsCatalogPage() {
             const coverSheet = product.previewSheets[0];
             const thumbUrl = coverSheet
               ? `${r2Base}/${coverSheet.r2Key}`
-              : `${r2Base}/${product.ogImageR2Key}`;
+              : productShareImage(product, '', r2Base).url;
 
             return (
               <article
@@ -193,6 +191,12 @@ export default async function ProductsCatalogPage() {
             </Link>
             <Link href="/vision-binder-2027" className="hover:text-foreground">
               2027 Vision Binder
+            </Link>
+            <Link href="/noor" className="hover:text-foreground">
+              Ramadan 2027 Printables
+            </Link>
+            <Link href="/maldives-guesthouses" className="hover:text-foreground">
+              Maldives Guesthouse Kit
             </Link>
             <a
               href="https://bioclock.app/games"

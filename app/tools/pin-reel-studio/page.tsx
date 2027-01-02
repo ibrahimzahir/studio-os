@@ -1,17 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { publicPageMetadata } from '@/features/marketing/seo';
 import { StudioLogoMark } from '@/components/shared/studio-logo';
-import { getPublicSiteOrigin } from '@/features/marketing/public-products';
 import { getAllAccessPassConfig } from '@/server/payments/dodo';
 import { PinReelStudio } from '@/features/marketing/components/pin-reel-studio';
 
-export const metadata: Metadata = {
-  title: 'Free Pin & Reel Studio — Pinterest Pin, Bulk CSV & TikTok Caption Generator | Dockly',
+export const metadata: Metadata = publicPageMetadata({
+  path: '/tools/pin-reel-studio',
+  title: 'Free Pinterest Pin Maker & Bulk CSV Generator | Dockly',
   description:
-    'Generate crisp 1000x1500 Pinterest Pins, Pinterest Bulk Create CSV files, and URL-free TikTok & Reels captions in seconds — free browser-based creator tool.',
-  robots: { index: true, follow: true },
-  alternates: { canonical: `${getPublicSiteOrigin()}/tools/pin-reel-studio` },
-};
+    'Make Pinterest pins, a bulk upload CSV and TikTok captions in your browser. Free, no signup.',
+});
 
 export default function PinReelStudioPage() {
   const allAccess = getAllAccessPassConfig();

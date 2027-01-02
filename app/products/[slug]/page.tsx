@@ -12,8 +12,9 @@ import {
   Printer,
   ShieldCheck,
 } from 'lucide-react';
+import { buildProductOgMetadata, productJsonLd } from '@/features/marketing/seo';
+import { JsonLd } from '@/components/shared/json-ld';
 import {
-  buildProductOgMetadata,
   getR2PublicBaseUrl,
   publicProducts,
 } from '@/features/marketing/public-products';
@@ -77,6 +78,7 @@ export default async function PublicProductPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <JsonLd data={productJsonLd(product, hasCheckout)} />
       <header className="sticky top-0 z-30 border-b border-border/80 bg-card/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
           <div className="flex items-center gap-6">
