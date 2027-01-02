@@ -296,7 +296,7 @@ export function MaldivesCalculatorWidget({
               </div>
               <div className="mt-1 flex justify-between text-xs text-muted-foreground">
                 <span>{fmtUsd(calc.perPerson)} / person</span>
-                <span>&approx; {calc.mvr.toLocaleString('en-US')} MVR</span>
+                <span>≈ {calc.mvr.toLocaleString('en-US')} MVR</span>
               </div>
             </div>
 
