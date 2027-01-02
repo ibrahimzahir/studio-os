@@ -737,6 +737,100 @@ export const publicProducts: readonly PublicProduct[] = [
       },
     ],
   },
+  {
+    slug: '2027-book-bingo-reading-journal',
+    title: '2027 Book Bingo & Aesthetic Reading Journal Bundle (36 Pages + 24 Stickers)',
+    subtitle: 'Track every book you read in 2027 with 5 themed Book Bingo boards, a 40-book coloring bookshelf, 12 monthly logs, 10 review pages, and 24 bookish PNG stickers.',
+    description:
+      'Complete 36-page Printable + GoodNotes iPad Reading Journal bundle for 2027. Includes Classic, Romance, Fantasy, Mystery & Growth Book Bingo 5x5 boards, 40-book Bookshelf Tracker, 50-book master log, TBR & quotes pages, and 24 transparent PNG stickers.',
+    priceUsd: 4.99,
+    fileCountLabel: '1 ZIP · 36-Page PDF + 24 PNG Stickers',
+    audience: 'BookTok readers, GoodNotes users & printable journal lovers',
+    category: 'Reading & Personal Growth Printables',
+    statusLabel: 'One-Time Purchase · Instant Download',
+    ogImageR2Key: 'book-bingo-2027/previews/pin-02-book-bingo-2027-journal-bundle.jpg',
+    ogImageAlt: '2027 Book Bingo & 36-Page Reading Journal printable bundle preview.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: '36-Page 2027 Book Bingo & Reading Journal PDF',
+        format: 'Printable US Letter & GoodNotes PDF',
+        summary: '5 themed 5x5 Book Bingo boards, 40-book coloring bookshelf, 12 monthly logs, 50-book log & 10 review sheets.',
+        bullets: [
+          'Includes Classic, Romance, Fantasy, Mystery & Non-Fiction Book Bingo cards',
+          'Clean US Letter layout ready for home printing or GoodNotes on iPad',
+        ],
+      },
+      {
+        number: '02',
+        name: '24 Bookish Pastel PNG Stickers',
+        format: '24 Individual PNGs',
+        summary: 'Pre-cropped bookish stickers (5 Stars, BookTok, TBR, Plot Twist, Cozy Read & genres).',
+        bullets: [
+          'Ready for GoodNotes, Notability, or printable sticker paper',
+        ],
+      },
+    ],
+    highlights: [
+      'Instant digital download — no subscription',
+      'Includes free 2-page starter preview at /book-bingo-2027/freebie',
+      'Works on iPad GoodNotes/Notability or any home printer',
+    ],
+    faqs: [
+      {
+        question: 'Can I use this on my iPad in GoodNotes as well as printing it?',
+        answer: 'Yes! The 36-page PDF imports straight into GoodNotes or Notability and prints cleanly on US Letter or A4 (fit-to-page).',
+      },
+    ],
+  },
+  {
+    slug: '2027-vision-life-binder',
+    title: '2027 Vision & Life Goal Binder — 32-Page Printable Kit + 16 Stickers',
+    subtitle: 'Build a calmer, more intentional 2027 across 8 core life areas — Health, Honest Finances, Career, Faith & Gratitude, Family & Home, Growth, Travel, and Creative Projects.',
+    description:
+      'Complete 32-page Printable + GoodNotes 2027 Vision & Life Binder with 8 Life Area worksheets, 40 Intentional Habits checklist, Home/Digital/Budget reset sheets, 12 monthly focus logs, 4 quarterly reviews, and 16 PNG stickers.',
+    priceUsd: 5.99,
+    fileCountLabel: '1 ZIP · 32-Page PDF + 16 PNG Stickers',
+    audience: 'Goal-setters, students, professionals & intentional planners',
+    category: 'Goal Setting & Life Organization',
+    statusLabel: 'One-Time Purchase · Instant Download',
+    ogImageR2Key: 'vision-binder-2027/previews/pin-03-vision-binder-full-kit.jpg',
+    ogImageAlt: '2027 Vision & Life Goal Binder 32-page printable bundle preview.',
+    previewSheets: [],
+    deliverables: [
+      {
+        number: '01',
+        name: '32-Page 2027 Vision & Life Binder PDF',
+        format: 'Printable US Letter & GoodNotes PDF',
+        summary: '8 Life Area worksheets, 40 Intentional Habits checklist, Home/Digital/Budget resets & 12 monthly logs.',
+        bullets: [
+          'Includes 4 quarterly review pages and 3 vision collage grid pages',
+          '100% clutter-free, ethical, family-safe layouts',
+        ],
+      },
+      {
+        number: '02',
+        name: '16 Goal & Category PNG Stickers',
+        format: '16 Individual PNGs',
+        summary: 'Clean digital stickers for GoodNotes or printable binder tabs.',
+        bullets: [
+          'Matches the linen, forest, clay, and navy palette of the binder',
+        ],
+      },
+    ],
+    highlights: [
+      'Covers 8 core life areas with measurable milestones',
+      'Includes free 2-page Goal Map & 40 Habits PDF at /vision-binder-2027/freebie',
+      'Works for ring binders, home printers, or iPad GoodNotes',
+    ],
+    faqs: [
+      {
+        question: 'Is this printable at home and usable on iPad?',
+        answer: 'Yes — the 32-page PDF works in GoodNotes/Notability and prints cleanly for any standard ring binder.',
+      },
+    ],
+  },
 ];
 
 export function getPublicProductBySlug(slug: string): PublicProduct | undefined {
