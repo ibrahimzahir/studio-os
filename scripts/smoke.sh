@@ -13,14 +13,15 @@ check_page() {
   local body=""
   local attempt=1
   while [ "$attempt" -le 5 ]; do
-    body="$(curl -fsS --max-time 20 "${ORIGIN}${path}" || true)"
-    if printf '%s' "$body" | grep -qF "$must_contain"; then
-      if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
-        echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
-        exit 1
+    if body="$(curl -fsS --max-time 20 "${ORIGIN}${path}" 2>/dev/null)"; then
+      if printf '%s' "$body" | grep -qF "$must_contain"; then
+        if [ -n "$must_not_contain" ] && printf '%s' "$body" | grep -qF "$must_not_contain"; then
+          echo "FAIL ${path}: found forbidden content '${must_not_contain}'" >&2
+          exit 1
+        fi
+        echo "OK   ${path}"
+        return 0
       fi
-      echo "OK   ${path}"
-      return 0
     fi
     attempt=$((attempt + 1))
     sleep 3
